@@ -4,41 +4,190 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R&amp;E Solution</title>
-<meta name="description" content="R&amp;E Solution is a small Canadian software studio that builds apps for Jira and puzzle games for Android.">
+<meta name="description" content="R&amp;E Solution is a small Canadian software studio. We make Deep Roll-up for Jira and three puzzle games for Android: Duck Duck Duck!, Last Hat Standing and Shellnote Cove.">
+<link rel="canonical" href="https://resolution-apps.github.io/">
+<meta name="theme-color" content="#FFD233">
+<meta property="og:type" content="website">
+<meta property="og:title" content="R&amp;E Solution">
+<meta property="og:description" content="Jira tools and puzzle games, made in Canada.">
+<meta property="og:url" content="https://resolution-apps.github.io/">
+<meta property="og:image" content="https://resolution-apps.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#F6F7F3;--ink:#18262A;--muted:#5A686B;--line:#D5DAD0;--accent:#0E5A96}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-main{max-width:720px;margin:0 auto;padding:72px 24px 48px}
-h1{font-size:44px;line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
-.lead{font-size:20px;color:var(--muted);margin:0 0 48px;max-width:34em}
-h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:40px 0 12px;font-weight:600}
-.item{border-top:1px solid var(--line);padding:18px 0}
-.item:last-of-type{border-bottom:1px solid var(--line)}
-.item b{display:block;font-size:19px}
-.item span{color:var(--muted)}
-a{color:var(--accent)}
-footer{max-width:720px;margin:0 auto;padding:0 24px 56px;color:var(--muted);font-size:14px}
+@font-face{font-family:"Schibsted Grotesk";src:url(assets/schibsted-grotesk.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--sun:#FFD233;--ink:#1B1A2E;--soft:#55546A;--line:#DCDCE6;--blue:#2447D8;--pad:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.06;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,66px)}
+h2{font-size:clamp(30px,3.6vw,46px)}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#35334F}
+.links{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:28px}
+.links a:not(.btn){padding-block:10px}
+
+.top{background:var(--sun);padding-inline:var(--pad);overflow:hidden}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-block:16px}
+nav a{text-decoration:none;padding-block:10px;font-weight:500}
+nav a:hover{text-decoration:underline}
+nav .name{font-weight:800;font-size:20px;letter-spacing:-.02em}
+nav div{display:flex;gap:22px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .say{padding-block:clamp(32px,6vw,88px)}
+.hero .say p{font-size:20px;max-width:30em;margin-top:20px}
+.phones{display:flex;justify-content:center;align-self:end;height:clamp(380px,43vw,580px)}
+.phones img{width:38%;height:auto;align-self:flex-start;border:7px solid var(--ink);border-radius:30px;background:var(--ink);flex:none}
+.phones img:nth-child(1){margin:15% -7% 0 0}
+.phones img:nth-child(2){z-index:1;margin-top:3%}
+.phones img:nth-child(3){margin:15% 0 0 -7%}
+
+.jira{padding:clamp(56px,8vw,112px) var(--pad)}
+.jira .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:center}
+.jira p{color:var(--soft);margin-top:18px;max-width:34em}
+.jira .btn{background:var(--blue)}.jira .btn:hover{background:#1A35A8}
+figure{margin:0}
+.tree{border-radius:16px;background:#EDF0FD;padding:clamp(18px,2.6vw,34px)}
+.row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid #CFD6F5}
+.row:first-child{border:0;font-weight:700;font-size:19px}
+.row b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.l1{padding-left:22px}.l2{padding-left:44px;color:var(--soft)}
+.sums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.sums div{border-radius:12px;padding:16px 18px;background:#fff;line-height:1.35}
+.sums div+div{background:var(--blue);color:#fff}
+.sums strong{display:block;font-size:clamp(34px,4vw,50px);line-height:1.1;letter-spacing:-.03em}
+figcaption{font-size:14px;color:var(--soft);margin-top:12px}
+
+.games h2{padding:0 var(--pad) 32px;max-width:calc(1240px + 2*var(--pad));margin-inline:auto}
+.game{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.game>img{width:100%;height:100%;min-height:100%;object-fit:cover}
+.game:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.game:nth-of-type(even)>img{order:2}
+.game:nth-of-type(even)>div{padding-left:max(var(--pad),(100vw - 1240px)/2)}
+.game>div{padding:clamp(32px,4.5vw,72px) var(--pad);align-self:center}
+.game h3{font-size:clamp(28px,3vw,40px)}
+.game p{margin-top:14px;max-width:32em}
+.game .fine{font-size:15px}
+.duck{background:#A9DCFF}
+.hat{background:#E4EBDD}
+.shell{background:#0B4F6C;color:#fff}
+.shell .btn{background:#fff;color:#0B3F57}.shell .btn:hover{background:#D9F1F5}
+.shell :focus-visible{outline-color:#fff}
+
+footer{background:var(--sun);padding:clamp(48px,7vw,96px) var(--pad) 28px}
+.mail{display:inline-block;margin-top:18px;font-size:clamp(20px,2.6vw,32px);font-weight:600;overflow-wrap:anywhere}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:clamp(40px,6vw,80px);padding-top:18px;border-top:1px solid var(--ink);font-size:15px}
+
+@media(max-width:860px){
+ .hero,.jira .wrap,.game,.game:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+ .hero{gap:0}.hero .say{padding-block:28px 20px}
+ .phones{height:72vw;max-height:560px}
+ .game:nth-of-type(even)>img{order:0}
+ .game>img{height:auto;min-height:0}
+}
+@media(max-width:460px){nav div{gap:18px}.links .btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<header class="top">
+ <div class="wrap">
+  <nav aria-label="Main">
+   <a class="name" href="/">R&amp;E Solution</a>
+   <div><a href="#jira">Jira app</a><a href="#games">Games</a><a href="#contact">Contact</a></div>
+  </nav>
+  <div class="hero">
+   <div class="say">
+    <h1>Jira tools and puzzle games, made in Canada</h1>
+    <p>R&amp;E Solution is a small software studio. We make an app that helps teams add up their work, and games to play when the work is done.</p>
+    <div class="links"><a class="btn" href="#games">See the games</a><a href="#jira">Deep Roll-up for Jira</a></div>
+   </div>
+   <div class="phones">
+    <img src="assets/duck-play.webp" width="540" height="960" alt="Duck Duck Duck! level with duck families and frogs on a pond">
+    <img src="assets/shell-home.webp" width="540" height="960" alt="Shellnote Cove home screen: Nori walking along the beach with a red bucket">
+    <img src="assets/hat-play.webp" width="540" height="960" alt="Last Hat Standing level showing a tournament bracket of river animals">
+   </div>
+  </div>
+ </div>
+</header>
 <main>
-  <h1>R&amp;E Solution</h1>
-  <p class="lead">A small Canadian software studio. We build focused tools for teams and puzzle games for phones.</p>
-
-  <h2>What we make</h2>
-  <div class="item">
-    <b>Deep Roll-up for Jira</b>
-    <span>A Jira panel that sums time, estimates and story points across every level under an epic. <a href="https://frankcellflare.github.io/deep-rollup-docs/">Documentation</a></span>
+ <section class="jira" id="jira">
+  <div class="wrap">
+   <div>
+    <h2>Deep Roll-up for Jira</h2>
+    <p>Jira adds up logged time one level down. Deep Roll-up is a panel that adds up every level, so an epic also counts the sub-tasks under its tasks.</p>
+    <p>It totals time spent, estimates and story points, and shows how much of the work is done. There is nothing to configure, and people only see totals for work they have permission to view.</p>
+    <div class="links">
+     <a class="btn" href="https://frankcellflare.github.io/deep-rollup-docs/">Read the user guide</a>
+     <a href="https://frankcellflare.github.io/deep-rollup-docs/security.html">Security</a>
+     <a href="https://frankcellflare.github.io/deep-rollup-docs/support.html">Support</a>
+    </div>
+   </div>
+   <figure>
+    <div class="tree">
+     <div class="row"><span>Epic: Checkout redesign</span></div>
+     <div class="row l1"><span>Payment form</span><b>6h</b></div>
+     <div class="row l2"><span>Card validation</span><b>5h</b></div>
+     <div class="row l2"><span>Error messages</span><b>4h</b></div>
+     <div class="row l1"><span>Order summary</span><b>3h</b></div>
+     <div class="row l2"><span>Tax lines</span><b>8h</b></div>
+     <div class="row l2"><span>Mobile layout</span><b>5h</b></div>
+     <div class="sums">
+      <div><strong>9h</strong>one level down</div>
+      <div><strong>31h</strong>with Deep Roll-up</div>
+     </div>
+    </div>
+    <figcaption>Example data: time logged under one epic.</figcaption>
+   </figure>
   </div>
-  <div class="item">
-    <b>Waterline</b>
-    <span>A pipe puzzle game for Android. In development.</span>
-  </div>
+ </section>
 
-  <h2>Contact</h2>
-  <p>Email <a href="mailto:frankyu60@gmail.com">frankyu60@gmail.com</a></p>
+ <section class="games" id="games">
+  <h2>Puzzle games for Android</h2>
+  <article class="game duck">
+   <img src="assets/duck.webp" width="1024" height="500" loading="lazy" alt="Duck Duck Duck! artwork: three duck families on a sunny pond">
+   <div>
+    <h3>Duck Duck Duck!</h3>
+    <p>The pond is packed, and every duck family can only walk straight ahead. Tap the mothers in the right order to lead everyone ashore.</p>
+    <p class="fine">500 hand-picked levels, then endless new ones. Free, with ads.</p>
+    <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id=io.github.resolutionapps.duckduckduck" aria-label="Duck Duck Duck! on Google Play">Get it on Google Play</a><a href="duckduckduck/privacy.html" aria-label="Duck Duck Duck! privacy policy">Privacy policy</a></div>
+   </div>
+  </article>
+  <article class="game hat">
+   <img src="assets/hat.webp" width="1024" height="500" loading="lazy" alt="Last Hat Standing artwork: a laughing fisher in a straw hat">
+   <div>
+    <h3>Last Hat Standing</h3>
+    <p>You can’t make anyone stronger. You can only decide who meets whom first. Arrange the bracket so rivals wear each other out and the old fisher wins.</p>
+    <p class="fine">120 story levels, a daily puzzle and a puzzle maker. Free, with ads.</p>
+    <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id=io.github.resolutionapps.lasthatstanding" aria-label="Last Hat Standing on Google Play">Get it on Google Play</a><a href="lasthatstanding/privacy-policy.html" aria-label="Last Hat Standing privacy policy">Privacy policy</a></div>
+   </div>
+  </article>
+  <article class="game shell">
+   <img src="assets/shell.webp" width="1024" height="500" loading="lazy" alt="Shellnote Cove artwork: Nori cheering in front of a blue sea">
+   <div>
+    <h3>Shellnote Cove</h3>
+    <p>Fit sea-glass blocks onto the board and let the waves wash full lines away. Each line helps Nori rebuild her family’s islands.</p>
+    <p class="fine">100 story levels and 48 places to restore. Free, with ads and optional purchases.</p>
+    <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id=io.github.resolutionapps.shellnotecove" aria-label="Shellnote Cove on Google Play">Get it on Google Play</a><a href="shellnotecove/privacy-policy.html" aria-label="Shellnote Cove privacy policy">Privacy policy</a></div>
+   </div>
+  </article>
+ </section>
 </main>
-<footer>R&amp;E Solution is operated by 9065016 Canada Inc.</footer>
+<footer id="contact">
+ <div class="wrap">
+  <h2>Questions, bugs or ideas? Write to us.</h2>
+  <a class="mail" href="mailto:frankyu60@gmail.com">frankyu60@gmail.com</a>
+  <div class="legal"><span>R&amp;E Solution is operated by 9065016 Canada Inc.</span><a href="https://play.google.com/store/apps/developer?id=R%26E+Solution">All our games on Google Play</a></div>
+ </div>
+</footer>
 </body>
 </html>
