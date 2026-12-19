@@ -178,3 +178,40 @@ footer .sub{margin-top:10px;max-width:36em}
 @media(max-width:520px){.cards,.demo-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){nav .menu{gap:0 16px}.links .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.area{transition:none}}
+
+/* privacy policy pages */
+html[data-show=en] .pol-lang#zh,html[data-show=zh] .pol-lang#en{display:none}
+.pol-switch{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.pol-switch a{padding:4px 12px;font-size:15px;font-weight:600;text-decoration:none}
+.pol-switch a[aria-current=true]{background:var(--ink);color:#fff}
+.pol-hero{padding:clamp(32px,5vw,64px) var(--pad)}
+.pol-hero-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pol-hero h1{font-size:clamp(32px,4.2vw,54px)}
+.pol-hero img{border-radius:16px;width:100%;height:auto}
+.pol-date{margin-top:12px;font-weight:500;opacity:.8}
+.pol-hero.shell .btn{background:#fff;color:#0B3F57}
+.pol-body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding:clamp(36px,5vw,64px) var(--pad) clamp(56px,7vw,96px);align-items:start}
+.pol-toc{display:block;padding:0;position:sticky;top:20px;font-size:15px}
+.pol-toc h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+.pol-toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.pol-toc li a{display:block;padding:6px 0 6px 14px;margin-left:-2px;border-left:2px solid transparent;text-decoration:none;color:var(--soft)}
+.pol-toc li a:hover{color:var(--ink);border-left-color:var(--ink)}
+.pol-text{max-width:720px;font-size:17px}
+.pol-text h2{font-size:24px;margin:40px 0 12px;scroll-margin-top:20px}
+.pol-text p,.pol-text li{color:#33324A}
+.pol-text p+p{margin-top:12px}
+.pol-text ul{padding-left:22px;margin:12px 0}
+.pol-text li{margin:6px 0}
+.pol-text a{color:var(--blue)}
+.pol-text table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+.pol-text th,.pol-text td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.pol-text th{background:#F6F5EE;font-weight:600}
+.pol-glance{background:#F6F5EE;border-radius:14px;padding:20px 24px;margin-bottom:28px}
+.pol-glance h2{font-size:15px!important;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px!important}
+.pol-glance ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pol-glance li{position:relative;padding-left:28px;color:var(--ink)}
+.pol-glance li::before{content:"";position:absolute;left:2px;top:.45em;width:14px;height:8px;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(-45deg)}
+.pol-top{margin-top:40px;font-size:15px}
+.pol-foot{background:var(--sun);padding:24px var(--pad)}
+.pol-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-weight:500}
+@media(max-width:860px){.pol-hero-in,.pol-body{grid-template-columns:minmax(0,1fr)}.pol-toc{position:static}.pol-hero img{max-width:520px}}
