@@ -107,7 +107,7 @@ def footer(lang):
   <h2>{e(t['foot_h'])}</h2>
   <p class="sub">{e(t['foot_p'])}</p>
   <a class="mail" href="mailto:{SITE['email']}">{SITE['email']}</a>
-  <div class="legal"><span>{e(t['operated'])}</span><nav aria-label="{e(t['foot_nav'])}">{links}</nav></div>
+  <div class="legal"><nav aria-label="{e(t['foot_nav'])}">{links}</nav></div>
  </div>
 </footer>
 """
@@ -153,7 +153,7 @@ def demo_section(lang):
     cards = "\n".join(
         f"""   <a class="demo" href="/games/demos/{d['slug']}/">
     <img src="/assets/demos/{d['slug']}.webp" width="640" height="400" loading="lazy" alt="">
-    <div><h3>{e(d['name'])}</h3><p>{e(d['text'][lang])}</p><span class="tag">{e(t['demo_tag'])}</span></div>
+    <div><h3>{e(d['name'])}</h3><p>{e(d['text'].get(lang, d['text']['en']))}</p><span class="tag">{e(t['demo_tag'])}</span></div>
    </a>""" for d in DEMOS)
     return f"""<section class="demos" id="demos" aria-labelledby="demos-h">
  <div class="wrap">
