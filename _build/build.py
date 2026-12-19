@@ -1,0 +1,376 @@
+"""Builds the static pages of randesolution.com.
+
+Run from the repository root:   python _build/build.py
+Edit the text in content.py, then run this again and commit the generated
+files. Folders starting with "_" are not published by GitHub Pages.
+
+To add a browser game demo:
+  1. Put the demo in games/demos/<slug>/index.html (plus its files).
+  2. Put a 16:10 picture at assets/demos/<slug>.webp.
+  3. Add an entry to DEMOS in content.py and run this script.
+"""
+import html, os, sys
+from datetime import date
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from content import SITE, LANGS, PAGES, T, TOOLS, GAMES, DEMOS, SERVICES  # noqa: E402
+
+e = html.escape
+CUR = ' aria-current="page"'
+
+
+def url(lang, page):
+    """Site path of a page in a language, e.g. /zh/tools/."""
+    prefix = "" if lang == "en" else "/" + lang
+    return prefix + ("/" if page == "home" else f"/{page}/")
+
+
+def out_path(lang, page):
+    p = url(lang, page).strip("/")
+    return os.path.join(ROOT, p, "index.html") if p else os.path.join(ROOT, "index.html")
+
+
+def head(lang, page):
+    t = T[lang]
+    title = t["title"][page]
+    desc = t["desc"][page]
+    full = title if page == "home" else f"{title} · {SITE['name']}"
+    alts = "\n".join(
+        f'<link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{SITE["base"]}{url(l, page)}">'
+        for l in LANGS)
+    return f"""<!DOCTYPE html>
+<html lang="{LANGS[lang]['html']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(full)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{SITE['base']}{url(lang, page)}">
+{alts}
+<link rel="alternate" hreflang="x-default" href="{SITE['base']}{url('en', page)}">
+<meta name="theme-color" content="#FFD233">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{e(SITE['name'])}">
+<meta property="og:title" content="{e(full)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{SITE['base']}{url(lang, page)}">
+<meta property="og:image" content="{SITE['base']}/assets/share.png">
+<meta property="og:locale" content="{LANGS[lang]['og']}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v={SITE['version']}">
+</head>
+<body>
+<a class="skip" href="#main">{e(t['skip'])}</a>
+"""
+
+
+def nav(lang, page):
+    t = T[lang]
+    items = "".join(
+        f'<a href="{url(lang, p)}"{CUR if p == page else ""}>{e(t["nav"][p])}</a>'
+        for p in PAGES if p != "home")
+    other = [l for l in LANGS if l != lang]
+    switch = "".join(
+        f'<a class="lang" href="{url(l, page)}" hreflang="{LANGS[l]["hreflang"]}" lang="{LANGS[l]["html"]}">{e(LANGS[l]["label"])}</a>'
+        for l in other)
+    return f"""  <nav aria-label="{e(t['nav_label'])}">
+   <a class="name" href="{url(lang, 'home')}">{e(SITE['name'])}</a>
+   <div class="menu">{items}{switch}</div>
+  </nav>
+"""
+
+
+def pagehead(lang, page):
+    t = T[lang]
+    h = t["head"][page]
+    return f"""<header class="top">
+ <div class="wrap">
+{nav(lang, page)}  <div class="pagehead">
+   <span class="eyebrow">{e(h['eyebrow'])}</span>
+   <h1>{e(h['h1'])}</h1>
+   <p>{e(h['p'])}</p>
+  </div>
+ </div>
+</header>
+"""
+
+
+def footer(lang):
+    t = T[lang]
+    links = "".join(f'<a href="{url(lang, p)}">{e(t["nav"][p])}</a>' for p in PAGES if p != "home")
+    return f"""<footer id="contact">
+ <div class="wrap">
+  <h2>{e(t['foot_h'])}</h2>
+  <p class="sub">{e(t['foot_p'])}</p>
+  <a class="mail" href="mailto:{SITE['email']}">{SITE['email']}</a>
+  <div class="legal"><span>{e(t['operated'])}</span><nav aria-label="{e(t['foot_nav'])}">{links}</nav></div>
+ </div>
+</footer>
+"""
+
+
+def tool_cards(lang):
+    t = T[lang]
+    out = []
+    for k in TOOLS:
+        x = t["tools"][k["id"]]
+        out.append(f"""    <article class="card{' kit' if k.get('kit') else ''}">
+     <img src="/assets/{k['img']}" width="480" height="480" loading="lazy" alt="{e(x['alt'])}">
+     <div>
+      <h3>{e(k['name'])}</h3>
+      <p>{e(x['p'])}</p>
+      <div class="buy"><span class="price">${k['price']}</span><a class="btn" href="{k['url']}" aria-label="{e(t['buy_label'].format(name=k['name']))}">{e(t['buy'])}</a></div>
+     </div>
+    </article>""")
+    return "\n".join(out)
+
+
+def game_articles(lang):
+    t = T[lang]
+    out = []
+    for g in GAMES:
+        x = t["games"][g["id"]]
+        out.append(f"""  <article class="game {g['cls']}">
+   <img src="/assets/{g['img']}" width="1024" height="500" loading="lazy" alt="{e(x['alt'])}">
+   <div>
+    <h3>{e(g['name'])}</h3>
+    <p>{e(x['p'])}</p>
+    <p class="fine">{e(x['fine'])}</p>
+    <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id={g['pkg']}" aria-label="{e(t['play_label'].format(name=g['name']))}">{e(t['play'])}</a><a href="/{g['privacy']}" aria-label="{e(t['privacy_label'].format(name=g['name']))}">{e(t['privacy'])}</a></div>
+   </div>
+  </article>""")
+    return "\n".join(out)
+
+
+def demo_section(lang):
+    if not DEMOS:
+        return ""
+    t = T[lang]
+    cards = "\n".join(
+        f"""   <a class="demo" href="/games/demos/{d['slug']}/">
+    <img src="/assets/demos/{d['slug']}.webp" width="640" height="400" loading="lazy" alt="">
+    <div><h3>{e(d['name'])}</h3><p>{e(d['text'][lang])}</p><span class="tag">{e(t['demo_tag'])}</span></div>
+   </a>""" for d in DEMOS)
+    return f"""<section class="demos" id="demos" aria-labelledby="demos-h">
+ <div class="wrap">
+  <h2 id="demos-h">{e(t['demos_h'])}</h2>
+  <p class="lead">{e(t['demos_p'])}</p>
+  <div class="demo-grid">
+{cards}
+  </div>
+ </div>
+</section>
+"""
+
+
+def page_home(lang):
+    t = T[lang]
+    h = t["home"]
+    areas = "\n".join(
+        f"""   <a class="area a-{a}" href="{url(lang, p)}"><h3>{e(h['areas'][a]['h'])}</h3><p>{e(h['areas'][a]['p'])}</p><span class="go">{e(h['areas'][a]['go'])}</span></a>"""
+        for a, p in (("tools", "tools"), ("games", "games"), ("jira", "jira"), ("work", "services")))
+    ticks = "".join(f"<li>{e(x)}</li>" for x in h["band_list"])
+    # Old one-page links such as /#jira keep working.
+    redirect = "" if lang != "en" else """<script>
+(function(){var m={"#jira":"/jira/","#games":"/games/","#tools":"/tools/"};var h=location.hash;if(m[h])location.replace(m[h]);})();
+</script>
+"""
+    return head(lang, "home") + redirect + f"""<header class="top home">
+ <div class="wrap">
+{nav(lang, 'home')}  <div class="hero">
+   <div class="say">
+    <h1>{e(h['h1'])}</h1>
+    <p>{e(h['p'])}</p>
+    <div class="links"><a class="btn" href="{url(lang, 'services')}">{e(h['cta1'])}</a><a href="#what">{e(h['cta2'])}</a></div>
+   </div>
+   <div class="phones">
+    <img src="/assets/duck-play.webp" width="540" height="960" alt="{e(h['alt1'])}">
+    <img src="/assets/shell-home.webp" width="540" height="960" alt="{e(h['alt2'])}">
+    <img src="/assets/hat-play.webp" width="540" height="960" alt="{e(h['alt3'])}">
+   </div>
+  </div>
+ </div>
+</header>
+<main id="main">
+ <section class="areas" id="what" aria-labelledby="what-h">
+  <div class="wrap">
+   <h2 id="what-h">{e(h['areas_h'])}</h2>
+   <div class="grid4">
+{areas}
+   </div>
+  </div>
+ </section>
+ <section class="band" aria-labelledby="band-h">
+  <div class="wrap">
+   <div>
+    <h2 id="band-h">{e(h['band_h'])}</h2>
+    <p>{e(h['band_p'])}</p>
+    <div class="links"><a class="btn" href="{url(lang, 'services')}">{e(h['band_cta'])}</a></div>
+   </div>
+   <ul class="ticks">{ticks}</ul>
+  </div>
+ </section>
+</main>
+""" + footer(lang) + "</body>\n</html>\n"
+
+
+def page_tools(lang):
+    t = T[lang]
+    p = t["tools_page"]
+    facts = "".join(f"<li>{e(x)}</li>" for x in p["facts"])
+    faq = "\n".join(f"  <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in p["faq"])
+    return head(lang, "tools") + pagehead(lang, "tools") + f"""<main id="main">
+ <section class="tools" aria-label="{e(p['label'])}">
+  <div class="wrap">
+   <ul class="facts">{facts}</ul>
+   <div class="cards">
+{tool_cards(lang)}
+   </div>
+   <p class="more">{e(p['more'])} <a href="{url(lang, 'services')}">{e(p['more_link'])}</a></p>
+  </div>
+ </section>
+ <section class="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+  <h2 id="faq-h">{e(p['faq_h'])}</h2>
+{faq}
+  </div>
+ </section>
+</main>
+""" + footer(lang) + "</body>\n</html>\n"
+
+
+def page_games(lang):
+    t = T[lang]
+    return head(lang, "games") + pagehead(lang, "games") + f"""<main id="main">
+{demo_section(lang)} <section class="games" aria-label="{e(t['games_label'])}">
+{game_articles(lang)}
+ </section>
+ <div class="allgames"><a class="btn" href="https://play.google.com/store/apps/developer?id=R%26E+Solution">{e(t['all_games'])}</a></div>
+</main>
+""" + footer(lang) + "</body>\n</html>\n"
+
+
+def page_jira(lang):
+    t = T[lang]
+    j = t["jira"]
+    return head(lang, "jira") + pagehead(lang, "jira") + f"""<main id="main">
+ <section class="jira">
+  <div class="wrap">
+   <div>
+    <h2>{e(j['h'])}</h2>
+    <p>{e(j['p1'])}</p>
+    <p>{e(j['p2'])}</p>
+    <div class="links">
+     <a class="btn" href="https://frankcellflare.github.io/deep-rollup-docs/">{e(j['guide'])}</a>
+     <a href="https://frankcellflare.github.io/deep-rollup-docs/security.html">{e(j['security'])}</a>
+     <a href="https://frankcellflare.github.io/deep-rollup-docs/support.html">{e(j['support'])}</a>
+    </div>
+   </div>
+   <figure>
+    <div class="tree">
+     <div class="row"><span>{e(j['epic'])}</span></div>
+     <div class="row l1"><span>{e(j['r1'])}</span><b>6h</b></div>
+     <div class="row l2"><span>{e(j['r2'])}</span><b>5h</b></div>
+     <div class="row l2"><span>{e(j['r3'])}</span><b>4h</b></div>
+     <div class="row l1"><span>{e(j['r4'])}</span><b>3h</b></div>
+     <div class="row l2"><span>{e(j['r5'])}</span><b>8h</b></div>
+     <div class="row l2"><span>{e(j['r6'])}</span><b>5h</b></div>
+     <div class="sums">
+      <div><strong>9h</strong>{e(j['one'])}</div>
+      <div><strong>31h</strong>{e(j['deep'])}</div>
+     </div>
+    </div>
+    <figcaption>{e(j['cap'])}</figcaption>
+   </figure>
+  </div>
+ </section>
+</main>
+""" + footer(lang) + "</body>\n</html>\n"
+
+
+ICONS = {
+    "web": '<path d="M3 5h18v14H3z"/><path d="M3 9h18"/>',
+    "tool": '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/>',
+    "data": '<path d="M4 5h16M4 12h16M4 19h16"/><path d="M9 5v14"/>',
+    "app": '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
+    "jira": '<path d="M5 6h14M8 12h11M11 18h8"/>',
+    "fix": '<path d="M4 20l7-7"/><path d="M14 4a5 5 0 0 0 6 6l-3 3-6-6z"/>',
+}
+
+
+def page_services(lang):
+    t = T[lang]
+    s = t["services"]
+    svcs = "\n".join(
+        f"""   <article class="svc"><div class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[k]}</svg></div><h3>{e(s['items'][k]['h'])}</h3><p>{e(s['items'][k]['p'])}</p></article>"""
+        for k in SERVICES)
+    steps = "\n".join(f"   <li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in s["steps"])
+    brief = "".join(f"<li>{e(x)}</li>" for x in s["brief_list"])
+    subject = s["mail_subject"]
+    from urllib.parse import quote
+    mailto = f"mailto:{SITE['email']}?subject={quote(subject)}"
+    return head(lang, "services") + pagehead(lang, "services") + f"""<main id="main">
+ <section class="offer" aria-labelledby="offer-h">
+  <div class="wrap">
+   <h2 id="offer-h">{e(s['offer_h'])}</h2>
+   <div class="grid3">
+{svcs}
+   </div>
+  </div>
+ </section>
+ <section class="steps" aria-labelledby="steps-h">
+  <div class="wrap">
+   <h2 id="steps-h">{e(s['steps_h'])}</h2>
+   <ol>
+{steps}
+   </ol>
+  </div>
+ </section>
+ <section class="brief" aria-labelledby="brief-h">
+  <div class="wrap">
+   <div>
+    <h2 id="brief-h">{e(s['brief_h'])}</h2>
+    <p>{e(s['brief_p'])}</p>
+    <div class="links"><a class="btn" href="{mailto}">{e(s['brief_cta'])}</a></div>
+   </div>
+   <ul class="ticks">{brief}</ul>
+  </div>
+ </section>
+</main>
+""" + footer(lang) + "</body>\n</html>\n"
+
+
+BUILDERS = {"home": page_home, "tools": page_tools, "games": page_games, "jira": page_jira, "services": page_services}
+
+
+def main():
+    written = []
+    for lang in LANGS:
+        for page in PAGES:
+            path = out_path(lang, page)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(BUILDERS[page](lang))
+            written.append(os.path.relpath(path, ROOT))
+    today = date.today().isoformat()
+    urls = []
+    for page in PAGES:
+        for lang in LANGS:
+            alts = "".join(
+                f'<xhtml:link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{SITE["base"]}{url(l, page)}"/>'
+                for l in LANGS)
+            urls.append(f"<url><loc>{SITE['base']}{url(lang, page)}</loc><lastmod>{today}</lastmod>{alts}</url>")
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+                + "\n".join(urls) + "\n</urlset>\n")
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE['base']}/sitemap.xml\n")
+    print("\n".join(written + ["sitemap.xml", "robots.txt"]))
+
+
+if __name__ == "__main__":
+    main()
