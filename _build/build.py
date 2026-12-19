@@ -32,6 +32,27 @@ def out_path(lang, page):
     return os.path.join(ROOT, p, "index.html") if p else os.path.join(ROOT, "index.html")
 
 
+def jsonld(lang, page):
+    import json
+    t = T[lang]
+    data = None
+    if page == "home":
+        data = {"@context": "https://schema.org", "@type": "Organization", "name": SITE["name"],
+                "url": SITE["base"] + "/", "email": SITE["email"], "logo": SITE["base"] + "/assets/apple-touch-icon.png",
+                "areaServed": "CA", "description": t["desc"]["home"]}
+    elif page == "tools":
+        data = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "item": {
+                "@type": "SoftwareApplication", "name": k["name"], "operatingSystem": "Windows 10, Windows 11",
+                "applicationCategory": "BusinessApplication", "image": SITE["base"] + "/assets/" + k["img"],
+                "description": t["tools"][k["id"]]["p"], "url": k["url"],
+                "offers": {"@type": "Offer", "price": str(k["price"]), "priceCurrency": "USD", "url": k["url"]}}}
+            for i, k in enumerate(TOOLS)]}
+    if not data:
+        return ""
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>\n"
+
+
 def head(lang, page):
     t = T[lang]
     title = t["title"][page]
@@ -56,13 +77,17 @@ def head(lang, page):
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE['base']}{url(lang, page)}">
-<meta property="og:image" content="{SITE['base']}/assets/share.png">
+<meta property="og:image" content="{SITE['base']}/assets/share-{lang}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(t['share_alt'])}">
 <meta property="og:locale" content="{LANGS[lang]['og']}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={SITE['version']}">
-</head>
+{jsonld(lang, page)}</head>
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>
 """
@@ -75,7 +100,7 @@ def nav(lang, page):
         for p in PAGES if p != "home")
     other = [l for l in LANGS if l != lang]
     switch = "".join(
-        f'<a class="lang" href="{url(l, page)}" hreflang="{LANGS[l]["hreflang"]}" lang="{LANGS[l]["html"]}">{e(LANGS[l]["label"])}</a>'
+        f'<a class="lang" href="{url(l, page if page in PAGES else "home")}" hreflang="{LANGS[l]["hreflang"]}" lang="{LANGS[l]["html"]}">{e(LANGS[l]["label"])}</a>'
         for l in other)
     return f"""  <nav aria-label="{e(t['nav_label'])}">
    <a class="name" href="{url(lang, 'home')}">{e(SITE['name'])}</a>
@@ -140,7 +165,7 @@ def game_articles(lang):
     <h3>{e(g['name'])}</h3>
     <p>{e(x['p'])}</p>
     <p class="fine">{e(x['fine'])}</p>
-    <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id={g['pkg']}" aria-label="{e(t['play_label'].format(name=g['name']))}">{e(t['play'])}</a><a href="/{g['privacy']}" aria-label="{e(t['privacy_label'].format(name=g['name']))}">{e(t['privacy'])}</a></div>
+    <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id={g['pkg']}" aria-label="{e(t['play_label'].format(name=g['name']))}">{e(t['play'])}</a><a href="/{g['privacy']}{'#zh' if lang == 'zh' else ''}" aria-label="{e(t['privacy_label'].format(name=g['name']))}">{e(t['privacy'])}</a></div>
    </div>
   </article>""")
     return "\n".join(out)
@@ -246,7 +271,8 @@ def page_tools(lang):
 def page_games(lang):
     t = T[lang]
     return head(lang, "games") + pagehead(lang, "games") + f"""<main id="main">
-{demo_section(lang)} <section class="games" aria-label="{e(t['games_label'])}">
+{demo_section(lang)} <section class="games" aria-labelledby="gp-h">
+  <h2 id="gp-h">{e(t['games_label'])}</h2>
 {game_articles(lang)}
  </section>
  <div class="allgames"><a class="btn" href="https://play.google.com/store/apps/developer?id=R%26E+Solution">{e(t['all_games'])}</a></div>
@@ -344,6 +370,26 @@ def page_services(lang):
 """ + footer(lang) + "</body>\n</html>\n"
 
 
+def page_404():
+    t = T["en"]
+    rows = "".join(
+        f'<p lang="{LANGS[l]["html"]}" style="margin-top:14px"><a href="{url(l, "home")}">{e(T[l]["nf_link"])}</a></p>' for l in LANGS)
+    return head("en", "home").replace("<title>", "<title>404 · ", 1).replace(
+        '<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1) + f"""<header class="top">
+ <div class="wrap">
+{nav("en", "404")}  <div class="pagehead">
+   <span class="eyebrow">404</span>
+   <h1>{e(t['nf_h'])}</h1>
+   <p lang="zh-Hans" style="margin-top:14px">{e(T['zh']['nf_h'])}</p>
+   <p lang="fr-CA" style="margin-top:6px">{e(T['fr']['nf_h'])}</p>
+   {rows}
+  </div>
+ </div>
+</header>
+<main id="main"></main>
+""" + footer("en") + "</body>\n</html>\n"
+
+
 BUILDERS = {"home": page_home, "tools": page_tools, "games": page_games, "jira": page_jira, "services": page_services}
 
 
@@ -364,6 +410,11 @@ def main():
                 f'<xhtml:link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{SITE["base"]}{url(l, page)}"/>'
                 for l in LANGS)
             urls.append(f"<url><loc>{SITE['base']}{url(lang, page)}</loc><lastmod>{today}</lastmod>{alts}</url>")
+    for pp in ("duckduckduck/privacy.html", "lasthatstanding/privacy-policy.html", "shellnotecove/privacy-policy.html"):
+        urls.append(f"<url><loc>{SITE['base']}/{pp}</loc><lastmod>{today}</lastmod></url>")
+    with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(page_404())
+    written.append("404.html")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                 + "\n".join(urls) + "\n</urlset>\n")

@@ -1,0 +1,12 @@
+# Building randesolution.com
+
+Pages are generated. Edit the sources, run the scripts, commit everything.
+
+| What | Edit | Then run |
+|---|---|---|
+| Site text (en / zh / fr), products, games, demos | `_build/content.py` | `python _build/build.py` |
+| Privacy policy text | `_build/privacy/<game>.<lang>.html` | `python _build/privacy.py` |
+| Social share pictures | `_build/share.py` | `python _build/share.py` (needs Playwright) |
+| Styles | `assets/site.css` | bump `version` in `content.py`, run `build.py` |
+
+Folders starting with `_` are not published. Do not edit generated HTML by hand.

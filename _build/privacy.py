@@ -127,8 +127,13 @@ def page(game):
 <link rel="canonical" href="https://randesolution.com/{g['out']}">
 <meta name="theme-color" content="#FFD233">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:url" content="https://randesolution.com/{g['out']}">
+<meta property="og:image" content="https://randesolution.com/assets/{g['img']}">
 <link rel="preload" href="/assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 </head>
 <body class="pol">
 <header class="top">

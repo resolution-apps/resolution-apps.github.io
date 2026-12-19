@@ -5,7 +5,7 @@ SITE = {
     "name": "R&E Solution",
     "base": "https://randesolution.com",
     "email": "contact@randesolution.com",
-    "version": "4",  # bump when assets/site.css changes, so browsers reload it
+    "version": "6",  # bump when assets/site.css changes, so browsers reload it
 }
 
 LANGS = {
@@ -48,6 +48,9 @@ SERVICES = ["web", "tool", "data", "app", "jira", "fix"]
 T = {
 "en": {
     "skip": "Skip to content",
+    "share_alt": "R&E Solution: Windows tools, puzzle games, a Jira app and custom websites, made in Canada",
+    "nf_h": "This page could not be found.",
+    "nf_link": "Go to the home page",
     "nav_label": "Main",
     "foot_nav": "Site",
     "nav": {"home": "Home", "tools": "Windows tools", "games": "Games", "jira": "Jira app", "services": "Hire us"},
@@ -59,7 +62,7 @@ T = {
         "services": "Websites, tools and apps made to order",
     },
     "desc": {
-        "home": "R&E Solution is a small Canadian software studio. We make Windows tools for office files, a Jira app and puzzle games, and we build websites and custom tools for clients.",
+        "home": "A small Canadian software studio. Windows tools for office files, a Jira app and puzzle games, plus custom websites and tools for clients.",
         "tools": "Small Windows apps that merge and dedupe Excel files, pull invoice data out of PDFs and batch rename files. No install, works offline.",
         "games": "Puzzle games for Android by R&E Solution: Duck Duck Duck!, Last Hat Standing and Shellnote Cove, plus game demos you can play in the browser.",
         "jira": "Deep Roll-up for Jira adds up time, estimates and story points across every level of your issues, not just one level down.",
@@ -123,7 +126,7 @@ T = {
         "kit": {"p": "All three tools in one download, for less than buying them one by one.", "alt": "Office File Toolkit bundle product image"},
     },
     "buy": "Buy on Gumroad", "buy_label": "Buy {name} on Gumroad",
-    "games_label": "Games on Google Play",
+    "games_label": "On Google Play",
     "games": {
         "duck": {"p": "The pond is packed, and every duck family can only walk straight ahead. Tap the mothers in the right order to lead everyone ashore.",
                  "fine": "500 hand-picked levels, then endless new ones. Free, with ads.",
@@ -180,6 +183,9 @@ T = {
 
 "zh": {
     "skip": "跳到正文",
+    "share_alt": "R&E Solution：Windows 工具、益智游戏、Jira 插件和网站定制开发，加拿大出品",
+    "nf_h": "找不到这个页面。",
+    "nf_link": "返回中文首页",
     "nav_label": "主菜单",
     "foot_nav": "网站导航",
     "nav": {"home": "首页", "tools": "Windows 工具", "games": "游戏", "jira": "Jira 插件", "services": "定制开发"},
@@ -187,7 +193,7 @@ T = {
         "home": "R&E Solution · 加拿大软件工作室",
         "tools": "整理办公文件的 Windows 小工具",
         "games": "益智游戏",
-        "jira": "Deep Roll-up for Jira",
+        "jira": "Deep Roll-up for Jira 插件",
         "services": "网站、工具和 App 定制开发",
     },
     "desc": {
@@ -255,7 +261,7 @@ T = {
         "kit": {"p": "三个工具一次打包下载，比分开买更便宜。", "alt": "Office File Toolkit 套装产品图"},
     },
     "buy": "在 Gumroad 购买", "buy_label": "在 Gumroad 购买 {name}",
-    "games_label": "Google Play 上的游戏",
+    "games_label": "已上架 Google Play",
     "games": {
         "duck": {"p": "池塘挤满了鸭子，每个鸭子家族只能直着往前走。按正确的顺序点鸭妈妈，带所有鸭子上岸。",
                  "fine": "500 个精选关卡，之后还有无限新关卡。免费，有广告。",
@@ -311,6 +317,9 @@ T = {
 },
 "fr": {
     "skip": "Aller au contenu",
+    "share_alt": "R&E Solution : outils Windows, jeux de réflexion, app Jira et sites web sur mesure, faits au Canada",
+    "nf_h": "Cette page est introuvable.",
+    "nf_link": "Retour à l’accueil en français",
     "nav_label": "Menu principal",
     "foot_nav": "Plan du site",
     "nav": {"home": "Accueil", "tools": "Outils Windows", "games": "Jeux", "jira": "App Jira", "services": "Nous engager"},
@@ -318,15 +327,15 @@ T = {
         "home": "R&E Solution · Studio de logiciels au Canada",
         "tools": "Outils Windows pour fichiers de bureau en désordre",
         "games": "Jeux de réflexion",
-        "jira": "Deep Roll-up for Jira",
+        "jira": "Deep Roll-up for Jira, app pour Jira Cloud",
         "services": "Sites web, outils et applications sur mesure",
     },
     "desc": {
-        "home": "R&E Solution est un petit studio de logiciels canadien. Nous créons des outils Windows pour les fichiers de bureau, une application Jira et des jeux de réflexion, ainsi que des sites web et des outils sur mesure pour nos clients.",
-        "tools": "De petites applications Windows pour fusionner et dédoublonner des fichiers Excel, extraire les données de factures PDF et renommer des fichiers en lot. Sans installation, hors ligne.",
+        "home": "Petit studio de logiciels canadien : outils Windows pour fichiers de bureau, app Jira, jeux de réflexion, et sites web ou outils sur mesure.",
+        "tools": "Applications Windows pour fusionner et dédoublonner des fichiers Excel, extraire les données de factures PDF et renommer des fichiers en lot.",
         "games": "Les jeux de réflexion Android de R&E Solution : Duck Duck Duck!, Last Hat Standing et Shellnote Cove, ainsi que des démos jouables dans le navigateur.",
         "jira": "Deep Roll-up for Jira additionne le temps, les estimations et les points d’histoire à tous les niveaux de vos tickets, pas seulement un niveau plus bas.",
-        "services": "Nous créons des sites web, des outils de gestion, de l’automatisation de données et des applications mobiles pour les petites entreprises. Prix fixe, en anglais ou en chinois.",
+        "services": "Sites web, outils de gestion, automatisation de données et applications mobiles pour petites entreprises, à prix fixe.",
     },
     "head": {
         "tools": {"eyebrow": "Outils Windows", "h1": "Des outils pour les fichiers en désordre",
@@ -386,7 +395,7 @@ T = {
         "kit": {"p": "Les trois outils en un seul téléchargement, à moindre coût que séparément.", "alt": "Image de l’ensemble Office File Toolkit"},
     },
     "buy": "Acheter sur Gumroad", "buy_label": "Acheter {name} sur Gumroad",
-    "games_label": "Jeux sur Google Play",
+    "games_label": "Sur Google Play",
     "games": {
         "duck": {"p": "L’étang est bondé, et chaque famille de canards ne peut avancer que tout droit. Touchez les mamans dans le bon ordre pour ramener tout le monde sur la rive.",
                  "fine": "500 niveaux choisis à la main, puis des niveaux sans fin. Gratuit, avec publicités.",
