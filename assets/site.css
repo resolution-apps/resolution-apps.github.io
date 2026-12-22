@@ -220,3 +220,6 @@ html[data-show=en] .pol-lang#zh,html[data-show=zh] .pol-lang#en{display:none}
 .card .buy{flex-wrap:wrap}
 .card .btn{white-space:nowrap;flex:1 0 auto}
 @media(max-width:860px){.pol-toc{display:none}}
+.pol-hero.deepvein{background:#12343B;color:#fff}
+.pol-hero.deepvein a:not(.btn){color:#fff}
+.pol-hero-in.noimg{grid-template-columns:minmax(0,1fr)}

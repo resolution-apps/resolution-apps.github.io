@@ -410,7 +410,8 @@ def main():
                 f'<xhtml:link rel="alternate" hreflang="{LANGS[l]["hreflang"]}" href="{SITE["base"]}{url(l, page)}"/>'
                 for l in LANGS)
             urls.append(f"<url><loc>{SITE['base']}{url(lang, page)}</loc><lastmod>{today}</lastmod>{alts}</url>")
-    for pp in ("duckduckduck/privacy.html", "lasthatstanding/privacy-policy.html", "shellnotecove/privacy-policy.html"):
+    for pp in ("duckduckduck/privacy.html", "lasthatstanding/privacy-policy.html", "shellnotecove/privacy-policy.html",
+               "deepveinrng/privacy-policy.html"):
         urls.append(f"<url><loc>{SITE['base']}/{pp}</loc><lastmod>{today}</lastmod></url>")
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(page_404())

@@ -5,7 +5,7 @@ SITE = {
     "name": "R&E Solution",
     "base": "https://randesolution.com",
     "email": "contact@randesolution.com",
-    "version": "6",  # bump when assets/site.css changes, so browsers reload it
+    "version": "7",  # bump when assets/site.css changes, so browsers reload it
 }
 
 LANGS = {

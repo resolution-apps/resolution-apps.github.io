@@ -24,6 +24,11 @@ GAMES = {
               "pkg": "io.github.resolutionapps.shellnotecove",
               "glance": {"en": ["No account, no sign-up", "Progress stays on your device", "Ads through Google AdMob; payments handled by Google Play"],
                          "zh": ["无需注册账号", "进度保存在你的设备上", "通过 Google AdMob 展示广告；付款由 Google Play 处理"]}},
+    # Not on Google Play yet: no picture and no store button until it launches.
+    "deepvein": {"name": "Deep Vein RNG", "out": "deepveinrng/privacy-policy.html", "img": None, "cls": "deepvein",
+                 "pkg": None,
+                 "glance": {"en": ["No account, no sign-up", "Progress and items stay on your device", "Ads through Google AdMob, removable with a purchase; leaderboards only if you use Google Play Games"],
+                            "zh": ["无需注册账号", "进度和物品保存在你的设备上", "通过 Google AdMob 展示广告，可内购移除；只有使用 Google Play 游戏时才会上传排行榜成绩"]}},
 }
 
 UI = {
@@ -80,17 +85,20 @@ def page(game):
         if glance:
             glance_html = f'<aside class="pol-glance" aria-label="{e(u["glance"])}"><h2>{e(u["glance"])}</h2><ul>' + "".join(
                 f"<li>{e(x)}</li>" for x in glance) + "</ul></aside>"
+        play = (f'<a class="btn" href="https://play.google.com/store/apps/details?id={g["pkg"]}">{e(u["play"])}</a>'
+                if g["pkg"] else "")
+        img = f'<img src="/assets/{g["img"]}" width="1024" height="500" alt="">' if g["img"] else ""
         toc_html = "".join(f'<li><a href="#{sid}">{t}</a></li>' for sid, t in toc)
         blocks.append(f"""<div class="pol-lang" id="{l}" lang="{LANG_NAMES[l][0]}">
  <section class="pol-hero {g['cls']}">
-  <div class="wrap pol-hero-in">
+  <div class="wrap pol-hero-in{'' if g['img'] else ' noimg'}">
    <div>
     <span class="eyebrow">{e(g['name'])} · {e(u['label'])}</span>
     <h1>{h1}</h1>
     <p class="pol-date">{date}</p>
-    <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id={g['pkg']}">{e(u['play'])}</a><a href="{u['games']}">{e(u['back'])}</a></div>
+    <div class="links">{play}<a href="{u['games']}">{e(u['back'])}</a></div>
    </div>
-   <img src="/assets/{g['img']}" width="1024" height="500" alt="">
+   {img}
   </div>
  </section>
  <div class="wrap pol-body">
@@ -131,9 +139,9 @@ def page(game):
 <meta property="og:type" content="article">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:url" content="https://randesolution.com/{g['out']}">
-<meta property="og:image" content="https://randesolution.com/assets/{g['img']}">
+<meta property="og:image" content="https://randesolution.com/assets/{g['img'] or 'share-en.png'}">
 <link rel="preload" href="/assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 </head>
 <body class="pol">
 <header class="top">
