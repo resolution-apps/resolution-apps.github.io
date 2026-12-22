@@ -5,7 +5,7 @@ SITE = {
     "name": "R&E Solution",
     "base": "https://randesolution.com",
     "email": "contact@randesolution.com",
-    "version": "7",  # bump when assets/site.css changes, so browsers reload it
+    "version": "8",  # bump when assets/site.css changes, so browsers reload it
 }
 
 LANGS = {
@@ -43,7 +43,7 @@ GAMES = [
 #           "zh": "点一下冻住一辆车，让后面的车撞上冰块。"}},
 DEMOS = []
 
-SERVICES = ["web", "tool", "data", "app", "jira", "fix"]
+SERVICES = ["web", "tool", "data", "app", "fix"]
 
 T = {
 "en": {
@@ -161,7 +161,6 @@ T = {
             "tool": {"h": "Windows and web tools", "p": "Small apps that do one job well for your team, from a price calculator to an internal order tracker."},
             "data": {"h": "Excel and data automation", "p": "Turn hours of copying between spreadsheets, PDFs and folders into one click."},
             "app": {"h": "Mobile apps and games", "p": "Android apps and casual games, from a playable prototype to a release on Google Play."},
-            "jira": {"h": "Jira and Atlassian apps", "p": "Custom panels, reports and automations for Jira Cloud."},
             "fix": {"h": "Fixes and updates", "p": "Have a site or script that half works? We can fix, speed up or extend what you already have."},
         },
         "steps_h": "How it works",
@@ -296,7 +295,6 @@ T = {
             "tool": {"h": "Windows 和网页工具", "p": "为你的团队专门做一件事的小程序，比如报价计算器、内部订单跟踪表。"},
             "data": {"h": "Excel 和数据自动化", "p": "把在表格、PDF 和文件夹之间来回复制的几个小时，变成点一下就完成。"},
             "app": {"h": "手机 App 和游戏", "p": "安卓 App 和休闲游戏，从可玩的原型一直到上架 Google Play。"},
-            "jira": {"h": "Jira 和 Atlassian 插件", "p": "为 Jira Cloud 定制面板、报表和自动化。"},
             "fix": {"h": "修复和升级", "p": "网站或脚本只能用一半？我们可以修好、提速，或者在现有基础上加功能。"},
         },
         "steps_h": "合作流程",
@@ -430,7 +428,6 @@ T = {
             "tool": {"h": "Outils Windows et web", "p": "De petites applications qui font une seule tâche, et bien, pour votre équipe : d’un calculateur de prix à un suivi de commandes interne."},
             "data": {"h": "Automatisation Excel et données", "p": "Transformez des heures de copier-coller entre tableurs, PDF et dossiers en un seul clic."},
             "app": {"h": "Applications et jeux mobiles", "p": "Applications Android et jeux grand public, du prototype jouable à la publication sur Google Play."},
-            "jira": {"h": "Applications Jira et Atlassian", "p": "Panneaux, rapports et automatisations sur mesure pour Jira Cloud."},
             "fix": {"h": "Corrections et mises à jour", "p": "Un site ou un script qui fonctionne à moitié? Nous pouvons le corriger, l’accélérer ou l’enrichir."},
         },
         "steps_h": "Comment ça marche",

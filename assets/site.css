@@ -223,3 +223,5 @@ html[data-show=en] .pol-lang#zh,html[data-show=zh] .pol-lang#en{display:none}
 .pol-hero.deepvein{background:#12343B;color:#fff}
 .pol-hero.deepvein a:not(.btn){color:#fff}
 .pol-hero-in.noimg{grid-template-columns:minmax(0,1fr)}
+/* five services: three on the first row, two on the second */
+@media(min-width:861px){.offer .grid3{grid-template-columns:repeat(6,minmax(0,1fr))}.offer .svc{grid-column:span 2}.offer .svc:nth-child(n+4){grid-column:span 3}}
