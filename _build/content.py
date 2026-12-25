@@ -5,7 +5,7 @@ SITE = {
     "name": "R&E Solution",
     "base": "https://randesolution.com",
     "email": "contact@randesolution.com",
-    "version": "8",  # bump when assets/site.css changes, so browsers reload it
+    "version": "9",  # bump when assets/site.css changes, so browsers reload it
 }
 
 LANGS = {
@@ -14,7 +14,7 @@ LANGS = {
     "fr": {"html": "fr-CA", "hreflang": "fr", "og": "fr_CA", "label": "Français"},
 }
 
-PAGES = ["home", "tools", "games", "jira", "services"]
+PAGES = ["home", "tools", "games", "services"]
 
 TOOLS = [
     {"id": "excel", "name": "Excel Merge & Dedupe", "price": 12, "img": "tool-excel.webp",
@@ -36,36 +36,40 @@ GAMES = [
      "pkg": "io.github.resolutionapps.shellnotecove", "privacy": "shellnotecove/privacy-policy.html"},
 ]
 
-# Browser demos shown at the top of the Games page. The section is hidden while
-# this list is empty. Example entry:
-# {"slug": "freeze-crash", "name": "Freeze Crash",
-#  "text": {"en": "Tap to freeze a car and let the others crash into the ice.",
-#           "zh": "点一下冻住一辆车，让后面的车撞上冰块。"}},
-DEMOS = []
+# Browser games shown at the top of the Games page, in this order. The section
+# is hidden while this list is empty. For each game:
+#   1. put its files in play/<slug>/ (index.html plus the rest)
+#   2. put a 16:10 picture at assets/demos/<slug>.webp
+#   3. add an entry here and run: python _build/build.py
+# "needs": "desktop" and "age" are optional and add a label to the card.
+DEMOS = [
+    {"slug": "cold-bore", "name": "Cold Bore", "needs": "desktop", "age": 16,
+     "text": {"en": "A realistic 3D sniper game. Bullets drop, drift in the wind and take time to land, and a flash off your scope can give you away. One training range and 20 missions.",
+              "zh": "写实风格的 3D 狙击游戏。子弹会下坠、会被风吹偏，飞到目标也需要时间；瞄准镜反光还可能暴露你的位置。1 个训练场，20 个任务。游戏内为英文。",
+              "fr": "Un jeu de tir de précision réaliste en 3D. Les balles tombent, dérivent avec le vent et mettent du temps à arriver, et un reflet dans votre lunette peut vous trahir. Un champ de tir et 20 missions. Jeu en anglais."}},
+]
 
 SERVICES = ["web", "tool", "data", "app", "fix"]
 
 T = {
 "en": {
     "skip": "Skip to content",
-    "share_alt": "R&E Solution: Windows tools, puzzle games, a Jira app and custom websites, made in Canada",
+    "share_alt": "R&E Solution: Windows tools, puzzle games and custom websites, made in Canada",
     "nf_h": "This page could not be found.",
     "nf_link": "Go to the home page",
     "nav_label": "Main",
     "foot_nav": "Site",
-    "nav": {"home": "Home", "tools": "Windows tools", "games": "Games", "jira": "Jira app", "services": "Hire us"},
+    "nav": {"home": "Home", "tools": "Windows tools", "games": "Games", "services": "Hire us"},
     "title": {
         "home": "R&E Solution · Software studio in Canada",
         "tools": "Windows tools for messy office files",
         "games": "Puzzle games",
-        "jira": "Deep Roll-up for Jira",
         "services": "Websites, tools and apps made to order",
     },
     "desc": {
-        "home": "A small Canadian software studio. Windows tools for office files, a Jira app and puzzle games, plus custom websites and tools for clients.",
+        "home": "A small Canadian software studio. Windows tools for office files and puzzle games, plus custom websites and tools for clients.",
         "tools": "Small Windows apps that merge and dedupe Excel files, pull invoice data out of PDFs and batch rename files. No install, works offline.",
         "games": "Puzzle games for Android by R&E Solution: Duck Duck Duck!, Last Hat Standing and Shellnote Cove, plus game demos you can play in the browser.",
-        "jira": "Deep Roll-up for Jira adds up time, estimates and story points across every level of your issues, not just one level down.",
         "services": "We build websites, small business tools, data automation and mobile apps for small businesses. Fixed quotes, plain English or Chinese.",
     },
     "head": {
@@ -73,8 +77,6 @@ T = {
                   "p": "Small desktop apps for the file chores that eat an afternoon: merging spreadsheets, copying invoice totals out of PDFs and tidying folders full of badly named files."},
         "games": {"eyebrow": "Games", "h1": "Puzzle games, made in Canada",
                   "p": "Short, original puzzles for Android, free with ads. New ideas will appear here as browser demos first."},
-        "jira": {"eyebrow": "Jira app", "h1": "See the real total of every epic",
-                 "p": "Deep Roll-up is a panel for Jira that adds up work across every level of your issues."},
         "services": {"eyebrow": "Hire us", "h1": "Need a website or a tool built?",
                      "p": "We are a small studio that ships its own products. We can build yours too: websites, small business tools, data automation and mobile apps, at a fixed price agreed up front."},
     },
@@ -82,7 +84,7 @@ T = {
     "foot_p": "We reply within two business days, in English or Chinese.",
     "home": {
         "h1": "Software, tools and games, made in Canada",
-        "p": "R&E Solution is a small software studio. We make Windows tools, a Jira app and puzzle games, and we build websites and custom tools for other businesses.",
+        "p": "R&E Solution is a small software studio. We make Windows tools and puzzle games, and we build websites and custom tools for other businesses.",
         "cta1": "Start a project", "cta2": "See what we make",
         "alt1": "Duck Duck Duck! level with duck families and frogs on a pond",
         "alt2": "Shellnote Cove home screen: Nori walking along the beach with a red bucket",
@@ -90,8 +92,7 @@ T = {
         "areas_h": "What we make",
         "areas": {
             "tools": {"h": "Windows tools", "p": "Merge Excel files, pull invoice data out of PDFs and rename files in bulk. No install, works offline.", "go": "See the tools"},
-            "games": {"h": "Puzzle games", "p": "Three original puzzle games on Google Play, with more on the way.", "go": "Play the games"},
-            "jira": {"h": "Deep Roll-up for Jira", "p": "Adds up time, estimates and story points across every level of your issues.", "go": "About the app"},
+            "games": {"h": "Puzzle games", "p": "Three original puzzle games on Google Play, plus new games you can play right in your browser.", "go": "Play the games"},
             "work": {"h": "Custom work", "p": "Websites, business tools, data automation and apps, built for you at a fixed price.", "go": "Hire us"},
         },
         "band_h": "Your project, built by people who ship",
@@ -143,17 +144,7 @@ T = {
     "all_games": "All our games on Google Play",
     "demos_h": "Play in your browser",
     "demos_p": "Early versions of games we are working on. They may change a lot, and your feedback helps decide what we build next.",
-    "demo_tag": "Demo",
-    "jira": {
-        "h": "Deep Roll-up for Jira",
-        "p1": "Jira adds up logged time one level down. Deep Roll-up is a panel that adds up every level, so an epic also counts the sub-tasks under its tasks.",
-        "p2": "It totals time spent, estimates and story points, and shows how much of the work is done. There is nothing to configure, and people only see totals for work they have permission to view.",
-        "guide": "Read the user guide", "security": "Security", "support": "Support",
-        "epic": "Epic: Checkout redesign", "r1": "Payment form", "r2": "Card validation", "r3": "Error messages",
-        "r4": "Order summary", "r5": "Tax lines", "r6": "Mobile layout",
-        "one": "one level down", "deep": "with Deep Roll-up",
-        "cap": "Example data: time logged under one epic.",
-    },
+    "demo_tag": "Test version", "demo_go": "Play now", "demo_needs": {"desktop": "Computer, mouse and keyboard"}, "demo_age": "Violence, {n}+",
     "services": {
         "offer_h": "What we can build for you",
         "items": {
@@ -182,24 +173,22 @@ T = {
 
 "zh": {
     "skip": "跳到正文",
-    "share_alt": "R&E Solution：Windows 工具、益智游戏、Jira 插件和网站定制开发，加拿大出品",
+    "share_alt": "R&E Solution：Windows 工具、益智游戏和网站定制开发，加拿大出品",
     "nf_h": "找不到这个页面。",
     "nf_link": "返回中文首页",
     "nav_label": "主菜单",
     "foot_nav": "网站导航",
-    "nav": {"home": "首页", "tools": "Windows 工具", "games": "游戏", "jira": "Jira 插件", "services": "定制开发"},
+    "nav": {"home": "首页", "tools": "Windows 工具", "games": "游戏", "services": "定制开发"},
     "title": {
         "home": "R&E Solution · 加拿大软件工作室",
         "tools": "整理办公文件的 Windows 小工具",
         "games": "益智游戏",
-        "jira": "Deep Roll-up for Jira 插件",
         "services": "网站、工具和 App 定制开发",
     },
     "desc": {
-        "home": "R&E Solution 是一家加拿大的小型软件工作室，开发 Windows 办公工具、Jira 插件和益智游戏，也为客户定制网站和工具。",
+        "home": "R&E Solution 是一家加拿大的小型软件工作室，开发 Windows 办公工具和益智游戏，也为客户定制网站和工具。",
         "tools": "合并去重 Excel、把 PDF 发票数据提取到 Excel、批量重命名文件的 Windows 小工具。免安装，离线使用。",
         "games": "R&E Solution 的安卓益智游戏：Duck Duck Duck!、Last Hat Standing 和 Shellnote Cove，还有可以在浏览器里直接玩的游戏试玩版。",
-        "jira": "Deep Roll-up for Jira 能把工时、预估和故事点按所有层级汇总，而不只是往下一层。",
         "services": "为小企业定制网站、业务小工具、数据自动化和手机 App。先报固定价格，中英文沟通都可以。",
     },
     "head": {
@@ -207,8 +196,6 @@ T = {
                   "p": "几个小巧的桌面工具，专门处理那些一做就是一下午的文件杂活：合并表格、从 PDF 里抄发票金额、整理满是乱名文件的文件夹。"},
         "games": {"eyebrow": "游戏", "h1": "加拿大出品的益智游戏",
                   "p": "原创的安卓小游戏，免费、有广告。新游戏会先以浏览器试玩版的形式放在这里。"},
-        "jira": {"eyebrow": "Jira 插件", "h1": "看到每个史诗的真实总数",
-                 "p": "Deep Roll-up 是一个 Jira 面板，把所有层级问题的工作量加在一起。"},
         "services": {"eyebrow": "定制开发", "h1": "想做个网站或工具？",
                      "p": "我们是一家自己做产品、自己上线的小工作室，也可以帮你做：网站、业务小工具、数据自动化和手机 App，开工前先谈好固定价格。"},
     },
@@ -216,7 +203,7 @@ T = {
     "foot_p": "我们会在两个工作日内回复，中文英文都可以。",
     "home": {
         "h1": "软件、工具和游戏，加拿大出品",
-        "p": "R&E Solution 是一家小型软件工作室。我们开发 Windows 工具、Jira 插件和益智游戏，也为其他企业定制网站和工具。",
+        "p": "R&E Solution 是一家小型软件工作室。我们开发 Windows 工具和益智游戏，也为其他企业定制网站和工具。",
         "cta1": "咨询项目", "cta2": "看看我们的作品",
         "alt1": "Duck Duck Duck! 关卡画面：池塘里的鸭子家族和青蛙",
         "alt2": "Shellnote Cove 首页画面：Nori 提着红色小桶走在沙滩上",
@@ -224,8 +211,7 @@ T = {
         "areas_h": "我们做什么",
         "areas": {
             "tools": {"h": "Windows 工具", "p": "合并 Excel、从 PDF 提取发票数据、批量重命名文件。免安装，离线使用。", "go": "查看工具"},
-            "games": {"h": "益智游戏", "p": "三款已上架 Google Play 的原创益智游戏，更多新作正在开发中。", "go": "去玩游戏"},
-            "jira": {"h": "Deep Roll-up for Jira", "p": "把所有层级问题的工时、预估和故事点加在一起。", "go": "了解插件"},
+            "games": {"h": "益智游戏", "p": "三款已上架 Google Play 的原创益智游戏，还有可以直接在浏览器里玩的新游戏。", "go": "去玩游戏"},
             "work": {"h": "定制开发", "p": "网站、业务工具、数据自动化和 App，按固定价格为你定做。", "go": "联系我们"},
         },
         "band_h": "交给真正做过产品的人",
@@ -277,17 +263,7 @@ T = {
     "all_games": "在 Google Play 查看我们的全部游戏",
     "demos_h": "在浏览器里试玩",
     "demos_p": "我们正在开发的游戏的早期版本。之后可能会大改，你的反馈会影响我们接下来做什么。",
-    "demo_tag": "试玩版",
-    "jira": {
-        "h": "Deep Roll-up for Jira",
-        "p1": "Jira 只会把记录的工时往下加一层。Deep Roll-up 是一个面板，会把所有层级都加起来，所以史诗也会算上它下面任务的子任务。",
-        "p2": "它汇总已用工时、预估和故事点，并显示完成了多少。不需要任何设置，而且每个人只能看到自己有权限查看的工作的汇总。",
-        "guide": "阅读使用指南", "security": "安全说明", "support": "支持",
-        "epic": "史诗：结账流程改版", "r1": "支付表单", "r2": "银行卡校验", "r3": "错误提示",
-        "r4": "订单摘要", "r5": "税费明细", "r6": "移动端布局",
-        "one": "只算下一层", "deep": "用 Deep Roll-up",
-        "cap": "示例数据：一个史诗下记录的工时。",
-    },
+    "demo_tag": "测试版", "demo_go": "开始玩", "demo_needs": {"desktop": "需要电脑、鼠标和键盘"}, "demo_age": "含暴力内容，{n}+",
     "services": {
         "offer_h": "我们可以为你做",
         "items": {
@@ -315,24 +291,22 @@ T = {
 },
 "fr": {
     "skip": "Aller au contenu",
-    "share_alt": "R&E Solution : outils Windows, jeux de réflexion, app Jira et sites web sur mesure, faits au Canada",
+    "share_alt": "R&E Solution : outils Windows, jeux de réflexion et sites web sur mesure, faits au Canada",
     "nf_h": "Cette page est introuvable.",
     "nf_link": "Retour à l’accueil en français",
     "nav_label": "Menu principal",
     "foot_nav": "Plan du site",
-    "nav": {"home": "Accueil", "tools": "Outils Windows", "games": "Jeux", "jira": "App Jira", "services": "Nous engager"},
+    "nav": {"home": "Accueil", "tools": "Outils Windows", "games": "Jeux", "services": "Nous engager"},
     "title": {
         "home": "R&E Solution · Studio de logiciels au Canada",
         "tools": "Outils Windows pour fichiers de bureau en désordre",
         "games": "Jeux de réflexion",
-        "jira": "Deep Roll-up for Jira, app pour Jira Cloud",
         "services": "Sites web, outils et applications sur mesure",
     },
     "desc": {
-        "home": "Petit studio de logiciels canadien : outils Windows pour fichiers de bureau, app Jira, jeux de réflexion, et sites web ou outils sur mesure.",
+        "home": "Petit studio de logiciels canadien : outils Windows pour fichiers de bureau, jeux de réflexion, et sites web ou outils sur mesure.",
         "tools": "Applications Windows pour fusionner et dédoublonner des fichiers Excel, extraire les données de factures PDF et renommer des fichiers en lot.",
         "games": "Les jeux de réflexion Android de R&E Solution : Duck Duck Duck!, Last Hat Standing et Shellnote Cove, ainsi que des démos jouables dans le navigateur.",
-        "jira": "Deep Roll-up for Jira additionne le temps, les estimations et les points d’histoire à tous les niveaux de vos tickets, pas seulement un niveau plus bas.",
         "services": "Sites web, outils de gestion, automatisation de données et applications mobiles pour petites entreprises, à prix fixe.",
     },
     "head": {
@@ -340,8 +314,6 @@ T = {
                   "p": "De petites applications de bureau pour les corvées qui grugent un après-midi : fusionner des tableurs, recopier les totaux de factures PDF et ranger des dossiers pleins de fichiers mal nommés."},
         "games": {"eyebrow": "Jeux", "h1": "Des jeux de réflexion faits au Canada",
                   "p": "De courts jeux de réflexion originaux pour Android, gratuits avec publicités. Nos nouvelles idées apparaîtront d’abord ici sous forme de démos."},
-        "jira": {"eyebrow": "App Jira", "h1": "Voyez le vrai total de chaque epic",
-                 "p": "Deep Roll-up est un panneau pour Jira qui additionne le travail à tous les niveaux de vos tickets."},
         "services": {"eyebrow": "Nous engager", "h1": "Besoin d’un site web ou d’un outil?",
                      "p": "Nous sommes un petit studio qui lance ses propres produits. Nous pouvons aussi créer les vôtres : sites web, outils de gestion, automatisation de données et applications mobiles, à un prix fixe convenu d’avance."},
     },
@@ -349,7 +321,7 @@ T = {
     "foot_p": "Nous répondons en deux jours ouvrables, en anglais ou en chinois.",
     "home": {
         "h1": "Logiciels, outils et jeux faits au Canada",
-        "p": "R&E Solution est un petit studio de logiciels. Nous créons des outils Windows, une application Jira et des jeux de réflexion, et nous concevons des sites web et des outils sur mesure pour d’autres entreprises.",
+        "p": "R&E Solution est un petit studio de logiciels. Nous créons des outils Windows et des jeux de réflexion, et nous concevons des sites web et des outils sur mesure pour d’autres entreprises.",
         "cta1": "Démarrer un projet", "cta2": "Voir nos créations",
         "alt1": "Niveau de Duck Duck Duck! avec des familles de canards et des grenouilles sur un étang",
         "alt2": "Écran d’accueil de Shellnote Cove : Nori marche sur la plage avec un seau rouge",
@@ -357,8 +329,7 @@ T = {
         "areas_h": "Ce que nous créons",
         "areas": {
             "tools": {"h": "Outils Windows", "p": "Fusionnez des fichiers Excel, extrayez les données de factures PDF et renommez des fichiers en lot. Sans installation, hors ligne.", "go": "Voir les outils"},
-            "games": {"h": "Jeux de réflexion", "p": "Trois jeux de réflexion originaux sur Google Play, et d’autres en préparation.", "go": "Jouer"},
-            "jira": {"h": "Deep Roll-up for Jira", "p": "Additionne le temps, les estimations et les points d’histoire à tous les niveaux de vos tickets.", "go": "Découvrir l’app"},
+            "games": {"h": "Jeux de réflexion", "p": "Trois jeux de réflexion originaux sur Google Play, et de nouveaux jeux à essayer dans votre navigateur.", "go": "Jouer"},
             "work": {"h": "Projets sur mesure", "p": "Sites web, outils de gestion, automatisation de données et applications, créés pour vous à prix fixe.", "go": "Nous engager"},
         },
         "band_h": "Votre projet, confié à des gens qui livrent",
@@ -410,17 +381,7 @@ T = {
     "all_games": "Tous nos jeux sur Google Play",
     "demos_h": "Jouez dans votre navigateur",
     "demos_p": "Des versions préliminaires de jeux en développement. Elles peuvent beaucoup changer, et vos commentaires nous aident à décider de la suite.",
-    "demo_tag": "Démo",
-    "jira": {
-        "h": "Deep Roll-up for Jira",
-        "p1": "Jira additionne le temps consigné un seul niveau plus bas. Deep Roll-up est un panneau qui additionne tous les niveaux, si bien qu’une epic compte aussi les sous-tâches de ses tâches.",
-        "p2": "Il totalise le temps passé, les estimations et les points d’histoire, et montre la part du travail terminée. Rien à configurer, et chacun ne voit que les totaux du travail qu’il a la permission de consulter.",
-        "guide": "Lire le guide (en anglais)", "security": "Sécurité", "support": "Soutien",
-        "epic": "Epic : refonte du paiement", "r1": "Formulaire de paiement", "r2": "Validation de carte", "r3": "Messages d’erreur",
-        "r4": "Récapitulatif de commande", "r5": "Lignes de taxes", "r6": "Mise en page mobile",
-        "one": "un niveau plus bas", "deep": "avec Deep Roll-up",
-        "cap": "Données d’exemple : temps consigné sous une epic.",
-    },
+    "demo_tag": "Version test", "demo_go": "Jouer", "demo_needs": {"desktop": "Ordinateur, souris et clavier"}, "demo_age": "Violence, {n}+",
     "services": {
         "offer_h": "Ce que nous pouvons créer pour vous",
         "items": {

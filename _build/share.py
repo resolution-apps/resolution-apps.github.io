@@ -10,9 +10,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 TEXT = {
-    "en": ("Software, tools and games, made in Canada", ["Windows tools", "Puzzle games", "Jira app", "Custom websites and tools"]),
-    "zh": ("软件、工具和游戏，加拿大出品", ["Windows 工具", "益智游戏", "Jira 插件", "网站和工具定制开发"]),
-    "fr": ("Logiciels, outils et jeux faits au Canada", ["Outils Windows", "Jeux de réflexion", "App Jira", "Sites web et outils sur mesure"]),
+    "en": ("Software, tools and games, made in Canada", ["Windows tools", "Puzzle games", "Custom websites and tools"]),
+    "zh": ("软件、工具和游戏，加拿大出品", ["Windows 工具", "益智游戏", "网站和工具定制开发"]),
+    "fr": ("Logiciels, outils et jeux faits au Canada", ["Outils Windows", "Jeux de réflexion", "Sites web et outils sur mesure"]),
 }
 
 TPL = """<!doctype html><html><head><meta charset="utf-8"><style>
@@ -47,7 +47,7 @@ def main():
         pg = b.new_page(viewport={"width": 1200, "height": 630})
         for lang, (h1, chips) in TEXT.items():
             zh = lang == "zh"
-            chips_html = "".join(f'<li class="{"dark" if i == 3 else ""}">{c}</li>' for i, c in enumerate(chips))
+            chips_html = "".join(f'<li class="{"dark" if i == 2 else ""}">{c}</li>' for i, c in enumerate(chips))
             html = TPL.format(root=ROOT, h1=h1, chips_html=chips_html,
                               size=60 if zh else 60, ls="0" if zh else "-.025em", chips=360 if zh else 380)
             tmp = os.path.join(HERE, f".share-{lang}.html")

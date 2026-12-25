@@ -4,8 +4,8 @@ Run from the repository root:   python _build/build.py
 Edit the text in content.py, then run this again and commit the generated
 files. Folders starting with "_" are not published by GitHub Pages.
 
-To add a browser game demo:
-  1. Put the demo in games/demos/<slug>/index.html (plus its files).
+To add a browser game:
+  1. Put the game in play/<slug>/index.html (plus its files).
   2. Put a 16:10 picture at assets/demos/<slug>.webp.
   3. Add an entry to DEMOS in content.py and run this script.
 """
@@ -175,16 +175,25 @@ def demo_section(lang):
     if not DEMOS:
         return ""
     t = T[lang]
-    cards = "\n".join(
-        f"""   <a class="demo" href="/games/demos/{d['slug']}/">
-    <img src="/assets/demos/{d['slug']}.webp" width="640" height="400" loading="lazy" alt="">
-    <div><h3>{e(d['name'])}</h3><p>{e(d['text'].get(lang, d['text']['en']))}</p><span class="tag">{e(t['demo_tag'])}</span></div>
-   </a>""" for d in DEMOS)
+    cards = []
+    for d in DEMOS:
+        tags = [t["demo_tag"]]
+        if d.get("needs"):
+            tags.append(t["demo_needs"][d["needs"]])
+        if d.get("age"):
+            tags.append(t["demo_age"].format(n=d["age"]))
+        tag_html = "".join(f'<li>{e(x)}</li>' for x in tags)
+        cards.append(f"""   <a class="demo" href="/play/{d['slug']}/">
+    <img src="/assets/demos/{d['slug']}.webp" width="1280" height="800" loading="lazy" alt="">
+    <div><h3>{e(d['name'])}</h3><p>{e(d['text'].get(lang, d['text']['en']))}</p><ul class="tags">{tag_html}</ul><span class="btn">{e(t['demo_go'])}</span></div>
+   </a>""")
+    one = " one" if len(cards) == 1 else ""
+    cards = "\n".join(cards)
     return f"""<section class="demos" id="demos" aria-labelledby="demos-h">
  <div class="wrap">
   <h2 id="demos-h">{e(t['demos_h'])}</h2>
   <p class="lead">{e(t['demos_p'])}</p>
-  <div class="demo-grid">
+  <div class="demo-grid{one}">
 {cards}
   </div>
  </div>
@@ -197,11 +206,11 @@ def page_home(lang):
     h = t["home"]
     areas = "\n".join(
         f"""   <a class="area a-{a}" href="{url(lang, p)}"><h3>{e(h['areas'][a]['h'])}</h3><p>{e(h['areas'][a]['p'])}</p><span class="go">{e(h['areas'][a]['go'])}</span></a>"""
-        for a, p in (("tools", "tools"), ("games", "games"), ("jira", "jira"), ("work", "services")))
+        for a, p in (("tools", "tools"), ("games", "games"), ("work", "services")))
     ticks = "".join(f"<li>{e(x)}</li>" for x in h["band_list"])
-    # Old one-page links such as /#jira keep working.
+    # Old one-page links such as /#games keep working.
     redirect = "" if lang != "en" else """<script>
-(function(){var m={"#jira":"/jira/","#games":"/games/","#tools":"/tools/"};var h=location.hash;if(m[h])location.replace(m[h]);})();
+(function(){var m={"#games":"/games/","#tools":"/tools/"};var h=location.hash;if(m[h])location.replace(m[h]);})();
 </script>
 """
     return head(lang, "home") + redirect + f"""<header class="top home">
@@ -280,50 +289,11 @@ def page_games(lang):
 """ + footer(lang) + "</body>\n</html>\n"
 
 
-def page_jira(lang):
-    t = T[lang]
-    j = t["jira"]
-    return head(lang, "jira") + pagehead(lang, "jira") + f"""<main id="main">
- <section class="jira">
-  <div class="wrap">
-   <div>
-    <h2>{e(j['h'])}</h2>
-    <p>{e(j['p1'])}</p>
-    <p>{e(j['p2'])}</p>
-    <div class="links">
-     <a class="btn" href="https://frankcellflare.github.io/deep-rollup-docs/">{e(j['guide'])}</a>
-     <a href="https://frankcellflare.github.io/deep-rollup-docs/security.html">{e(j['security'])}</a>
-     <a href="https://frankcellflare.github.io/deep-rollup-docs/support.html">{e(j['support'])}</a>
-    </div>
-   </div>
-   <figure>
-    <div class="tree">
-     <div class="row"><span>{e(j['epic'])}</span></div>
-     <div class="row l1"><span>{e(j['r1'])}</span><b>6h</b></div>
-     <div class="row l2"><span>{e(j['r2'])}</span><b>5h</b></div>
-     <div class="row l2"><span>{e(j['r3'])}</span><b>4h</b></div>
-     <div class="row l1"><span>{e(j['r4'])}</span><b>3h</b></div>
-     <div class="row l2"><span>{e(j['r5'])}</span><b>8h</b></div>
-     <div class="row l2"><span>{e(j['r6'])}</span><b>5h</b></div>
-     <div class="sums">
-      <div><strong>9h</strong>{e(j['one'])}</div>
-      <div><strong>31h</strong>{e(j['deep'])}</div>
-     </div>
-    </div>
-    <figcaption>{e(j['cap'])}</figcaption>
-   </figure>
-  </div>
- </section>
-</main>
-""" + footer(lang) + "</body>\n</html>\n"
-
-
 ICONS = {
     "web": '<path d="M3 5h18v14H3z"/><path d="M3 9h18"/>',
     "tool": '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/>',
     "data": '<path d="M4 5h16M4 12h16M4 19h16"/><path d="M9 5v14"/>',
     "app": '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
-    "jira": '<path d="M5 6h14M8 12h11M11 18h8"/>',
     "fix": '<path d="M4 20l7-7"/><path d="M14 4a5 5 0 0 0 6 6l-3 3-6-6z"/>',
 }
 
@@ -390,7 +360,7 @@ def page_404():
 """ + footer("en") + "</body>\n</html>\n"
 
 
-BUILDERS = {"home": page_home, "tools": page_tools, "games": page_games, "jira": page_jira, "services": page_services}
+BUILDERS = {"home": page_home, "tools": page_tools, "games": page_games, "services": page_services}
 
 
 def main():
@@ -413,6 +383,8 @@ def main():
     for pp in ("duckduckduck/privacy.html", "lasthatstanding/privacy-policy.html", "shellnotecove/privacy-policy.html",
                "deepveinrng/privacy-policy.html"):
         urls.append(f"<url><loc>{SITE['base']}/{pp}</loc><lastmod>{today}</lastmod></url>")
+    for d in DEMOS:
+        urls.append(f"<url><loc>{SITE['base']}/play/{d['slug']}/</loc><lastmod>{today}</lastmod></url>")
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(page_404())
     written.append("404.html")
