@@ -109,7 +109,7 @@ def nav(lang, page):
 """
 
 
-def pagehead(lang, page):
+def pagehead(lang, page, extra=""):
     t = T[lang]
     h = t["head"][page]
     return f"""<header class="top">
@@ -117,7 +117,7 @@ def pagehead(lang, page):
 {nav(lang, page)}  <div class="pagehead">
    <span class="eyebrow">{e(h['eyebrow'])}</span>
    <h1>{e(h['h1'])}</h1>
-   <p>{e(h['p'])}</p>
+   <p>{e(h['p'])}</p>{extra}
   </div>
  </div>
 </header>
@@ -159,15 +159,16 @@ def game_articles(lang):
     out = []
     for g in GAMES:
         x = t["games"][g["id"]]
-        out.append(f"""  <article class="game {g['cls']}">
-   <img src="/assets/{g['img']}" width="1024" height="500" loading="lazy" alt="{e(x['alt'])}">
-   <div>
-    <h3>{e(g['name'])}</h3>
-    <p>{e(x['p'])}</p>
-    <p class="fine">{e(x['fine'])}</p>
-    <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id={g['pkg']}" aria-label="{e(t['play_label'].format(name=g['name']))}">{e(t['play'])}</a><a href="/{g['privacy']}{'#zh' if lang == 'zh' else ''}" aria-label="{e(t['privacy_label'].format(name=g['name']))}">{e(t['privacy'])}</a></div>
-   </div>
-  </article>""")
+        play = "https://play.google.com/store/apps/details?id=" + g["pkg"]
+        out.append(f"""   <article class="mgame">
+    <div class="mshot {g['cls']}"><img src="/assets/{g['img']}" width="540" height="960" loading="lazy" alt="{e(x['alt'])}"></div>
+    <div class="mtext">
+     <h3>{e(g['name'])}</h3>
+     <p>{e(x['p'])}</p>
+     <p class="fine">{e(x['fine'])}</p>
+    </div>
+    <div class="mlinks"><a class="btn" href="{play}" aria-label="{e(t['play_label'].format(name=g['name']))}">{e(t['play'])}</a><a href="/{g['privacy']}{'#zh' if lang == 'zh' else ''}" aria-label="{e(t['privacy_label'].format(name=g['name']))}">{e(t['privacy'])}</a></div>
+   </article>""")
     return "\n".join(out)
 
 
@@ -279,12 +280,17 @@ def page_tools(lang):
 
 def page_games(lang):
     t = T[lang]
-    return head(lang, "games") + pagehead(lang, "games") + f"""<main id="main">
-{demo_section(lang)} <section class="games" aria-labelledby="gp-h">
+    return head(lang, "games") + pagehead(lang, "games", f"""
+   <div class="links">{'<a class="btn" href="#demos">' + e(t['go_demos']) + '</a>' if DEMOS else ''}<a class="btn ghost" href="#android">{e(t['go_games'])}</a></div>""") + f"""<main id="main">
+{demo_section(lang)} <section class="games" id="android" aria-labelledby="gp-h">
+ <div class="wrap">
   <h2 id="gp-h">{e(t['games_label'])}</h2>
+  <p class="lead">{e(t['games_p'])} <a href="https://play.google.com/store/apps/developer?id=R%26E+Solution">{e(t['all_games'])}</a></p>
+  <div class="mgrid">
 {game_articles(lang)}
+  </div>
+ </div>
  </section>
- <div class="allgames"><a class="btn" href="https://play.google.com/store/apps/developer?id=R%26E+Solution">{e(t['all_games'])}</a></div>
 </main>
 """ + footer(lang) + "</body>\n</html>\n"
 

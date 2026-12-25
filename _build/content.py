@@ -5,7 +5,7 @@ SITE = {
     "name": "R&E Solution",
     "base": "https://randesolution.com",
     "email": "contact@randesolution.com",
-    "version": "9",  # bump when assets/site.css changes, so browsers reload it
+    "version": "10",  # bump when assets/site.css changes, so browsers reload it
 }
 
 LANGS = {
@@ -28,11 +28,11 @@ TOOLS = [
 ]
 
 GAMES = [
-    {"id": "duck", "name": "Duck Duck Duck!", "cls": "duck", "img": "duck.webp",
+    {"id": "duck", "name": "Duck Duck Duck!", "cls": "duck", "img": "duck-play.webp",
      "pkg": "io.github.resolutionapps.duckduckduck", "privacy": "duckduckduck/privacy.html"},
-    {"id": "hat", "name": "Last Hat Standing", "cls": "hat", "img": "hat.webp",
+    {"id": "hat", "name": "Last Hat Standing", "cls": "hat", "img": "hat-play.webp",
      "pkg": "io.github.resolutionapps.lasthatstanding", "privacy": "lasthatstanding/privacy-policy.html"},
-    {"id": "shell", "name": "Shellnote Cove", "cls": "shell", "img": "shell.webp",
+    {"id": "shell", "name": "Shellnote Cove", "cls": "shell", "img": "shell-home.webp",
      "pkg": "io.github.resolutionapps.shellnotecove", "privacy": "shellnotecove/privacy-policy.html"},
 ]
 
@@ -71,20 +71,20 @@ T = {
     "title": {
         "home": "R&E Solution · Software studio in Canada",
         "tools": "Windows tools for messy office files",
-        "games": "Puzzle games",
+        "games": "Android and browser games",
         "services": "Websites, tools and apps made to order",
     },
     "desc": {
         "home": "A small Canadian software studio. Windows tools for office files and puzzle games, plus custom websites and tools for clients.",
         "tools": "Small Windows apps that merge and dedupe Excel files, pull invoice data out of PDFs and batch rename files. No install, works offline.",
-        "games": "Puzzle games for Android by R&E Solution: Duck Duck Duck!, Last Hat Standing and Shellnote Cove, plus game demos you can play in the browser.",
+        "games": "Free puzzle games for Android: Duck Duck Duck!, Last Hat Standing and Shellnote Cove. Plus test versions of new games to play in your browser.",
         "services": "We build websites, small business tools, data automation and mobile apps for small businesses. Fixed quotes, plain English or Chinese.",
     },
     "head": {
         "tools": {"eyebrow": "Windows tools", "h1": "Tools for messy office files",
                   "p": "Small desktop apps for the file chores that eat an afternoon: merging spreadsheets, copying invoice totals out of PDFs and tidying folders full of badly named files."},
-        "games": {"eyebrow": "Games", "h1": "Puzzle games, made in Canada",
-                  "p": "Short, original puzzles for Android, free with ads. New ideas will appear here as browser demos first."},
+        "games": {"eyebrow": "Games", "h1": "Games, made in Canada",
+                  "p": "Try test versions of our new games right in your browser, or get our finished puzzle games free on Google Play."},
         "services": {"eyebrow": "Hire us", "h1": "Need a website or a tool built?",
                      "p": "We are a small studio that ships its own products. We can build yours too: websites, small business tools, data automation and mobile apps, at a fixed price agreed up front."},
     },
@@ -135,17 +135,19 @@ T = {
         "kit": {"p": "All three tools in one download, for less than buying them one by one.", "alt": "Office File Toolkit bundle product image"},
     },
     "buy": "Buy on Gumroad", "buy_label": "Buy {name} on Gumroad",
-    "games_label": "On Google Play",
+    "games_label": "Puzzle games for Android",
+    "games_p": "Finished games, free with ads.",
+    "go_demos": "Play in your browser", "go_games": "Get the Android games",
     "games": {
         "duck": {"p": "The pond is packed, and every duck family can only walk straight ahead. Tap the mothers in the right order to lead everyone ashore.",
                  "fine": "500 hand-picked levels, then endless new ones. Free, with ads.",
-                 "alt": "Duck Duck Duck! artwork: three duck families on a sunny pond"},
+                 "alt": "Duck Duck Duck! level: duck families and frogs on a pond"},
         "hat": {"p": "You can’t make anyone stronger. You can only decide who meets whom first. Arrange the bracket so rivals wear each other out and the old fisher wins.",
                 "fine": "120 story levels, a daily puzzle and a puzzle maker. Free, with ads.",
-                "alt": "Last Hat Standing artwork: a laughing fisher in a straw hat"},
+                "alt": "Last Hat Standing level: a tournament bracket of river animals"},
         "shell": {"p": "Fit sea-glass blocks onto the board and let the waves wash full lines away. Each line helps Nori rebuild her family’s islands.",
                   "fine": "100 story levels and 48 places to restore. Free, with ads and optional purchases.",
-                  "alt": "Shellnote Cove artwork: Nori cheering in front of a blue sea"},
+                  "alt": "Shellnote Cove home screen: Nori walking along the beach"},
     },
     "play": "Get it on Google Play", "play_label": "{name} on Google Play",
     "privacy": "Privacy policy", "privacy_label": "{name} privacy policy",
@@ -190,7 +192,7 @@ T = {
     "title": {
         "home": "R&E Solution · 加拿大软件工作室",
         "tools": "整理办公文件的 Windows 小工具",
-        "games": "益智游戏",
+        "games": "安卓游戏和浏览器试玩",
         "services": "网站、工具和 App 定制开发",
     },
     "desc": {
@@ -202,8 +204,8 @@ T = {
     "head": {
         "tools": {"eyebrow": "Windows 工具", "h1": "专治乱七八糟的办公文件",
                   "p": "几个小巧的桌面工具，专门处理那些一做就是一下午的文件杂活：合并表格、从 PDF 里抄发票金额、整理满是乱名文件的文件夹。"},
-        "games": {"eyebrow": "游戏", "h1": "加拿大出品的益智游戏",
-                  "p": "原创的安卓小游戏，免费、有广告。新游戏会先以浏览器试玩版的形式放在这里。"},
+        "games": {"eyebrow": "游戏", "h1": "游戏，加拿大出品",
+                  "p": "打开浏览器就能试玩我们正在开发的新游戏，也可以去 Google Play 免费下载已经上架的益智游戏。"},
         "services": {"eyebrow": "定制开发", "h1": "想做个网站或工具？",
                      "p": "我们是一家自己做产品、自己上线的小工作室，也可以帮你做：网站、业务小工具、数据自动化和手机 App，开工前先谈好固定价格。"},
     },
@@ -254,17 +256,19 @@ T = {
         "kit": {"p": "三个工具一次打包下载，比分开买更便宜。", "alt": "Office File Toolkit 套装产品图"},
     },
     "buy": "在 Gumroad 购买", "buy_label": "在 Gumroad 购买 {name}",
-    "games_label": "已上架 Google Play",
+    "games_label": "安卓益智游戏",
+    "games_p": "已在 Google Play 上架，免费，有广告。",
+    "go_demos": "在浏览器里试玩", "go_games": "下载安卓游戏",
     "games": {
         "duck": {"p": "池塘挤满了鸭子，每个鸭子家族只能直着往前走。按正确的顺序点鸭妈妈，带所有鸭子上岸。",
                  "fine": "500 个精选关卡，之后还有无限新关卡。免费，有广告。",
-                 "alt": "Duck Duck Duck! 宣传图：阳光下池塘里的三个鸭子家族"},
+                 "alt": "Duck Duck Duck! 关卡画面：池塘里的鸭子家族和青蛙"},
         "hat": {"p": "你没法让谁变得更强，只能决定谁先跟谁比。排好对阵，让对手们互相消耗，最后让老渔翁胜出。",
                 "fine": "120 个剧情关卡、每日谜题和关卡编辑器。免费，有广告。",
-                "alt": "Last Hat Standing 宣传图：戴草帽大笑的渔翁"},
+                "alt": "Last Hat Standing 关卡画面：河边动物的淘汰赛对阵图"},
         "shell": {"p": "把海玻璃方块放进棋盘，让海浪冲走排满的行。每消一行，都在帮 Nori 重建家族的小岛。",
                   "fine": "100 个剧情关卡，48 个地点等你修复。免费，有广告和可选内购。",
-                  "alt": "Shellnote Cove 宣传图：Nori 在蓝色大海前欢呼"},
+                  "alt": "Shellnote Cove 首页画面：Nori 走在沙滩上"},
     },
     "play": "去 Google Play 下载", "play_label": "在 Google Play 下载 {name}",
     "privacy": "隐私政策", "privacy_label": "{name} 隐私政策",
@@ -308,7 +312,7 @@ T = {
     "title": {
         "home": "R&E Solution · Studio de logiciels au Canada",
         "tools": "Outils Windows pour fichiers de bureau en désordre",
-        "games": "Jeux de réflexion",
+        "games": "Jeux Android et jeux dans le navigateur",
         "services": "Sites web, outils et applications sur mesure",
     },
     "desc": {
@@ -320,8 +324,8 @@ T = {
     "head": {
         "tools": {"eyebrow": "Outils Windows", "h1": "Des outils pour les fichiers en désordre",
                   "p": "De petites applications de bureau pour les corvées qui grugent un après-midi : fusionner des tableurs, recopier les totaux de factures PDF et ranger des dossiers pleins de fichiers mal nommés."},
-        "games": {"eyebrow": "Jeux", "h1": "Des jeux de réflexion faits au Canada",
-                  "p": "De courts jeux de réflexion originaux pour Android, gratuits avec publicités. Nos nouvelles idées apparaîtront d’abord ici sous forme de démos."},
+        "games": {"eyebrow": "Jeux", "h1": "Des jeux faits au Canada",
+                  "p": "Essayez les versions de test de nos nouveaux jeux dans votre navigateur, ou téléchargez gratuitement nos jeux de réflexion sur Google Play."},
         "services": {"eyebrow": "Nous engager", "h1": "Besoin d’un site web ou d’un outil?",
                      "p": "Nous sommes un petit studio qui lance ses propres produits. Nous pouvons aussi créer les vôtres : sites web, outils de gestion, automatisation de données et applications mobiles, à un prix fixe convenu d’avance."},
     },
@@ -372,17 +376,19 @@ T = {
         "kit": {"p": "Les trois outils en un seul téléchargement, à moindre coût que séparément.", "alt": "Image de l’ensemble Office File Toolkit"},
     },
     "buy": "Acheter sur Gumroad", "buy_label": "Acheter {name} sur Gumroad",
-    "games_label": "Sur Google Play",
+    "games_label": "Jeux de réflexion pour Android",
+    "games_p": "Des jeux terminés, gratuits avec publicités.",
+    "go_demos": "Jouer dans le navigateur", "go_games": "Voir les jeux Android",
     "games": {
         "duck": {"p": "L’étang est bondé, et chaque famille de canards ne peut avancer que tout droit. Touchez les mamans dans le bon ordre pour ramener tout le monde sur la rive.",
                  "fine": "500 niveaux choisis à la main, puis des niveaux sans fin. Gratuit, avec publicités.",
-                 "alt": "Illustration de Duck Duck Duck! : trois familles de canards sur un étang ensoleillé"},
+                 "alt": "Niveau de Duck Duck Duck! : familles de canards et grenouilles sur un étang"},
         "hat": {"p": "Vous ne pouvez rendre personne plus fort. Vous décidez seulement qui affronte qui en premier. Organisez le tableau pour que les rivaux s’épuisent entre eux et que le vieux pêcheur l’emporte.",
                 "fine": "120 niveaux d’histoire, un défi quotidien et un éditeur de casse-têtes. Gratuit, avec publicités.",
-                "alt": "Illustration de Last Hat Standing : un pêcheur au chapeau de paille qui rit"},
+                "alt": "Niveau de Last Hat Standing : tableau de tournoi d’animaux de la rivière"},
         "shell": {"p": "Placez des blocs de verre de mer sur le plateau et laissez les vagues emporter les lignes complètes. Chaque ligne aide Nori à rebâtir les îles de sa famille.",
                   "fine": "100 niveaux d’histoire et 48 lieux à restaurer. Gratuit, avec publicités et achats facultatifs.",
-                  "alt": "Illustration de Shellnote Cove : Nori qui applaudit devant la mer bleue"},
+                  "alt": "Écran d’accueil de Shellnote Cove : Nori marche sur la plage"},
     },
     "play": "Disponible sur Google Play", "play_label": "{name} sur Google Play",
     "privacy": "Politique de confidentialité (en anglais)", "privacy_label": "Politique de confidentialité de {name}",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jeux de réflexion · R&amp;E Solution</title>
+<title>Jeux Android et jeux dans le navigateur · R&amp;E Solution</title>
 <meta name="description" content="Les jeux de réflexion Android de R&amp;E Solution : Duck Duck Duck!, Last Hat Standing et Shellnote Cove, ainsi que des démos jouables dans le navigateur.">
 <link rel="canonical" href="https://randesolution.com/fr/games/">
 <link rel="alternate" hreflang="en" href="https://randesolution.com/games/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#FFD233">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="R&amp;E Solution">
-<meta property="og:title" content="Jeux de réflexion · R&amp;E Solution">
+<meta property="og:title" content="Jeux Android et jeux dans le navigateur · R&amp;E Solution">
 <meta property="og:description" content="Les jeux de réflexion Android de R&amp;E Solution : Duck Duck Duck!, Last Hat Standing et Shellnote Cove, ainsi que des démos jouables dans le navigateur.">
 <meta property="og:url" content="https://randesolution.com/fr/games/">
 <meta property="og:image" content="https://randesolution.com/assets/share-fr.png">
@@ -25,7 +25,7 @@
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/site.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -37,8 +37,9 @@
   </nav>
   <div class="pagehead">
    <span class="eyebrow">Jeux</span>
-   <h1>Des jeux de réflexion faits au Canada</h1>
-   <p>De courts jeux de réflexion originaux pour Android, gratuits avec publicités. Nos nouvelles idées apparaîtront d’abord ici sous forme de démos.</p>
+   <h1>Des jeux faits au Canada</h1>
+   <p>Essayez les versions de test de nos nouveaux jeux dans votre navigateur, ou téléchargez gratuitement nos jeux de réflexion sur Google Play.</p>
+   <div class="links"><a class="btn" href="#demos">Jouer dans le navigateur</a><a class="btn ghost" href="#android">Voir les jeux Android</a></div>
   </div>
  </div>
 </header>
@@ -63,37 +64,41 @@
   </div>
  </div>
 </section>
- <section class="games" aria-labelledby="gp-h">
-  <h2 id="gp-h">Sur Google Play</h2>
-  <article class="game duck">
-   <img src="/assets/duck.webp" width="1024" height="500" loading="lazy" alt="Illustration de Duck Duck Duck! : trois familles de canards sur un étang ensoleillé">
-   <div>
-    <h3>Duck Duck Duck!</h3>
-    <p>L’étang est bondé, et chaque famille de canards ne peut avancer que tout droit. Touchez les mamans dans le bon ordre pour ramener tout le monde sur la rive.</p>
-    <p class="fine">500 niveaux choisis à la main, puis des niveaux sans fin. Gratuit, avec publicités.</p>
-    <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id=io.github.resolutionapps.duckduckduck" aria-label="Duck Duck Duck! sur Google Play">Disponible sur Google Play</a><a href="/duckduckduck/privacy.html" aria-label="Politique de confidentialité de Duck Duck Duck!">Politique de confidentialité (en anglais)</a></div>
-   </div>
-  </article>
-  <article class="game hat">
-   <img src="/assets/hat.webp" width="1024" height="500" loading="lazy" alt="Illustration de Last Hat Standing : un pêcheur au chapeau de paille qui rit">
-   <div>
-    <h3>Last Hat Standing</h3>
-    <p>Vous ne pouvez rendre personne plus fort. Vous décidez seulement qui affronte qui en premier. Organisez le tableau pour que les rivaux s’épuisent entre eux et que le vieux pêcheur l’emporte.</p>
-    <p class="fine">120 niveaux d’histoire, un défi quotidien et un éditeur de casse-têtes. Gratuit, avec publicités.</p>
-    <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id=io.github.resolutionapps.lasthatstanding" aria-label="Last Hat Standing sur Google Play">Disponible sur Google Play</a><a href="/lasthatstanding/privacy-policy.html" aria-label="Politique de confidentialité de Last Hat Standing">Politique de confidentialité (en anglais)</a></div>
-   </div>
-  </article>
-  <article class="game shell">
-   <img src="/assets/shell.webp" width="1024" height="500" loading="lazy" alt="Illustration de Shellnote Cove : Nori qui applaudit devant la mer bleue">
-   <div>
-    <h3>Shellnote Cove</h3>
-    <p>Placez des blocs de verre de mer sur le plateau et laissez les vagues emporter les lignes complètes. Chaque ligne aide Nori à rebâtir les îles de sa famille.</p>
-    <p class="fine">100 niveaux d’histoire et 48 lieux à restaurer. Gratuit, avec publicités et achats facultatifs.</p>
-    <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id=io.github.resolutionapps.shellnotecove" aria-label="Shellnote Cove sur Google Play">Disponible sur Google Play</a><a href="/shellnotecove/privacy-policy.html" aria-label="Politique de confidentialité de Shellnote Cove">Politique de confidentialité (en anglais)</a></div>
-   </div>
-  </article>
+ <section class="games" id="android" aria-labelledby="gp-h">
+ <div class="wrap">
+  <h2 id="gp-h">Jeux de réflexion pour Android</h2>
+  <p class="lead">Des jeux terminés, gratuits avec publicités. <a href="https://play.google.com/store/apps/developer?id=R%26E+Solution">Tous nos jeux sur Google Play</a></p>
+  <div class="mgrid">
+   <article class="mgame">
+    <div class="mshot duck"><img src="/assets/duck-play.webp" width="540" height="960" loading="lazy" alt="Niveau de Duck Duck Duck! : familles de canards et grenouilles sur un étang"></div>
+    <div class="mtext">
+     <h3>Duck Duck Duck!</h3>
+     <p>L’étang est bondé, et chaque famille de canards ne peut avancer que tout droit. Touchez les mamans dans le bon ordre pour ramener tout le monde sur la rive.</p>
+     <p class="fine">500 niveaux choisis à la main, puis des niveaux sans fin. Gratuit, avec publicités.</p>
+    </div>
+    <div class="mlinks"><a class="btn" href="https://play.google.com/store/apps/details?id=io.github.resolutionapps.duckduckduck" aria-label="Duck Duck Duck! sur Google Play">Disponible sur Google Play</a><a href="/duckduckduck/privacy.html" aria-label="Politique de confidentialité de Duck Duck Duck!">Politique de confidentialité (en anglais)</a></div>
+   </article>
+   <article class="mgame">
+    <div class="mshot hat"><img src="/assets/hat-play.webp" width="540" height="960" loading="lazy" alt="Niveau de Last Hat Standing : tableau de tournoi d’animaux de la rivière"></div>
+    <div class="mtext">
+     <h3>Last Hat Standing</h3>
+     <p>Vous ne pouvez rendre personne plus fort. Vous décidez seulement qui affronte qui en premier. Organisez le tableau pour que les rivaux s’épuisent entre eux et que le vieux pêcheur l’emporte.</p>
+     <p class="fine">120 niveaux d’histoire, un défi quotidien et un éditeur de casse-têtes. Gratuit, avec publicités.</p>
+    </div>
+    <div class="mlinks"><a class="btn" href="https://play.google.com/store/apps/details?id=io.github.resolutionapps.lasthatstanding" aria-label="Last Hat Standing sur Google Play">Disponible sur Google Play</a><a href="/lasthatstanding/privacy-policy.html" aria-label="Politique de confidentialité de Last Hat Standing">Politique de confidentialité (en anglais)</a></div>
+   </article>
+   <article class="mgame">
+    <div class="mshot shell"><img src="/assets/shell-home.webp" width="540" height="960" loading="lazy" alt="Écran d’accueil de Shellnote Cove : Nori marche sur la plage"></div>
+    <div class="mtext">
+     <h3>Shellnote Cove</h3>
+     <p>Placez des blocs de verre de mer sur le plateau et laissez les vagues emporter les lignes complètes. Chaque ligne aide Nori à rebâtir les îles de sa famille.</p>
+     <p class="fine">100 niveaux d’histoire et 48 lieux à restaurer. Gratuit, avec publicités et achats facultatifs.</p>
+    </div>
+    <div class="mlinks"><a class="btn" href="https://play.google.com/store/apps/details?id=io.github.resolutionapps.shellnotecove" aria-label="Shellnote Cove sur Google Play">Disponible sur Google Play</a><a href="/shellnotecove/privacy-policy.html" aria-label="Politique de confidentialité de Shellnote Cove">Politique de confidentialité (en anglais)</a></div>
+   </article>
+  </div>
+ </div>
  </section>
- <div class="allgames"><a class="btn" href="https://play.google.com/store/apps/developer?id=R%26E+Solution">Tous nos jeux sur Google Play</a></div>
 </main>
 <footer id="contact">
  <div class="wrap">
