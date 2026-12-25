@@ -47,6 +47,14 @@ DEMOS = [
      "text": {"en": "A realistic 3D sniper game. Bullets drop, drift in the wind and take time to land, and a flash off your scope can give you away. One training range and 20 missions.",
               "zh": "写实风格的 3D 狙击游戏。子弹会下坠、会被风吹偏，飞到目标也需要时间；瞄准镜反光还可能暴露你的位置。1 个训练场，20 个任务。游戏内为英文。",
               "fr": "Un jeu de tir de précision réaliste en 3D. Les balles tombent, dérivent avec le vent et mettent du temps à arriver, et un reflet dans votre lunette peut vous trahir. Un champ de tir et 20 missions. Jeu en anglais."}},
+    {"slug": "clock-of-chaos", "name": "Clock of Chaos", "needs": "any",
+     "text": {"en": "A pixel monster survival game. Run and dodge while your abilities fire by themselves, pick upgrades, and fight through every hour on the clock, with bosses and an endless mode.",
+              "zh": "像素风怪物生存游戏。你负责跑位和闪避，技能会自动攻击；升级时挑选强化，一个钟点一关地打下去，还有首领战和无尽模式。游戏内为英文。",
+              "fr": "Un jeu de survie en pixels contre des monstres. Courez et esquivez pendant que vos pouvoirs attaquent tout seuls, choisissez vos améliorations et survivez à chaque heure de l’horloge, avec des boss et un mode sans fin. Jeu en anglais."}},
+    {"slug": "drop-the-bag", "name": "Drop the Bag", "needs": "desktop", "age": 16,
+     "text": {"en": "An open-city heist game in gritty 90s pixel style. Plan bank jobs, steal cars, shake off the police, and break out of prison if they catch you.",
+              "zh": "90 年代像素风的开放城市劫案游戏。策划银行大劫案、偷车、甩掉警察，万一被抓，还得想办法越狱。游戏内为英文。",
+              "fr": "Un jeu de braquage en ville ouverte, en pixels façon années 90. Préparez vos coups, volez des voitures, semez la police et évadez-vous de prison si on vous attrape. Jeu en anglais."}},
 ]
 
 SERVICES = ["web", "tool", "data", "app", "fix"]
@@ -144,7 +152,7 @@ T = {
     "all_games": "All our games on Google Play",
     "demos_h": "Play in your browser",
     "demos_p": "Early versions of games we are working on. They may change a lot, and your feedback helps decide what we build next.",
-    "demo_tag": "Test version", "demo_go": "Play now", "demo_needs": {"desktop": "Computer, mouse and keyboard"}, "demo_age": "Violence, {n}+",
+    "demo_tag": "Test version", "demo_go": "Play now", "demo_needs": {"desktop": "Computer, mouse and keyboard", "any": "Phone or computer"}, "demo_age": "Violence, {n}+",
     "services": {
         "offer_h": "What we can build for you",
         "items": {
@@ -263,7 +271,7 @@ T = {
     "all_games": "在 Google Play 查看我们的全部游戏",
     "demos_h": "在浏览器里试玩",
     "demos_p": "我们正在开发的游戏的早期版本。之后可能会大改，你的反馈会影响我们接下来做什么。",
-    "demo_tag": "测试版", "demo_go": "开始玩", "demo_needs": {"desktop": "需要电脑、鼠标和键盘"}, "demo_age": "含暴力内容，{n}+",
+    "demo_tag": "测试版", "demo_go": "开始玩", "demo_needs": {"desktop": "需要电脑、鼠标和键盘", "any": "手机、电脑都能玩"}, "demo_age": "含暴力内容，{n}+",
     "services": {
         "offer_h": "我们可以为你做",
         "items": {
@@ -381,7 +389,7 @@ T = {
     "all_games": "Tous nos jeux sur Google Play",
     "demos_h": "Jouez dans votre navigateur",
     "demos_p": "Des versions préliminaires de jeux en développement. Elles peuvent beaucoup changer, et vos commentaires nous aident à décider de la suite.",
-    "demo_tag": "Version test", "demo_go": "Jouer", "demo_needs": {"desktop": "Ordinateur, souris et clavier"}, "demo_age": "Violence, {n}+",
+    "demo_tag": "Version test", "demo_go": "Jouer", "demo_needs": {"desktop": "Ordinateur, souris et clavier", "any": "Téléphone ou ordinateur"}, "demo_age": "Violence, {n}+",
     "services": {
         "offer_h": "Ce que nous pouvons créer pour vous",
         "items": {
