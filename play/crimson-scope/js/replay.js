@@ -1,18 +1,18 @@
 // Records what everyone did during the mission and plays the winning shots back as a short film.
 import * as THREE from 'three';
 import {V3,clamp,lerp,smooth,damp} from './util.js';
-const RATE=1/24,KEEP=7,MAX=6;
+const RATE=1/24,KEEP=8,MAX=6;
 const _a=V3(),_b=V3(),_c=V3(),_q=new THREE.Quaternion(),_q2=new THREE.Quaternion(),_m=new THREE.Matrix4(),_p=V3(),_s=V3(),Z=V3(0,0,1),UP=V3(0,1,0);
 export class Reel{
  constructor(G){this.G=G;this.clear()}
  clear(){this.buf=[];this.open=[];this.clips=[];this.ms=null;this.acc=0;this.on=false}
  // ---- recording ----
- frame(){const G=this.G,A=[];for(const a of G.actors){const s=a.s,n=s.pos.length,d=new Float32Array(10+n*7+32+16);const g=s.group;d[0]=a.gone||!g.visible?0:1;d[1]=g.position.x;d[2]=g.position.y;d[3]=g.position.z;d[4]=g.quaternion.x;d[5]=g.quaternion.y;d[6]=g.quaternion.z;d[7]=g.quaternion.w;d[8]=g.scale.x;let o=10;for(let i=0;i<n;i++){const p=s.pos[i],q=s.q[i];d[o++]=p.x;d[o++]=p.y;d[o++]=p.z;d[o++]=q.x;d[o++]=q.y;d[o++]=q.z;d[o++]=q.w}
+ frame(){const G=this.G,A=[];for(const a of G.actors){const s=a.s,n=s.pos.length,d=new Float32Array(10+n*7+32+16);const g=s.group;d[0]=a.gone||!g.visible?0:1;d[1]=g.position.x;d[2]=g.position.y;d[3]=g.position.z;d[4]=g.quaternion.x;d[5]=g.quaternion.y;d[6]=g.quaternion.z;d[7]=g.quaternion.w;d[8]=g.scale.x;d[9]=s.rp&&!s.dp?1:0;let o=10;for(let i=0;i<n;i++){const p=s.pos[i],q=s.q[i];d[o++]=p.x;d[o++]=p.y;d[o++]=p.z;d[o++]=q.x;d[o++]=q.y;d[o++]=q.z;d[o++]=q.w}
    const L=s.loose?.g,guns=[L||s.gun,L?s.gun:null];guns.forEach((w,k)=>{if(!w)return;if(w.parent===g){_m.multiplyMatrices(g.matrixWorld,s.gunM)}else{if(w.matrixAutoUpdate)w.updateMatrix();_m.copy(w.matrix)}_m.toArray(d,o+k*16)});o+=32;for(const w of s.wounds){d[o++]=w.x;d[o++]=w.y;d[o++]=w.z;d[o++]=w.w}A.push(d)}
   const M=G.movers.map(m=>{const g=m.g;return[g.position.x,g.position.y,g.position.z,g.rotation.x,g.rotation.y,g.rotation.z]});const K=G.fx.marks;return{t:G.time,A,M,k:[K.blood.im.count,K.pool.im.count,K.hole.im.count]}}
  rec(dt){this.acc+=dt;if(this.acc<RATE)return;this.acc%=RATE;const f=this.frame();this.buf.push(f);while(this.buf.length&&f.t-this.buf[0].t>KEEP)this.buf.shift();for(let i=this.open.length-1;i>=0;i--){const c=this.open[i];c.f.push(f);if(f.t>c.t1)this.open.splice(i,1)}}
  // a winning shot: b is the bullet, with the path it flew
- mark(b,o){if(!b.tl||b.tl.length<3)return;const t=this.G.time,t0=b.tl[0].t;const c={t0:t0-.6,ts:t0,th:t,t1:t+2.6,path:b.tl.slice(),f:this.buf.filter(f=>f.t>=t0-.75),v:b.v.clone(),...o};c.f.push(this.frame());c.p=o.p.clone();this.clips.push(c);this.open.push(c);
+ mark(b,o){if(!b.tl||b.tl.length<3)return;const t=this.G.time,t0=b.tl[0].t;const c={t0:t0-.6,ts:t0,th:t,t1:t+3.4,path:b.tl.slice(),f:this.buf.filter(f=>f.t>=t0-.75),v:b.v.clone(),...o};c.f.push(this.frame());c.p=o.p.clone();this.clips.push(c);this.open.push(c);
   if(this.clips.length>24){const i=this.clips.indexOf(this.clips.slice(0,-6).sort((x,y)=>this.score(x)-this.score(y))[0]);if(i>=0)this.clips.splice(i,1)}}
  score(c){return(c.head?2:0)+c.d/140+(c.big?4:0)+(c.mover?2.5:0)}
  // ---- playing ----
@@ -35,19 +35,19 @@ export class Reel{
    else{const s=smooth(0,.9,k);cam.position.copy(p).addScaledVector(d,-lerp(.30,.95,s)).addScaledVector(r,lerp(.09,.24,s)*this.side);cam.position.y+=lerp(.04,.13,s);cam.lookAt(_a.copy(p).addScaledVector(d,lerp(2.5,10,s)));fov=lerp(50,34,s)}
    cam.position.y=Math.max(cam.position.y,G.world.height(cam.position.x,cam.position.z)+.10);
    if(k>=1){this.ph=1;this.u=0;this.g=c.th;const v=c.v;if(c.mover){G.fx.puff(c.p,[-this.d.x,.3,-this.d.z],'metal',1.6);if(c.blast)G.fx.blast(_a.set(c.blast[0],c.blast[1],c.blast[2]),1.2);G.au[c.blast?'boom':'impact'](c.blast?40:'metal',c.blast?0:6,0)}else{G.fx.puff(c.p,[-v.x/900,.2,-v.z/900],'fabric',.5);if(G.set.blood)G.fx.blood(c.p,_a.copy(v).normalize(),c.head?1.3:1);G.au.impact('body',6,0)}}}
-  if(this.ph===1){const u=this.u,ts=lerp(.07,.80,smooth(.35,1.5,u));this.g=Math.min(c.t1,this.g+rdt*ts);const k=clamp(u/3.1);cam.position.copy(this.style===1?this.cam2:this.cam1).addScaledVector(this.d,.32*k).add(_a.set(0,.10*k,0));const s=c.a?.s;let t=c.p;if(c.mover){const m=c.mover.g.position;t=_a.set(m.x,m.y+1.3,m.z)}else if(s&&!this.hold&&this.g>c.th+.05){const h=s.pos[2];t=_a.copy(h).applyMatrix4(s.group.matrixWorld)}this.look=this.look&&u>rdt*1.5?this.look.lerp(t,1-Math.exp(-4.5*rdt)):t.clone();cam.lookAt(this.look);fov=lerp(40,34,k);if(u>3.1){this.next();if(!this.on)return;return this.update(0)}}
-  this.fade=Math.max(0,Math.max(1-this.time()/.22,this.ph===1?smooth(2.85,3.1,this.u):0));
+  if(this.ph===1){const u=this.u,ts=lerp(.07,.80,smooth(.35,1.5,u));this.g=Math.min(c.t1,this.g+rdt*ts);const k=clamp(u/3.8);cam.position.copy(this.style===1?this.cam2:this.cam1).addScaledVector(this.d,.32*k).add(_a.set(0,.10*k,0));const s=c.a?.s;let t=c.p;if(c.mover){const m=c.mover.g.position;t=_a.set(m.x,m.y+1.3,m.z)}else if(s&&!this.hold&&this.g>c.th+.05){const h=s.pos[2];t=_a.copy(h).applyMatrix4(s.group.matrixWorld)}this.look=this.look&&u>rdt*1.5?this.look.lerp(t,1-Math.exp(-4.5*rdt)):t.clone();cam.lookAt(this.look);fov=lerp(40,34,k);if(u>3.8){this.next();if(!this.on)return;return this.update(0)}}
+  this.fade=Math.max(0,Math.max(1-this.time()/.22,this.ph===1?smooth(3.5,3.8,this.u):0));
   cam.fov=fov;cam.near=.06;cam.updateProjectionMatrix();cam.updateMatrixWorld();G.camDirs();
   // people and vehicles as they were at this moment
   const F=c.f;let i=1;while(i<F.length-1&&F[i].t<this.g)i++;const A=F[Math.max(0,i-1)],B=F[Math.min(i,F.length-1)];this.apply(A,B,clamp((this.g-A.t)/Math.max(1e-4,B.t-A.t)));
   for(const e of G.fx.emit)if(e.t0!==undefined)e.off=e.t0>this.g;
   G.bg.visible=!!b;if(b){G.bg.position.copy(b);G.bg.quaternion.setFromUnitVectors(Z,_a.copy(this.at(c,Math.min(c.th,this.g+.012))).sub(b).normalize());G.bm.rotation.z+=rdt*22;G.bm.scale.setScalar(1.25)}
-  G.focus=(G.focus||V3()).copy(this.ph?c.p:b||c.p);G.fDist=null;G.reelBar?.(this.i,this.ph===0?this.u/this.dur*.42:.42+.58*clamp(this.u/3.1))}
+  G.focus=(G.focus||V3()).copy(this.ph?c.p:b||c.p);G.fDist=null;G.reelBar?.(this.i,this.ph===0?this.u/this.dur*.42:.42+.58*clamp(this.u/3.8))}
  time(){return this.ph===0?this.u:9}
  apply(A,B,k){const G=this.G;G.actors.forEach((a,n)=>{const s=a.s,x=A.A[n],y=B.A[n],g=s.group;const vis=!!x&&!!x[0];g.visible=vis;for(const w of[s.loose?.g,s.gun])if(w)w.visible=false;if(!vis||!y)return;
-   const far=Math.abs(x[1]-y[1])+Math.abs(x[3]-y[3])>4;if(far)k=k<.5?0:1;g.position.set(lerp(x[1],y[1],k),lerp(x[2],y[2],k),lerp(x[3],y[3],k));g.quaternion.set(x[4],x[5],x[6],x[7]).slerp(_q.set(y[4],y[5],y[6],y[7]),k);g.scale.setScalar(x[8]);
+   const far=x[9]===y[9]&&Math.abs(x[1]-y[1])+Math.abs(x[3]-y[3])>4;if(far)k=k<.5?0:1;g.position.set(lerp(x[1],y[1],k),lerp(x[2],y[2],k),lerp(x[3],y[3],k));g.quaternion.set(x[4],x[5],x[6],x[7]).slerp(_q.set(y[4],y[5],y[6],y[7]),k);g.scale.setScalar(x[8]);
    // a body switches to world-space bones the moment it falls: do not blend across that
-   const jump=Math.abs(x[5]-y[5])>.5||Math.abs(x[2]-y[2])>1.2||(x[4]===0&&x[5]===0&&x[6]===0)!==(y[4]===0&&y[5]===0&&y[6]===0);const j=jump?(k<.5?0:1):k;if(jump){const z=j?y:x;g.position.set(z[1],z[2],z[3]);g.quaternion.set(z[4],z[5],z[6],z[7])}
+   const jump=x[9]!==y[9];const j=jump?(k<.5?0:1):k;if(jump){const z=j?y:x;g.position.set(z[1],z[2],z[3]);g.quaternion.set(z[4],z[5],z[6],z[7])}
    let o=10;for(let i=0;i<s.pos.length;i++){s.pos[i].set(lerp(x[o],y[o],j),lerp(x[o+1],y[o+1],j),lerp(x[o+2],y[o+2],j));s.q[i].set(x[o+3],x[o+4],x[o+5],x[o+6]).slerp(_q.set(y[o+3],y[o+4],y[o+5],y[o+6]),j);o+=7}
    g.updateMatrixWorld(true);s.write();for(const t of s.att)t.me.matrixWorldNeedsUpdate=true;const z=j<.5?x:y;[s.loose?.g||s.gun,s.loose?s.gun:null].forEach((w,q)=>{if(!w||z[o+q*16+15]===0)return;w.visible=true;_m.fromArray(x,o+q*16);if(!jump&&x[o+q*16+15]!==0){_m.decompose(_p2,_q,_s);_m.fromArray(y,o+q*16).decompose(_p3,_q2,_s2);w.matrix.compose(_p2.lerp(_p3,k),_q.slerp(_q2,k),_s)}else w.matrix.fromArray(z,o+q*16);w.matrixWorldNeedsUpdate=true});o+=32;s.wounds.forEach((w,i)=>w.set(z[o+i*4],z[o+i*4+1],z[o+i*4+2],z[o+i*4+3]))});
   G.movers.forEach((m,n)=>{const x=A.M[n],y=B.M[n];if(!x||!y)return;m.g.position.set(lerp(x[0],y[0],k),lerp(x[1],y[1],k),lerp(x[2],y[2],k));m.g.rotation.set(lerp(x[3],y[3],k),lerp(x[4],y[4],k),lerp(x[5],y[5],k),'YXZ')});

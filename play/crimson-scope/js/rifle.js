@@ -1,0 +1,51 @@
+// The player's rifle and gloved hands, seen in first person.
+import * as THREE from 'three';
+import {GB,M,V3,clamp,lerp,smooth,damp,hex} from './util.js';
+import {basisQ,BQ,gearGeo,soldierMaterial,PAL} from './soldier.js';
+import {playerGun,gunMaterial,decalTex} from './guns.js';
+const ease=x=>x*x*(3-2*x);
+// a value on a spring: g is where it wants to be, w how stiff, z how quickly it stops swinging
+class Spring{constructor(w,z){this.x=0;this.v=0;this.g=0;this.w=w;this.z=z}step(h){this.v+=(this.w*this.w*(this.g-this.x)-2*this.z*this.w*this.v)*h;this.x+=this.v*h}}
+export class Rifle{
+ constructor(T){this.T=T;this.scene=new THREE.Scene();this.cam=new THREE.PerspectiveCamera(46,1.7,.02,10);this.sun=new THREE.DirectionalLight('#fff',2);this.rim=new THREE.DirectionalLight('#cfe0ff',.35);this.rim.position.set(-2,3,-3);this.scene.add(this.sun,this.sun.target,this.rim);this.root=new THREE.Group();this.scene.add(this.root);this.g=new THREE.Group();this.g.rotation.y=Math.PI;this.root.add(this.g);this.kick=0;this.kv=0;this.ads=0;this.sx=0;this.sy=0;this.bt=-1;this.rl=-1;this.bob=0;this.equip=0;this.shells=[];this.sp={sx:new Spring(13,.52),sy:new Spring(13,.55),back:new Spring(22,.42),up:new Spring(15,.45),roll:new Spring(14,.38),tip:new Spring(16,.42),yaw:new Spring(13,.42),jx:new Spring(24,.32),jy:new Spring(24,.32)}}
+ build(kind,pal='ranger',sup){this.g.clear();for(const q of this.shells)q.m.removeFromParent();this.shells=[];this.csz={r308:1,r338:1.35,r50:1.9}[kind];this.bt=this.rl=-1;this.equip=1;this.st=undefined;this.hot=0;this.spent=false;for(const k in this.sp){this.sp[k].x=this.sp[k].v=0}const D=playerGun(kind,sup);const met=this.met||(this.met=gunMaterial({env:1.25,wear:.42})),add=(g,m=met,p=this.g)=>{const me=new THREE.Mesh(g,m);p.add(me);return me};add(D.body);
+  const dm=this.dm||(this.dm=new THREE.MeshStandardMaterial({map:decalTex(),transparent:true,color:'#b9b9b2',roughness:.6,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));add(D.decals,dm);this.mag=add(D.mag);
+  this.bolt=new THREE.Group();this.bolt.position.set(0,.055,0);this.g.add(this.bolt);add(D.bolt,met,this.bolt);this.bi=new THREE.Group();this.bi.position.set(0,.006,.43);this.g.add(this.bi);add(D.bipod,met,this.bi);
+  // coated glass: the front lens mirrors the sky with a ruby coating, the rear one stays dark
+  const lens=(r,z,back)=>{const g=new THREE.SphereGeometry(r*2.6,40,10,0,Math.PI*2,0,Math.asin(1/2.6));g.rotateX(back?-Math.PI/2:Math.PI/2);g.translate(0,0,back?r*2.6*Math.cos(Math.asin(1/2.6)):-r*2.6*Math.cos(Math.asin(1/2.6)));const m=new THREE.MeshPhysicalMaterial({color:back?'#0a0406':'#16030a',roughness:.02,metalness:0,envMapIntensity:back?1.1:2.4,specularColor:new THREE.Color(back?'#ff9fb0':'#ff4a6a'),specularIntensity:1,ior:2.0,iridescence:back?.25:.45,iridescenceIOR:1.5,iridescenceThicknessRange:[240,300]});const l=new THREE.Mesh(g,m);l.position.set(0,.122,z);this.g.add(l)};const ob=kind==='r308'?.0268:.0302;lens(ob,.075+.288,false);lens(.0184,.075-.146,true);
+  // hands: wrist anchor + orientation in rifle space
+  const pl=PAL[pal];const hm=n=>{const m=soldierMaterial(pl,{origin:[0,1.2,0],seed:3,dirt:0});const me=new THREE.Mesh(gearGeo('arm'+n),m);me.matrixAutoUpdate=true;this.g.add(me);return me};
+  this.hR=hm('R');this.hL=hm('L');const Q=(s,d,i)=>basisQ(V3(...d),V3(...i)).multiply(BQ['ha'+s]);this.rest={R:{p:V3(-.030,-.040,-.072),q:Q('R',[.28,.12,.95],[-.1,1,.1])},L:{p:V3(.036,-.016,.300),q:Q('L',[-.42,.42,.80],[1,.45,.1])}};this.boltQ=Q('R',[.55,.45,.75],[-.2,.9,-.35]);this.magQ=Q('L',[-.35,.85,.35],[.9,.3,.3]);this.muzzleZ=D.muzzle;this.sup=sup}
+ cycle(t){this.bt=0;this.bT=t}
+ reload(t){this.rl=0;this.rT=t}
+ fire(k){const r=()=>Math.random()-.5;this.kv+=5.2*k;const S=this.sp;S.roll.v+=(-1.5+r()*2.4)*k;S.yaw.v+=(.35+r()*.9)*k;S.up.v+=.32*k;S.jy.v+=.0;this.hot=Math.min(1,(this.hot||0)+.45);this.hotT=0}
+ // a knock felt through the whole rifle: back, up, roll, pitch, and what the eye sees through the scope
+ knock(z=0,y=0,ro=0,pi=0,j=0){const S=this.sp;S.back.v+=z;S.up.v+=y;S.roll.v+=ro;S.tip.v+=pi;S.jy.v+=j;S.jx.v+=j*(Math.random()-.5)*1.4}
+ // spent brass, thrown out to the right
+ eject(){const L=this.shells;let s=L.find(q=>q.t<0);if(!s){if(L.length>3)return;const g=new GB(),l=.032*this.csz,r=.0060*Math.sqrt(this.csz);g.lathe([[-l,0],[-l,r*1.0],[-l+.0012,r*1.0],[-l+.0016,r*.86],[-l+.003,r*.97],[l*.45,r*.93],[l*.62,r*.70],[l,r*.68],[l,r*.55]],16,M(),[.62,.43,.15]);const m=new THREE.Mesh(g.build(),this.brass||(this.brass=new THREE.MeshStandardMaterial({vertexColors:true,metalness:1,roughness:.26,envMapIntensity:1.3})));this.root.add(m);s={m,t:-1,v:V3(),w:V3()};L.push(s)}
+  const r=()=>Math.random()-.5;s.t=0;s.m.visible=true;s.m.position.set(.022,.062,-.12);s.m.rotation.set(0,Math.PI,0);s.v.set(1.15+r()*.4,.95+r()*.35,.42+r()*.4);s.w.set(r()*18,14+r()*14,-9+r()*14)}
+ // returns the sounds due this frame
+ update(dt,o){const R=this.root,S=this.sp,h=Math.min(dt,.05);this.ads=damp(this.ads,o.scoped?1:0,o.scoped?11:9,dt);const n=Math.max(1,Math.ceil(h/.012));for(let i=0;i<n;i++){const q=h/n;this.kv-=this.kick*190*q+this.kv*17*q;this.kick+=this.kv*q;for(const k in S)S[k].step(q)}
+  // the muzzle trails behind your view and swings past before it settles
+  S.sx.g=clamp(o.dx*1.0,-.055,.055);S.sy.g=clamp(o.dy*1.0,-.055,.055);this.sx=S.sx.x;this.sy=S.sy.x;
+  if(this.st!==undefined&&o.st!==this.st){const d=o.st>this.st;this.knock(0,d?-.55:-.32,d?.9:-.7,d?1.0:.7);this.dip=1}this.st=o.st;this.dip=damp(this.dip||0,0,5.5,dt);this.equip=Math.max(0,this.equip-dt/.95);
+  const sp=o.speed||0;this.bob+=dt*(sp>.2?2.6+sp*2.5:0);const w=this.wk=damp(this.wk||0,clamp(sp/2),7,dt),a=ease(clamp(this.ads)),br=Math.sin(o.time*1.5)*.0018,br2=Math.sin(o.time*1.5-.9);const bo=this.bob,arc=Math.sin(a*Math.PI);
+  let x=lerp(.115,0,a)+Math.sin(bo)*.013*w*(1-a)+this.sx*.5-arc*.012,y=lerp(-.190,-.122,a)+br-Math.abs(Math.cos(bo))*.015*w*(1-a)-this.sy*.4-arc*.016+S.up.x*.05,z=lerp(-.36,-.165,a)+this.kick*.55+S.back.x*.05+arc*.02;let bs=0,rp=0,rr=0,ry=0;const cue=[];
+  // working the bolt: up, back until it stops, forward with the next round, down
+  const Hp=this.rest.R.p,hq=this.rest.R.q;let hk=0;if(this.bt>=0){const pt=this.bt;this.bt+=dt/this.bT;const t=this.bt;const lift=smooth(.13,.25,t)*(1-smooth(.76,.86,t)),pull=smooth(.27,.39,t)*(1-smooth(.52,.68,t));for(const[k,nm]of[[.18,'lift'],[.36,'pull'],[.60,'push'],[.80,'close']])if(pt<k&&t>=k){cue.push(nm);if(nm==='lift')this.knock(0,.10,1.5,.10,.010);else if(nm==='pull'){this.knock(.85,.05,-.4,-.55,.020);if(this.spent){this.eject();this.spent=false}}else if(nm==='push')this.knock(-.75,0,.3,.40,-.014);else this.knock(0,-.16,-1.7,.12,.010)}
+   this.bolt.rotation.z=lift*1.15;this.bolt.position.z=-pull*.092;hk=smooth(0,.12,t)*(1-smooth(.87,1,t));bs=Math.sin(clamp(t)*Math.PI);rp-=pull*.030;rr+=lift*.05;if(t>=1){this.bt=-1;this.bolt.rotation.z=0;this.bolt.position.z=0;cue.push('done')}}
+  if(hk>0){const an=this.bolt.rotation.z,kx=-.057,ky=-.026,cx=kx*Math.cos(an)-ky*Math.sin(an),cy=kx*Math.sin(an)+ky*Math.cos(an);const hop=Math.sin(hk*Math.PI)*.020;_p.set(cx-.045-hop,this.bolt.position.y+cy-.040+hop*.5,-.013+this.bolt.position.z-.075);this.hR.position.lerpVectors(Hp,_p,hk);this.hR.quaternion.slerpQuaternions(hq,this.boltQ,hk);if(hk>.98)this.hR.quaternion.multiply(_q2.setFromAxisAngle(_z,-this.bolt.rotation.z*.35))}else{this.hR.position.copy(Hp);this.hR.quaternion.copy(hq)}
+  // changing magazines: rifle comes in and tips over, old one rocks out, new one up from the belt, a slap to seat it
+  let mk=0;if(this.rl>=0){const pt=this.rl;this.rl+=dt/this.rT;const t=this.rl;for(const[k,nm]of[[.20,'magout'],[.62,'magin'],[.76,'slap']])if(pt<k&&t>=k){if(nm!=='slap')cue.push(nm);else cue.push('lift');if(nm==='magout')this.knock(0,-.35,.8,.5);else if(nm==='magin')this.knock(-.1,.75,-.9,-.7);else this.knock(0,.60,.5,-.5)}
+   const rock=smooth(.13,.21,t)*(1-smooth(.22,.34,t))+smooth(.50,.56,t)*(1-smooth(.57,.62,t)),out=smooth(.20,.34,t)*(1-smooth(.42,.61,t));this.mag.position.set(out*.07,-out*.40-rock*.012,-out*.05);this.mag.rotation.x=rock*.22+out*.55;this.mag.rotation.z=out*.35;
+   const tap=smooth(.66,.71,t)*(1-smooth(.72,.76,t));mk=smooth(.0,.13,t)*(1-smooth(.80,.96,t));const c=smooth(.04,.18,t)*(1-smooth(.78,1,t));rr-=c*.34;rp+=c*.13;ry-=c*.10;x-=c*.030;y+=c*.034;z+=c*.03;this.tap=tap;if(t>=1){this.rl=-1;this.tap=0;this.mag.position.set(0,0,0);this.mag.rotation.set(0,0,0);cue.push('loaded')}}
+  if(mk>0){_p.set(.03+this.mag.position.x,-.125+this.mag.position.y*.95-(this.tap||0)*.055,.095+this.mag.position.z);this.hL.position.lerpVectors(this.rest.L.p,_p,mk);this.hL.quaternion.slerpQuaternions(this.rest.L.q,this.magQ,mk)}else{this.hL.position.copy(this.rest.L.p);this.hL.quaternion.copy(this.rest.L.q)}
+  bs*=1-a*.6;const e=this.equip>0?ease(this.equip):0,dp=this.dip;
+  const bv=this.bt>=0?bs*(1-a):0;R.position.set(x-bs*.014-e*.05-bv*.045,y-bs*.018+bv*.072-e*.30-dp*.020*(1-a*.5),z+e*.10-bv*.05);
+  R.rotation.set(this.kick*.9*(1-a*.6)-this.sy*1.25+bs*.05+rp-bv*.06+S.tip.x*.035+br2*.004*(1-a)-e*.75+Math.cos(bo*2)*.010*w*(1-a)-dp*.05,-this.sx*1.45+lerp(.045,0,a)+bs*.07+bv*.05+ry+S.yaw.x*.03+Math.sin(bo)*.012*w*(1-a)+e*.35,lerp(-.03,0,a)-bs*.20+bv*.46-this.sx*1.3+rr+S.roll.x*.035+Math.sin(bo)*.022*w*(1-a)-arc*.10+e*.30,'YXZ');
+  this.bi.rotation.x=damp(this.bi.rotation.x,o.bipod?0:1.45,7,dt);
+  for(const s of this.shells){if(s.t<0)continue;s.t+=h;s.v.y-=9.81*h*.8;s.m.position.addScaledVector(s.v,h);s.m.rotation.x+=s.w.x*h;s.m.rotation.y+=s.w.y*h;s.m.rotation.z+=s.w.z*h;if(s.t>.85){s.t=-1;s.m.visible=false}}
+  if(this.hot>0){this.hotT+=dt;this.hot=Math.max(0,this.hot-dt*.22)}return cue}
+ light(world,cam,shade){const e=world.e;this.scene.environment=world.scene.environment;this.scene.environmentIntensity=(e.amb??1)*(shade?.75:1);this.scene.environmentRotation.setFromQuaternion(_q.copy(cam.quaternion).invert());this.sun.color.copy(world.sun.color);this.rim.intensity=world.L.night?.06:.30;this.sun.intensity=damp(this.sun.intensity,shade?0:world.sun.intensity,6,.016);this.sun.position.copy(world.sunDir).applyQuaternion(_q).multiplyScalar(5)}
+}
+const _p=V3(),_q=new THREE.Quaternion(),_q2=new THREE.Quaternion(),_z=V3(0,0,1);

@@ -43,7 +43,7 @@ GAMES = [
 #   3. add an entry here and run: python _build/build.py
 # "needs": "desktop" and "age" are optional and add a label to the card.
 DEMOS = [
-    {"slug": "cold-bore", "name": "Cold Bore", "needs": "desktop", "age": 16,
+    {"slug": "crimson-scope", "name": "Crimson Scope", "needs": "desktop", "age": 16,
      "text": {"en": "A realistic 3D sniper game. Bullets drop, drift in the wind and take time to land, and a flash off your scope can give you away. One training range and 20 missions.",
               "zh": "写实风格的 3D 狙击游戏。子弹会下坠、会被风吹偏，飞到目标也需要时间；瞄准镜反光还可能暴露你的位置。1 个训练场，20 个任务。游戏内为英文。",
               "fr": "Un jeu de tir de précision réaliste en 3D. Les balles tombent, dérivent avec le vent et mettent du temps à arriver, et un reflet dans votre lunette peut vous trahir. Un champ de tir et 20 missions. Jeu en anglais."}},
