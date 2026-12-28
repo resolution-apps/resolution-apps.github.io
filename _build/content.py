@@ -5,7 +5,7 @@ SITE = {
     "name": "R&E Solution",
     "base": "https://randesolution.com",
     "email": "contact@randesolution.com",
-    "version": "11",  # bump when assets/site.css changes, so browsers reload it
+    "version": "12",  # bump when assets/site.css changes, so browsers reload it
 }
 
 LANGS = {
@@ -38,7 +38,7 @@ GAMES = [
      "pkg": "io.github.resolutionapps.deepveinrng", "privacy": "deepveinrng/privacy-policy.html"},
 ]
 
-# Browser games shown at the top of the Games page, in this order. The section
+# Browser games shown on the home page and at the top of the Games page, in this order. The section
 # is hidden while this list is empty. For each game:
 #   1. put its files in play/<slug>/ (index.html plus the rest)
 #   2. put a 16:10 picture at assets/demos/<slug>.webp
@@ -77,7 +77,7 @@ T = {
         "services": "Websites, tools and apps made to order",
     },
     "desc": {
-        "home": "A small Canadian software studio. Windows tools for office files and puzzle games, plus custom websites and tools for clients.",
+        "home": "A small Canadian software studio. Windows tools for office files, Android and browser games, plus custom websites and tools for clients.",
         "tools": "Small Windows apps that merge and dedupe Excel files, pull invoice data out of PDFs and batch rename files. No install, works offline.",
         "games": "Free games for Android: Duck Duck Duck!, Last Hat Standing, Shellnote Cove and Deep Vein RNG. Plus test versions of new games to play in your browser.",
         "services": "We build websites, small business tools, data automation and mobile apps for small businesses. Fixed quotes, plain English or Chinese.",
@@ -94,7 +94,7 @@ T = {
     "foot_p": "We reply within two business days, in English or Chinese.",
     "home": {
         "h1": "Software, tools and games, made in Canada",
-        "p": "R&E Solution is a small software studio. We make Windows tools and puzzle games, and we build websites and custom tools for other businesses.",
+        "p": "R&E Solution is a small software studio. We make Windows tools and games, and we build websites and custom tools for other businesses.",
         "cta1": "Start a project", "cta2": "See what we make",
         "alt1": "Duck Duck Duck! level with duck families and frogs on a pond",
         "alt2": "Shellnote Cove home screen: Nori walking along the beach with a red bucket",
@@ -102,7 +102,7 @@ T = {
         "areas_h": "What we make",
         "areas": {
             "tools": {"h": "Windows tools", "p": "Merge Excel files, pull invoice data out of PDFs and rename files in bulk. No install, works offline.", "go": "See the tools"},
-            "games": {"h": "Puzzle games", "p": "Three original puzzle games on Google Play, plus new games you can play right in your browser.", "go": "Play the games"},
+            "games": {"h": "Games", "p": "Four original games on Google Play, from Duck Duck Duck! to Deep Vein RNG, plus new games you can play right in your browser.", "go": "Play the games"},
             "work": {"h": "Custom work", "p": "Websites, business tools, data automation and apps, built for you at a fixed price.", "go": "Hire us"},
         },
         "band_h": "Your project, built by people who ship",
@@ -201,7 +201,7 @@ T = {
         "services": "网站、工具和 App 定制开发",
     },
     "desc": {
-        "home": "R&E Solution 是一家加拿大的小型软件工作室，开发 Windows 办公工具和益智游戏，也为客户定制网站和工具。",
+        "home": "R&E Solution 是一家加拿大的小型软件工作室，开发 Windows 办公工具、安卓游戏和浏览器游戏，也为客户定制网站和工具。",
         "tools": "合并去重 Excel、把 PDF 发票数据提取到 Excel、批量重命名文件的 Windows 小工具。免安装，离线使用。",
         "games": "R&E Solution 的安卓游戏：Duck Duck Duck!、Last Hat Standing、Shellnote Cove 和 Deep Vein RNG，还有可以在浏览器里直接玩的游戏试玩版。",
         "services": "为小企业定制网站、业务小工具、数据自动化和手机 App。先报固定价格，中英文沟通都可以。",
@@ -218,7 +218,7 @@ T = {
     "foot_p": "我们会在两个工作日内回复，中文英文都可以。",
     "home": {
         "h1": "软件、工具和游戏，加拿大出品",
-        "p": "R&E Solution 是一家小型软件工作室。我们开发 Windows 工具和益智游戏，也为其他企业定制网站和工具。",
+        "p": "R&E Solution 是一家小型软件工作室。我们开发 Windows 工具和游戏，也为其他企业定制网站和工具。",
         "cta1": "咨询项目", "cta2": "看看我们的作品",
         "alt1": "Duck Duck Duck! 关卡画面：池塘里的鸭子家族和青蛙",
         "alt2": "Shellnote Cove 首页画面：Nori 提着红色小桶走在沙滩上",
@@ -226,7 +226,7 @@ T = {
         "areas_h": "我们做什么",
         "areas": {
             "tools": {"h": "Windows 工具", "p": "合并 Excel、从 PDF 提取发票数据、批量重命名文件。免安装，离线使用。", "go": "查看工具"},
-            "games": {"h": "益智游戏", "p": "三款已上架 Google Play 的原创益智游戏，还有可以直接在浏览器里玩的新游戏。", "go": "去玩游戏"},
+            "games": {"h": "游戏", "p": "四款已上架 Google Play 的原创游戏，从 Duck Duck Duck! 到 Deep Vein RNG，还有可以直接在浏览器里玩的新游戏。", "go": "去玩游戏"},
             "work": {"h": "定制开发", "p": "网站、业务工具、数据自动化和 App，按固定价格为你定做。", "go": "联系我们"},
         },
         "band_h": "交给真正做过产品的人",
@@ -324,7 +324,7 @@ T = {
         "services": "Sites web, outils et applications sur mesure",
     },
     "desc": {
-        "home": "Petit studio de logiciels canadien : outils Windows pour fichiers de bureau, jeux de réflexion, et sites web ou outils sur mesure.",
+        "home": "Petit studio de logiciels canadien : outils Windows pour fichiers de bureau, jeux Android et jeux dans le navigateur, et sites web ou outils sur mesure.",
         "tools": "Applications Windows pour fusionner et dédoublonner des fichiers Excel, extraire les données de factures PDF et renommer des fichiers en lot.",
         "games": "Les jeux Android de R&E Solution : Duck Duck Duck!, Last Hat Standing, Shellnote Cove et Deep Vein RNG, ainsi que des démos jouables dans le navigateur.",
         "services": "Sites web, outils de gestion, automatisation de données et applications mobiles pour petites entreprises, à prix fixe.",
@@ -341,7 +341,7 @@ T = {
     "foot_p": "Nous répondons en deux jours ouvrables, en anglais ou en chinois.",
     "home": {
         "h1": "Logiciels, outils et jeux faits au Canada",
-        "p": "R&E Solution est un petit studio de logiciels. Nous créons des outils Windows et des jeux de réflexion, et nous concevons des sites web et des outils sur mesure pour d’autres entreprises.",
+        "p": "R&E Solution est un petit studio de logiciels. Nous créons des outils Windows et des jeux, et nous concevons des sites web et des outils sur mesure pour d’autres entreprises.",
         "cta1": "Démarrer un projet", "cta2": "Voir nos créations",
         "alt1": "Niveau de Duck Duck Duck! avec des familles de canards et des grenouilles sur un étang",
         "alt2": "Écran d’accueil de Shellnote Cove : Nori marche sur la plage avec un seau rouge",
@@ -349,7 +349,7 @@ T = {
         "areas_h": "Ce que nous créons",
         "areas": {
             "tools": {"h": "Outils Windows", "p": "Fusionnez des fichiers Excel, extrayez les données de factures PDF et renommez des fichiers en lot. Sans installation, hors ligne.", "go": "Voir les outils"},
-            "games": {"h": "Jeux de réflexion", "p": "Trois jeux de réflexion originaux sur Google Play, et de nouveaux jeux à essayer dans votre navigateur.", "go": "Jouer"},
+            "games": {"h": "Jeux", "p": "Quatre jeux originaux sur Google Play, de Duck Duck Duck! à Deep Vein RNG, et de nouveaux jeux à essayer dans votre navigateur.", "go": "Jouer"},
             "work": {"h": "Projets sur mesure", "p": "Sites web, outils de gestion, automatisation de données et applications, créés pour vous à prix fixe.", "go": "Nous engager"},
         },
         "band_h": "Votre projet, confié à des gens qui livrent",

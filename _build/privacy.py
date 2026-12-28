@@ -5,6 +5,7 @@ This script only wraps that text in the site design; it never changes it.
 Run from the repository root:  python _build/privacy.py
 """
 import html, os, re
+from content import SITE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -24,9 +25,8 @@ GAMES = {
               "pkg": "io.github.resolutionapps.shellnotecove",
               "glance": {"en": ["No account, no sign-up", "Progress stays on your device", "Ads through Google AdMob; payments handled by Google Play"],
                          "zh": ["无需注册账号", "进度保存在你的设备上", "通过 Google AdMob 展示广告；付款由 Google Play 处理"]}},
-    # Not on Google Play yet: no picture and no store button until it launches.
-    "deepvein": {"name": "Deep Vein RNG", "out": "deepveinrng/privacy-policy.html", "img": None, "cls": "deepvein",
-                 "pkg": None,
+    "deepvein": {"name": "Deep Vein RNG", "out": "deepveinrng/privacy-policy.html", "img": "deepvein.webp", "cls": "deepvein",
+                 "pkg": "io.github.resolutionapps.deepveinrng",
                  "glance": {"en": ["No account, no sign-up", "Progress and items stay on your device", "Ads through Google AdMob, removable with a purchase; leaderboards only if you use Google Play Games"],
                             "zh": ["无需注册账号", "进度和物品保存在你的设备上", "通过 Google AdMob 展示广告，可内购移除；只有使用 Google Play 游戏时才会上传排行榜成绩"]}},
 }
@@ -141,7 +141,7 @@ def page(game):
 <meta property="og:url" content="https://randesolution.com/{g['out']}">
 <meta property="og:image" content="https://randesolution.com/assets/{g['img'] or 'share-en.png'}">
 <link rel="preload" href="/assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v={SITE['version']}">
 </head>
 <body class="pol">
 <header class="top">

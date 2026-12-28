@@ -239,7 +239,7 @@ def page_home(lang):
    </div>
   </div>
  </section>
- <section class="band" aria-labelledby="band-h">
+{demo_section(lang)} <section class="band" aria-labelledby="band-h">
   <div class="wrap">
    <div>
     <h2 id="band-h">{e(h['band_h'])}</h2>
