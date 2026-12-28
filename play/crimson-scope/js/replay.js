@@ -1,15 +1,16 @@
 // Records what everyone did during the mission and plays the winning shots back as a short film.
 import * as THREE from 'three';
 import {V3,clamp,lerp,smooth,damp} from './util.js';
+import {makeHero,copyGun,give,drive,place} from './hero.js';
 const RATE=1/24,KEEP=8,MAX=6;
 const _a=V3(),_b=V3(),_c=V3(),_q=new THREE.Quaternion(),_q2=new THREE.Quaternion(),_m=new THREE.Matrix4(),_p=V3(),_s=V3(),Z=V3(0,0,1),UP=V3(0,1,0);
 export class Reel{
  constructor(G){this.G=G;this.clear()}
  clear(){this.buf=[];this.open=[];this.clips=[];this.ms=null;this.acc=0;this.on=false}
  // ---- recording ----
- frame(){const G=this.G,A=[];for(const a of G.actors){const s=a.s,n=s.pos.length,d=new Float32Array(10+n*7+48+16);const g=s.group;d[0]=a.gone||!g.visible?0:1;d[1]=g.position.x;d[2]=g.position.y;d[3]=g.position.z;d[4]=g.quaternion.x;d[5]=g.quaternion.y;d[6]=g.quaternion.z;d[7]=g.quaternion.w;d[8]=g.scale.x;d[9]=s.rp&&!s.dp?1:0;let o=10;for(let i=0;i<n;i++){const p=s.pos[i],q=s.q[i];d[o++]=p.x;d[o++]=p.y;d[o++]=p.z;d[o++]=q.x;d[o++]=q.y;d[o++]=q.z;d[o++]=q.w}
+ frame(lite){const G=this.G,A=[];for(const a of G.actors){if(lite){if(a.gone){A.push(null);continue}if(a.dead&&a.s.rsleep&&lite.A[A.length]&&lite.A[A.length][9]){A.push(lite.A[A.length]);continue}}const s=a.s,n=s.pos.length,d=new Float32Array(10+n*7+48+16);const g=s.group;d[0]=a.gone||!g.visible?0:1;d[1]=g.position.x;d[2]=g.position.y;d[3]=g.position.z;d[4]=g.quaternion.x;d[5]=g.quaternion.y;d[6]=g.quaternion.z;d[7]=g.quaternion.w;d[8]=g.scale.x;d[9]=s.rp&&!s.dp?1:0;let o=10;for(let i=0;i<n;i++){const p=s.pos[i],q=s.q[i];d[o++]=p.x;d[o++]=p.y;d[o++]=p.z;d[o++]=q.x;d[o++]=q.y;d[o++]=q.z;d[o++]=q.w}
    const L=s.loose?.g,guns=[L||s.gun,L?s.gun:null,s.hat];guns.forEach((w,k)=>{if(!w)return;if(w.parent===g){_m.multiplyMatrices(g.matrixWorld,s.gunM)}else{if(w.matrixAutoUpdate)w.updateMatrix();_m.copy(w.matrix)}_m.toArray(d,o+k*16)});o+=48;for(const w of s.wounds){d[o++]=w.x;d[o++]=w.y;d[o++]=w.z;d[o++]=w.w}A.push(d)}
-  const M=G.movers.map(m=>{const g=m.g;return[g.position.x,g.position.y,g.position.z,g.rotation.x,g.rotation.y,g.rotation.z]});const K=G.fx.marks;return{t:G.time,A,M,k:[K.blood.im.count,K.pool.im.count,K.hole.im.count]}}
+  const M=G.movers.map(m=>{const g=m.g;return[g.position.x,g.position.y,g.position.z,g.rotation.x,g.rotation.y,g.rotation.z]});const K=G.fx.marks,p=G.pl;return{t:G.time,A,M,me:{x:p.p.x,y:p.p.y,z:p.p.z,yaw:p.yaw,pt:p.pitch,eh:p.eh,st:p.st},k:[K.blood.im.count,K.pool.im.count,K.hole.im.count]}}
  rec(dt){this.acc+=dt;if(this.acc<RATE)return;this.acc%=RATE;const f=this.frame();this.buf.push(f);while(this.buf.length&&f.t-this.buf[0].t>KEEP)this.buf.shift();for(let i=this.open.length-1;i>=0;i--){const c=this.open[i];c.f.push(f);if(f.t>c.t1)this.open.splice(i,1)}}
  // a winning shot: b is the bullet, with the path it flew
  mark(b,o){if(!b.tl||b.tl.length<3)return;const t=this.G.time,t0=b.tl[0].t;const c={t0:t0-.6,ts:t0,th:t,t1:t+3.4,path:b.tl.slice(),f:this.buf.filter(f=>f.t>=t0-.75),v:b.v.clone(),...o};c.f.push(this.frame());c.p=o.p.clone();this.clips.push(c);this.open.push(c);
@@ -17,10 +18,19 @@ export class Reel{
  score(c){return(c.head?2:0)+c.d/140+(c.big?4:0)+(c.mover?2.5:0)}
  // ---- playing ----
  start(done){const G=this.G;let L=this.clips.slice();if(L.length>MAX){const last=L[L.length-1];L=[last,...L.slice(0,-1).sort((a,b)=>this.score(b)-this.score(a)).slice(0,MAX-1)].sort((a,b)=>a.th-b.th)}if(!L.length)return false;this.L=L;this.done=done;this.on=true;this.i=-1;this.fade=1;this.end=this.frame();
-  for(const a of G.actors){const s=a.s;for(const w of[s.loose?.g,s.gun,s.hat])if(w){w.removeFromParent();w.matrixAutoUpdate=false;G.world.scene.add(w)}if(a.gl)a.gl.visible=false}
+  this.ms=null;this.adopt();if(!this.fig&&G.L.run===undefined&&!G.rifle.none){const s=this.fig=makeHero(G.arm.pick('suit'),place(G));give(s,copyGun(G.rifle));s.group.traverse(o=>{o.frustumCulled=false});s.group.visible=false;G.world.scene.add(s.group)}
   G.bullets.length=0;G.kc={reel:1,ph:1};G.scoped=false;G.shake=0;this.next();return true}
- next(){this.i++;this.G.wipe();if(this.i>=this.L.length){this.stop();return}const c=this.c=this.L[this.i];this.u=0;this.g=c.ts-.02;this.hit=false;this.ph=0;this.style=c.mover?0:[0,1,2][this.i%3];if(this.L.length>1&&this.i===this.L.length-1)this.style=0;this.fly=c.th-c.ts;this.dur=clamp(this.fly*2.6,1.25,2.3);this.fade=1;this.G.fx.P.length=0;this.setup(c);this.G.reelText?.(this.i,this.L,c);const G=this.G;G.au.whoosh();G.au.shot(G.L.gun.id,G.L.gun.sup,.62);G.au.slowmo(true);c.en=0}
- stop(){this.on=false;this.G.wipe();this.G.au.slowmo(false);this.apply(this.end,this.end,0);for(const e of this.G.fx.emit)if(e.t0!==undefined)e.off=false;const f=this.done;this.G.bg.visible=false;this.G.kc=null;f?.()}
+ // guns and helmets are drawn on their own, so they can be anywhere
+ adopt(){const G=this.G;for(const a of G.actors){const s=a.s;for(const w of[s.loose?.g,s.gun,s.hat])if(w){w.removeFromParent();w.matrixAutoUpdate=false;G.world.scene.add(w)}if(a.gl)a.gl.visible=false}}
+ next(){this.i++;this.G.wipe();if(this.i>=this.L.length){this.stop();return}const c=this.c=this.L[this.i];this.u=0;this.g=c.ts-.02;this.hit=false;this.ph=0;this.me=null;if(this.fig)this.fig.group.visible=false;this.style=c.mover?0:[0,1,2][this.i%3];if(this.L.length>1&&this.i===this.L.length-1)this.style=0;this.fly=c.th-c.ts;this.dur=clamp(this.fly*2.6,1.25,2.3);this.fade=1;this.G.fx.P.length=0;this.setup(c);this.G.reelText?.(this.i,this.L,c);const G=this.G;G.au.whoosh();c.en=0;if(this.fig&&this.pose(c)){this.ph=-1;this.g=Math.max(c.f[0].t,c.ts-this.LEAD)}else this.away()}
+ // the shot leaves the barrel
+ away(){const G=this.G;G.au.shot(G.L.gun.id,G.L.gun.sup,.62);G.au.slowmo(true)}
+ // you, as you were when you pulled the trigger, and a place to watch from
+ pose(c){const G=this.G,s=this.fig,w=G.world;let f=c.f[0];for(const q of c.f)if(q.me&&q.t<=c.ts+.03)f=q;if(!f?.me)return false;const v=c.v,o=c.path[0],q=c.path[Math.min(2,c.path.length-1)],m={...f.me,sp:0,vx:0,vz:0};if(q&&Math.hypot(q.x-o.x,q.z-o.z)>.01){m.yaw=Math.atan2(-(q.x-o.x),-(q.z-o.z));m.pt=Math.atan2(q.y-o.y,Math.hypot(q.x-o.x,q.z-o.z))}
+  s.group.visible=true;for(let i=0;i<14;i++)drive(s,m,.06);const F=V3(-Math.sin(m.yaw),0,-Math.cos(m.yaw)),r=V3(-F.z,0,F.x),H=s.pos[4].clone().applyMatrix4(s.group.matrixWorld);H.y+=.07;const lie=m.st===2;this.LEAD=.75;const T=[[-.75,.10,1.25],[-1.32,.12,.34],[-1.15,.30,.85],[-1.35,.30,-.40],[1.35,.42,.75],[1.4,.35,-.7],[-.7,.45,-1.5],[.7,.5,-1.6],[-.45,1.0,-1.5]],k=this.i%2?1:0;let best=null;for(let i=0;i<T.length;i++){const[a,u,f]=T[i<6?i^k:i],p=H.clone().addScaledVector(r,a).addScaledVector(F,f);p.y+=u*(lie?.6:1);p.y=Math.max(p.y,w.height(p.x,p.z)+.12);if(w.clear2(p,H)&&this.sees(p,H)>=2){best=p;break}}
+  if(!best){s.group.visible=false;return false}this.me=m;this.meC=best;this.meH=H;this.meR=r.multiplyScalar(best.clone().sub(H).dot(r)>0?1:-1);this.meF=F;return true}
+ drop(){if(this.fig){this.fig.dispose();this.fig=null}}
+ stop(){this.on=false;if(this.fig)this.fig.group.visible=false;this.G.wipe();this.G.au.slowmo(false);this.apply(this.end,this.end,0);for(const e of this.G.fx.emit)if(e.t0!==undefined)e.off=false;const f=this.done;this.G.bg.visible=false;this.G.kc=null;f?.()}
  // a clear spot beside whoever is hit
  spot(p,d,opts){const w=this.G.world,r=_b.crossVectors(d,UP).normalize().clone();let best=null,bn=0;for(const[a,u,f]of[...opts,[.35,.3,-2.8],[.2,.5,-4.2]])for(const s of[1,-1]){const q=p.clone().addScaledVector(r,s*a).addScaledVector(d,f);q.y+=u;const h=w.height(q.x,q.z)+.3;if(q.y<h)q.y=h;let n=w.clear2(q,p)?this.sees(q,p):0;if(n&&n<3&&a<.5)n+=.7;if(n>bn&&!w.colliders.some(c=>c.r<30&&Math.abs(q.x-c.x)<c.r+.3&&Math.abs(q.z-c.z)<c.r+.3&&!c.see&&w.inBox(c,q))){best=q;bn=n;if(n===3){this.held=false;return q}}}this.held=true;if(best)return best;return p.clone().addScaledVector(d,-3.2).setY(p.y+.5)}
  // checks the drawn scenery too, so no post or railing ends up in front of the camera
@@ -28,6 +38,9 @@ export class Reel{
  setup(c){const d=_c.copy(c.v).normalize().clone();d.y*=.3;d.normalize();this.d=d;this.side=this.i%2?1:-1;const k=c.mover?3.4:1;this.cam1=this.spot(c.p,d,[[2.7*k,.35*k,-1.2*k],[2.2*k,.2,-2.2*k],[3.3*k,1.0*k,-1.6*k],[1.6*k,.5,-3.2*k],[2.6*k,1.8*k,.6],[4.2*k,2.2*k,-3*k],[.8*k,.5,-4.4*k],[3*k,3*k,2*k]]);this.hold=this.held;this.cam2=this.spot(c.p,d,[[1.5*k,.25,2.5*k],[2.4*k,.4,1.4*k],[2.6*k,.6,-.6],[1.3*k,.4,-2.6*k],[3.4*k,2*k,3*k],[.8*k,.5,-4.2*k]]);if(this.held)this.cam2=this.cam1;if(this.style===1)this.hold=this.held}
  at(c,t){const L=c.path;let i=1;while(i<L.length-1&&L[i].t<t)i++;const a=L[i-1],b=L[i],k=clamp((t-a.t)/Math.max(1e-5,b.t-a.t));return _p.set(lerp(a.x,b.x,k),lerp(a.y,b.y,k),lerp(a.z,b.z,k))}
  update(rdt){const G=this.G,c=this.c,cam=G.cam;this.u+=rdt;let fov=42;let b=null;
+  if(this.ph===-1){ // you, just before and just after the trigger
+   const s=this.fig,T=this.LEAD,u=this.u,k=clamp(u/(T+.42));this.g=Math.max(c.f[0].t,Math.min(c.ts,c.ts-T+u));if(u>=T&&!this.hit){this.hit=true;this.away();s.recoil=G.L.gun.sup?.8:1.25;const g=s.gun,mz=_a.set(0,.055,G.rifle.muzzleZ||.8).applyMatrix4(s.gunM).applyMatrix4(s.group.matrixWorld).clone();G.fx.flash(mz,_b.copy(c.v).normalize(),G.L.gun.sup?.25:.9,true)}
+   drive(s,this.me,rdt*(u>T?.55:1));cam.position.copy(this.meC).addScaledVector(this.meR,-.10*k).addScaledVector(this.meF,.06*k);_a.copy(this.meH).addScaledVector(this.meF,.20);cam.lookAt(_a);fov=lerp(44,38,k);if(k>=1){this.ph=0;this.u=0;this.hit=false;this.fade=1;s.group.visible=false}}
   if(this.ph===0){ // the bullet on its way
    const k=clamp(this.u/this.dur);this.g=lerp(c.ts,c.th,k);const p=this.at(c,this.g).clone(),q=this.at(c,Math.min(c.th,this.g+.012)).clone(),d=q.sub(p);if(d.lengthSq()<1e-9)d.copy(this.d);d.normalize();b=p;const r=_b.crossVectors(d,UP).normalize();
    if(this.style===1&&k>.42){cam.position.copy(this.cam2);cam.position.addScaledVector(this.d,-(k-.42)*.5);cam.lookAt(_a.copy(c.p).setY(c.p.y-.05));fov=36}
@@ -42,8 +55,8 @@ export class Reel{
   const F=c.f;let i=1;while(i<F.length-1&&F[i].t<this.g)i++;const A=F[Math.max(0,i-1)],B=F[Math.min(i,F.length-1)];this.apply(A,B,clamp((this.g-A.t)/Math.max(1e-4,B.t-A.t)));
   for(const e of G.fx.emit)if(e.t0!==undefined)e.off=e.t0>this.g;
   G.bg.visible=!!b;if(b){G.bg.position.copy(b);G.bg.quaternion.setFromUnitVectors(Z,_a.copy(this.at(c,Math.min(c.th,this.g+.012))).sub(b).normalize());G.bm.rotation.z+=rdt*22;G.bm.scale.setScalar(1.25)}
-  G.focus=(G.focus||V3()).copy(this.ph?c.p:b||c.p);G.fDist=null;G.reelBar?.(this.i,this.ph===0?this.u/this.dur*.42:.42+.58*clamp(this.u/3.8))}
- time(){return this.ph===0?this.u:9}
+  G.focus=(G.focus||V3()).copy(this.ph<0?this.meH:this.ph?c.p:b||c.p);G.fDist=null;G.reelBar?.(this.i,this.ph<0?0:this.ph===0?this.u/this.dur*.42:.42+.58*clamp(this.u/3.8))}
+ time(){return this.ph<1?this.u:9}
  apply(A,B,k){const G=this.G;G.actors.forEach((a,n)=>{const s=a.s,x=A.A[n],y=B.A[n],g=s.group;const vis=!!x&&!!x[0];g.visible=vis;for(const w of[s.loose?.g,s.gun,s.hat])if(w)w.visible=false;if(!vis||!y)return;
    const far=x[9]===y[9]&&Math.abs(x[1]-y[1])+Math.abs(x[3]-y[3])>4;if(far)k=k<.5?0:1;g.position.set(lerp(x[1],y[1],k),lerp(x[2],y[2],k),lerp(x[3],y[3],k));g.quaternion.set(x[4],x[5],x[6],x[7]).slerp(_q.set(y[4],y[5],y[6],y[7]),k);g.scale.setScalar(x[8]);
    // a body switches to world-space bones the moment it falls: do not blend across that

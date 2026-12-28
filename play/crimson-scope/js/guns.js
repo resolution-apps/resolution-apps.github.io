@@ -28,10 +28,12 @@ const _p=V3(),_n=V3();
 export const SPEC={
  r308:{L:.60,rA:.0178,col:[.105,.100,.066],col2:[.062,.060,.044],br:[.0145,.0110],wood:0,brake:3,mag:[.026,.074,.078],name:['CB-4 PRECISION','CAL .308 WIN','SER 04417'],scope:[.085,.082,.062]},
  r338:{L:.68,rA:.0198,col:[.235,.180,.112],col2:[.135,.102,.064],br:[.0165,.0125],brake:4,mag:[.029,.098,.092],name:['CB-8 LONG ACTION','CAL .338 LM','SER 00826'],scope:[.024,.025,.027]},
- r50:{L:.74,rA:.0245,col:[.058,.063,.054],col2:[.036,.039,.035],br:[.0205,.0160],brake:5,mag:[.036,.118,.118],name:['CB-12 HEAVY','CAL .50','SER 00173'],scope:[.022,.023,.025]}};
+ r50:{L:.74,rA:.0245,col:[.058,.063,.054],col2:[.036,.039,.035],br:[.0205,.0160],brake:5,mag:[.036,.118,.118],name:['CB-12 HEAVY','CAL .50','SER 00173'],scope:[.022,.023,.025]},
+ swift:{L:.64,rA:.0170,col:[.060,.075,.092],col2:[.028,.034,.042],br:[.0130,.0098],brake:4,mag:[.025,.104,.072],name:['CB-6 SWIFT','CAL 6.5 MM','SER 02210'],scope:[.026,.028,.031]},
+ ghost:{L:.52,rA:.0205,col:[.040,.041,.044],col2:[.020,.021,.022],br:[.0170,.0140],brake:4,mag:[.030,.112,.092],name:['CB-9 GHOST','CAL .338','SER 00013'],scope:[.018,.019,.020]}};
 const BY=.055,SY=.122; // bore height, sight height
 // ---------------- the player's rifles ----------------
-export function playerGun(kind,sup){const S=SPEC[kind],big=kind==='r50',L=S.L,c=S.col,c2=S.col2,rA=S.rA;const G=new Gun(1);G.split=1;const _G=G,top=BY+rA;
+export function playerGun(kind,sup,vr){const S=SPEC[vr]||SPEC[kind],big=kind==='r50',L=S.L,c=S.col,c2=S.col2,rA=S.rA;const G=new Gun(1);G.split=1;const _G=G,top=BY+rA;
  // barrel: chamber section, fluted taper, crowned muzzle
  G.turn(ST,[[.195,rA*.98],[.232,rA*.98],[.236,rA*.94],[.250,S.br[0]*1.12],[.300,S.br[0]]],BY,STL,40);G.fluted(.300,L-.03,S.br[0],S.br[1],BY,STL,big?10:8,big?.0022:.0016);G.turn(ST,[[L-.03,S.br[1]],[L-.012,S.br[1]],[L-.010,S.br[1]+.0012],[L,S.br[1]+.0012]],BY,STL,40);
  if(sup){const r=.0215;G.turn(ST,[[L-.012,.013],[L-.010,.0195],[L+.004,.0200],[L+.006,r-.0006],[L+.008,r]],BY,BLK,48);G.knurl(ST,.0203,.014,M(0,BY,L+.000,0,T2),BLK,44);G.turn(CL,[[L+.008,r+.0006],[L+.012,r+.0016],[L+.205,r+.0016],[L+.209,r+.0006]],BY,[.045,.047,.036],48);for(const z of[.045,.10,.155])G.bx(CL,.012,.002,.018,r*.72,BY+r*.76,L+z,[.03,.031,.026],{rz:-.76,ch:.0005});G.turn(ST,[[L+.209,r],[L+.222,r],[L+.226,r-.003],[L+.226,.0065],[L+.216,.0055]],BY,BLK,48)}
@@ -109,11 +111,11 @@ function scope(G,S,kind,foe){const c=foe?S.scope:[.125,.0035,.0125],big=kind!=='
  G.bx(AL,.022,.0052,.0062,0,SY+.0245,z-.035,D,{ch:.0010});const lv=G.c(BR);lv.cyl(.0019,.0019,.0140,12,M(0,SY+.0272,z-.035,0,0,T2),[.32,.62,.06]);lv.cyl(.0020,.0020,.0036,12,M(0,SY+.0273,z-.035,0,0,T2),[.75,1.0,.30])}
 // engraved text and dial numbers, on one small sheet
 let sheet;export function decalTex(){if(sheet)return sheet;const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');g.fillStyle='#fff';g.textBaseline='middle';const F=(s,w=600)=>g.font=`${w} ${s}px "Sofia Sans",Arial,sans-serif`;
- Object.values(SPEC).forEach((S,i)=>{F(38,700);g.fillText(S.name[0],8,24+i*64);F(26);g.fillText(S.name[1]+'   '+S.name[2],8,52+i*64+2)});
+ Object.values(SPEC).forEach((S,i)=>{const y=i<3?i*64:384+(i-3)*64;F(38,700);g.fillText(S.name[0],8,24+y);F(26);g.fillText(S.name[1]+'   '+S.name[2],8,54+y)});
  F(30,700);for(let i=0;i<20;i++){const x=(i+.5)*51.2;g.fillRect(x-1.5,300,3,26);g.textAlign='center';g.fillText(String(i%10),x,346);for(let k=1;k<5;k++)g.fillRect(x+k*10.24-1,314,2,12)}// 0-9 ring, twice around
  F(24,700);['5','6','8','10','12','16','20'].forEach((t,i)=>g.fillText(t,(i+.5)*73,410));F(22,700);g.fillText('UP  \u2192',620,410);g.fillText('R  \u2192',760,410);g.fillText('S     F',890,410);g.textAlign='left';F(17);g.fillText('CRIMSON SCOPE  5-20x50  FFP  MRAD',8,470);g.fillText('RANGE USE ONLY WITH EAR PROTECTION',520,470);
  sheet=new THREE.CanvasTexture(c);sheet.anisotropy=8;sheet.colorSpace=THREE.SRGBColorSpace;return sheet}
-function decals(S,kind,w){const g=new GB(),i=Object.keys(SPEC).indexOf(kind),col=[1,1,1];const uv=(x0,y0,x1,y1)=>[[x0/1024,1-y1/512],[x1/1024,1-y1/512],[x1/1024,1-y0/512],[x0/1024,1-y0/512]];
+function decals(S,kind,w){const g=new GB(),j=Object.values(SPEC).indexOf(S),i=j<3?j:j+3,col=[1,1,1];const uv=(x0,y0,x1,y1)=>[[x0/1024,1-y1/512],[x1/1024,1-y1/512],[x1/1024,1-y0/512],[x0/1024,1-y0/512]];
  // text on both sides of the chassis (read from outside)
  for(const s of[1,-1]){const x=s*(w/2+.0021),z0=s>0?.050:.150,z1=s>0?.150:.050,y0=.0185,y1=.0325;const q=[V3(x,y0,z1),V3(x,y0,z0),V3(x,y1,z0),V3(x,y1,z1)];g.quad(...(s>0?q:q),col,s>0?uv(0,i*64,460,i*64+64):uv(0,i*64,460,i*64+64))}
  const ring=(m,r,y0,y1,U0,V0,U1,V1,n,sp=1)=>g.surf(n,1,(u,v)=>{const a=u*TAU*sp;return[Math.sin(a)*r,lerp(y0,y1,v),Math.cos(a)*r]},m,col,{flip:true,uv:(u,v)=>[lerp(U0,U1,u)/1024,1-lerp(V1,V0,v)/512]});
@@ -147,14 +149,21 @@ const cache={};export function weaponGeo(kind){if(cache[kind])return cache[kind]
  else if(kind==='radio'){G.bx(PO,.052,.120,.030,0,.030,.020,[.030,.032,.028],{ch:.005});G.bx(PO,.038,.034,.002,0,.052,.036,[.012,.012,.012]);G.bx(BR,.024,.012,.001,0,.072,.0366,[.10,.32,.12],{ch:0});for(let i=0;i<6;i++)G.bx(RB,.006,.004,.002,-.009+(i%3)*.009,.012-(i>2?.009:0),.036,GRY);g.cl=RB;g.rod(V3(.016,.09,.02),V3(.016,.125,.02),.006,10,BLK);g.rod(V3(.016,.125,.02),V3(.018,.330,.018),.0032,8,BLK);G.knurl(PO,.006,.010,M(-.012,.095,.02),BLK)}
  const o=g.build();o.userData.keep=1;return cache[kind]=o}
 // ---------------- one shader for all gun finishes ----------------
-export function gunMaterial(o={}){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:1,envMapIntensity:o.env??1.15});const U={uWear:{value:o.wear??.55},uSd:{value:o.seed||0},uDet:{value:o.detail??1}};
+export function gunMaterial(o={}){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:1,envMapIntensity:o.env??1.15});const U={uWear:{value:o.wear??.55},uSd:{value:o.seed||0},uDet:{value:o.detail??1},uCam:{value:0},uK1:{value:new THREE.Color()},uK2:{value:new THREE.Color()},uK3:{value:new THREE.Color()}};m.userData.u=U;
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aG;varying vec2 vG;varying vec3 vO;varying vec3 vON;').replace('#include <begin_vertex>','#include <begin_vertex>\nvG=aG;vO=position;vON=normal;');
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-varying vec2 vG;varying vec3 vO,vON;uniform float uWear,uSd,uDet;float gR,gM,gB;
+varying vec2 vG;varying vec3 vO,vON;uniform float uWear,uSd,uDet,uCam;uniform vec3 uK1,uK2,uK3;float gR,gM,gB;
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
-float fb(vec3 p){return n3(p)*.5+n3(p*2.1+3.)*.27+n3(p*4.3+7.)*.15+n3(p*8.9)*.08;}`)
-  .replace('#include <color_fragment>',`{float cl=floor(vG.x+.25),st=step(2.3,vG.x)*step(vG.x,2.7);vec3 q=vO+uSd*.37;float px=length(fwidth(vO));float f1=(1.-smoothstep(.00016,.0007,px))*uDet,f2=1.-smoothstep(.0008,.004,px);vec3 col=vColor;float big=fb(q*38.),mid=fb(q*160.),fin=mix(.5,n3(q*2600.),f1);float edge=vG.y;gB=0.;
+float fb(vec3 p){return n3(p)*.5+n3(p*2.1+3.)*.27+n3(p*4.3+7.)*.15+n3(p*8.9)*.08;}
+// paint patterns: patches, stripes, blocks, woven fibre, crimson flame, gold
+vec3 camo(vec3 q){vec3 c=uK1;if(uCam<1.5){float a=fb(q*vec3(34.,34.,22.)+3.),b=fb(q*vec3(38.,38.,25.)+17.);c=mix(c,uK2,smoothstep(.535,.548,a));c=mix(c,uK3,smoothstep(.575,.588,b));}
+ else if(uCam<2.5){float w=q.z*62.+fb(q*26.)*9.+abs(q.y-.04)*70.*(n3(q*9.)-.2);float s=sin(w)+.7*(fb(q*vec3(50.,50.,20.)+5.)-.5);c=mix(c,uK3,smoothstep(.0,.5,n3(q*14.)-.35));c=mix(c,uK2,smoothstep(.30,.36,s));}
+ else if(uCam<3.5){vec3 g=floor(q*vec3(170.,170.,170.)+.5)/170.;float a=fb(g*30.+3.)+.10*(h3(g*170.)-.5),b=fb(g*34.+19.)+.10*(h3(g*170.+9.)-.5);c=mix(c,uK2,step(.545,a));c=mix(c,uK3,step(.580,b));}
+ else if(uCam<4.5){vec2 p=vec2(q.z,q.y+q.x)*420.;float k=step(.5,fract((floor(p.x)+floor(p.y))*.5));float s=k>.5?sin(fract(p.x)*3.1416):sin(fract(p.y)*3.1416);c=mix(uK1*.55,uK2,s*(k>.5?1.:.55));}
+ else if(uCam<5.5){float f=fb(vec3(q.x*30.,(q.y+q.x)*46.+q.z*10.,q.z*17.));c=mix(uK2,uK1,smoothstep(.38,.60,f));c=mix(c,uK3,smoothstep(.60,.66,f)*.85);}
+ else c=mix(uK1,uK2,smoothstep(.45,.7,fb(q*30.))*.35);return c;}`)
+  .replace('#include <color_fragment>',`{float cl=floor(vG.x+.25),st=step(2.3,vG.x)*step(vG.x,2.7);vec3 q=vO+uSd*.37;float px=length(fwidth(vO));float f1=(1.-smoothstep(.00016,.0007,px))*uDet,f2=1.-smoothstep(.0008,.004,px);vec3 col=vColor;float pt=uCam>.5&&max(vColor.r,max(vColor.g,vColor.b))>.027&&((cl>.5&&cl<2.5)||(cl>3.5&&cl<4.5)||cl>5.5)?1.:0.;if(uCam>5.5&&cl<.5&&max(vColor.r,vColor.g)>.05)pt=1.;if(pt>.5)col=camo(q);float big=fb(q*38.),mid=fb(q*160.),fin=mix(.5,n3(q*2600.),f1);float edge=vG.y;gB=0.;
  // long hair scratches in two directions
  float sc=0.;for(int i=0;i<3;i++){float a=float(i)*1.9+.4;vec2 r=mat2(cos(a),sin(a),-sin(a),cos(a))*vec2(q.z,q.y+q.x*.7);float ln=n3(vec3(r.x*28.,r.y*1900.,float(i)*9.));sc=max(sc,smoothstep(.90,.97,ln)*smoothstep(.52,.70,n3(vec3(r*55.,float(i)*5.))));}sc*=f2*f1;
  float wear=edge*smoothstep(.62-.45*uWear,.95-.35*uWear,big*.55+mid*.60+.10);float chip=smoothstep(.70,.735,fb(q*95.)+edge*.10)*uWear*f2*.8;
@@ -165,7 +174,8 @@ float fb(vec3 p){return n3(p)*.5+n3(p*2.1+3.)*.27+n3(p*4.3+7.)*.15+n3(p*8.9)*.08
  else if(cl<4.5){gM=0.;float gr=n3(vec3(q.x*70.+big*5.,q.y*210.+big*7.,q.z*9.)),g2=n3(vec3(q.x*500.,q.y*900.,q.z*30.));col*=.50+.85*gr+.25*(g2-.5);col=mix(col,vec3(.21,.125,.07),wear*.6);gR=.34+.25*(1.-gr)+.2*wear;gB=(g2-.5)*.18*f2;col=mix(col,col*.45,chip*.7);}
  else if(cl<5.5){gM=1.;gR=.20+.22*(big-.4);col*=.82+.3*big;gB=0.;}
  else{gM=0.;gR=.95;float wv=.5+.5*sin(q.z*5200.)*sin((q.y+q.x)*5200.);col*=.78+.35*mix(.5,wv,f1)+.25*(big-.5);gB=wv*.3*f1;}
+ if(pt>.5){if(uCam>5.5){gM=1.;gR=.20+.16*(big-.4)+.10*sc;col=mix(col*(.9+.3*big),vec3(1.,.86,.5),wear*.4);gB*=.4;}else if(uCam>4.5){gM=.35;gR=.30+.14*(big-.4);gB*=.5;}else if(uCam>3.5){gR=.26;gM=.10;gB*=.4;}}
  float dust=smoothstep(.35,1.,vON.y)*smoothstep(.40,.75,fb(q*24.+4.))*.14;col=mix(col,vec3(.20,.17,.13),dust*(1.-step(4.5,cl)*step(cl,5.5)));gR=mix(gR,.9,dust*1.5);
  gR=clamp(gR+.10*smoothstep(.45,.7,n3(q*62.))-.05,.14,1.);diffuseColor.rgb=col;}`)
   .replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;').replace('#include <metalnessmap_fragment>','float metalnessFactor=gM;')
-  .replace('#include <normal_fragment_maps>','{vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);vec2 dh=vec2(dFdx(gB),dFdy(gB))*.00042;vec3 R1=cross(sy,normal),R2=cross(normal,sx);float det=dot(sx,R1)*faceDirection;vec3 gr=sign(det)*(dh.x*R1+dh.y*R2);normal=normalize(abs(det)*normal-gr);}')};m.customProgramCacheKey=()=>'gun';return m}
+  .replace('#include <normal_fragment_maps>','{vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);vec2 dh=vec2(dFdx(gB),dFdy(gB))*.00042;vec3 R1=cross(sy,normal),R2=cross(normal,sx);float det=dot(sx,R1)*faceDirection;vec3 gr=sign(det)*(dh.x*R1+dh.y*R2);normal=normalize(abs(det)*normal-gr);}')};m.customProgramCacheKey=()=>'gun2';return m}

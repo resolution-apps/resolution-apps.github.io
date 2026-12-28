@@ -8,6 +8,8 @@ export const GUNS={
  r308:{name:'M24-pattern .308',short:'.308 Win',v0:792,bc:.243,mag:5,dmg:100,recoil:1,bolt:1.25,mass:'175 gr'},
  r338:{name:'Long-action .338',short:'.338 LM',v0:838,bc:.322,mag:5,dmg:150,recoil:1.35,bolt:1.45,mass:'285 gr'},
  r50:{name:'Heavy .50',short:'.50 cal',v0:823,bc:.415,mag:5,dmg:300,recoil:1.9,bolt:1.8,mass:'750 gr'},
+ swift:{name:'CB-6 Swift',short:'6.5 Swift',v0:905,bc:.318,mag:10,dmg:104,recoil:.74,bolt:1.02,mass:'140 gr',base:'r308'},
+ ghost:{name:'CB-9 Ghost',short:'.338 Ghost',v0:770,bc:.37,mag:7,dmg:170,recoil:1.05,bolt:1.30,mass:'300 gr',base:'r338',sup:1},
  ...Object.fromEntries(Object.entries(AG).map(([k,g])=>[k,{...g,bolt:1,mass:g.cal}])),
  e762:{v0:790,bc:.22},e545:{v0:880,bc:.168}};
 const rel=V3();

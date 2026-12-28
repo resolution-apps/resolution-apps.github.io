@@ -46,9 +46,9 @@ GAMES = [
 # "needs": "desktop" and "age" are optional and add a label to the card.
 DEMOS = [
     {"slug": "crimson-scope", "name": "Crimson Scope", "needs": "desktop", "age": 16,
-     "text": {"en": "A realistic 3D sniper game. Bullets drop, drift in the wind and take time to land, and a flash off your scope can give you away. 25 sniper missions to unlock, plus Full Auto: 28 close-up levels on foot, by tank, snowmobile and parachute.",
-              "zh": "写实风格的 3D 狙击游戏。子弹会下坠、会被风吹偏，飞到目标也需要时间；瞄准镜反光还可能暴露你的位置。25 个狙击任务逐个解锁，另有“全自动”模式：28 个近战关卡，可徒步作战，也能开坦克、骑雪地摩托、跳伞。游戏内为英文。",
-              "fr": "Un jeu de tir de précision réaliste en 3D. Les balles tombent, dérivent avec le vent et mettent du temps à arriver, et un reflet dans votre lunette peut vous trahir. 25 missions de tireur d’élite à débloquer, plus le mode Full Auto : 28 niveaux de combat rapproché, à pied, en char, en motoneige et en parachute. Jeu en anglais."}},
+     "text": {"en": "A realistic 3D sniper game. Bullets drop, drift in the wind and take time to land, and a flash off your scope can give you away. 25 sniper missions to unlock, plus Full Auto, with 28 close-up levels on foot, and Tanks, with 20 tank battles. Earn stars to open new guns, scopes and outfits, and watch replays of your best shots.",
+              "zh": "写实风格的 3D 狙击游戏。子弹会下坠、会被风吹偏，飞到目标也需要时间；瞄准镜反光还可能暴露你的位置。25 个狙击任务逐个解锁，另有“全自动”模式的 28 个徒步近战关卡，以及“坦克”模式的 20 场坦克战。收集星星可以解锁新枪、瞄准镜和服装，过关后还能回放你的精彩射击。游戏内为英文。",
+              "fr": "Un jeu de tir de précision réaliste en 3D. Les balles tombent, dérivent avec le vent et mettent du temps à arriver, et un reflet dans votre lunette peut vous trahir. 25 missions de tireur d’élite à débloquer, plus le mode Full Auto, avec 28 niveaux de combat rapproché à pied, et le mode Tanks, avec 20 batailles de chars. Gagnez des étoiles pour obtenir de nouvelles armes, lunettes et tenues, et revoyez vos plus beaux tirs. Jeu en anglais."}},
     {"slug": "clock-of-chaos", "name": "Clock of Chaos", "needs": "any",
      "text": {"en": "A pixel monster survival game. Run and dodge while your abilities fire by themselves, pick upgrades, and fight through every hour on the clock, with bosses and an endless mode.",
               "zh": "像素风怪物生存游戏。你负责跑位和闪避，技能会自动攻击；升级时挑选强化，一个钟点一关地打下去，还有首领战和无尽模式。游戏内为英文。",
