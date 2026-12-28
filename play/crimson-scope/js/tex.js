@@ -1,5 +1,6 @@
 // All surface textures are generated on the GPU at start-up: colour (+roughness in alpha) and a matching normal map.
 import * as THREE from 'three';
+import {ALIAS as AL0,DRAWN} from './photo.js';const ALIAS={...AL0,...DRAWN};
 const COMMON=`precision highp float;varying vec2 vUv;uniform float uStrength;uniform float uRes;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 vec2 h22(vec2 p){float n=h1(p);return vec2(n,h1(p+n+7.7));}
@@ -39,10 +40,11 @@ export function makeTextures(renderer,size=1024){
  const an=Math.min(8,renderer.capabilities.getMaxAnisotropy());
  const mk=(s,srgb)=>{const rt=new THREE.WebGLRenderTarget(s,s,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,anisotropy:an,depthBuffer:false});rt.texture.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;return rt};
  const str={snow:.9,sand:1.1,grass:1.9,litter:2.0,dirt:2.2,gravel:3,rock:4.5,asphalt:1,concrete:1.6,plaster:2,brick:2.2,planks:2.4,corr:5,paint:.8,roof:4,cloth:1.2,bark:5,water:3.2};
- for(const k in SRC){const body=`void mat(vec2 uv,out vec3 c,out float h,out float r){uv=fract(uv);${SRC[k]}}`;const s=/cloth|bark|paint|water|roof|corr/.test(k)?size/2:size;
-  const run=(fs,srgb)=>{const rt=mk(s,srgb),m=new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:COMMON+body+fs,uniforms:{uStrength:{value:str[k]||2},uRes:{value:s}},depthTest:false,depthWrite:false});const me=new THREE.Mesh(geo,m);renderer.setRenderTarget(rt);renderer.render(me,cam);m.dispose();return rt.texture};
+ for(const k in SRC){const body=`void mat(vec2 uv,out vec3 c,out float h,out float r){uv=fract(uv);${SRC[k]}}`;const s=/water|litter/.test(k)?size/2:size;
+  const rts=[];const run=(fs,srgb)=>{const rt=mk(s,srgb),m=new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:COMMON+body+fs,uniforms:{uStrength:{value:str[k]||2},uRes:{value:s}},depthTest:false,depthWrite:false});const me=new THREE.Mesh(geo,m);renderer.setRenderTarget(rt);renderer.render(me,cam);m.dispose();rts.push(rt);return rt.texture};
   T[k]={map:run('void main(){vec3 c;float h,r;mat(vUv,c,h,r);gl_FragColor=vec4(max(c,0.),r);}',true),
-   normal:run('void main(){vec3 c;float r,a,b,d,e;float t=1./uRes;mat(vUv-vec2(t,0.),c,a,r);mat(vUv+vec2(t,0.),c,b,r);mat(vUv-vec2(0.,t),c,d,r);mat(vUv+vec2(0.,t),c,e,r);vec3 n=normalize(vec3((a-b)*uStrength*uRes/90.,(d-e)*uStrength*uRes/90.,1.));float hh;mat(vUv,c,hh,r);gl_FragColor=vec4(n*.5+.5,clamp(hh,0.,1.));}',false)}}
+   normal:run('void main(){vec3 c;float r,a,b,d,e;float t=1./uRes;mat(vUv-vec2(t,0.),c,a,r);mat(vUv+vec2(t,0.),c,b,r);mat(vUv-vec2(0.,t),c,d,r);mat(vUv+vec2(0.,t),c,e,r);vec3 n=normalize(vec3((a-b)*uStrength*uRes/90.,(d-e)*uStrength*uRes/90.,1.));float hh;mat(vUv,c,hh,r);gl_FragColor=vec4(n*.5+.5,clamp(hh,0.,1.));}',false)};T[k].rt=rts}
+ for(const k in ALIAS){const a=ALIAS[k],z=DRAWN[k]?size/2:size,rt=[mk(z,true),mk(z,false)];T[k]={rt,src:T[a].map};rt.forEach((q,i)=>{const m=new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:'varying vec2 vUv;uniform sampler2D a;void main(){gl_FragColor=texture2D(a,vUv);}',uniforms:{a:{value:i?T[a].normal:T[a].map}},depthTest:false,depthWrite:false});renderer.setRenderTarget(q);renderer.render(new THREE.Mesh(geo,m),cam);m.dispose()});T[k].map=rt[0].texture;T[k].normal=rt[1].texture}
  renderer.setRenderTarget(null);return T}
 // Leaf / needle / grass cards painted on canvas
 export function cardTexture(kind,seed=1){const c=document.createElement('canvas');const S=kind==='fir'||kind==='leaf'?1024:512;c.width=c.height=S;const g=c.getContext('2d');let s=seed*9301;const R=()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff};

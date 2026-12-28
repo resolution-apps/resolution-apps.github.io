@@ -3,9 +3,9 @@ import * as THREE from 'three';
 import {GB,M,V3,clamp,lerp,smooth,TAU} from './util.js';
 // material classes read by the gun shader
 export const ST=0,AL=1,PO=2,SP=2.5,RB=3,WO=4,BR=5,CL=6;
-const BLK=[.022,.023,.025],STL=[.062,.063,.066],GRY=[.10,.10,.105],BRT=[.34,.34,.35],RUB=[.016,.016,.017],WOOD=[.085,.038,.018],BRS=[.62,.40,.15],COP=[.50,.22,.10];
+export const BLK=[.022,.023,.025],STL=[.062,.063,.066],GRY=[.10,.10,.105],BRT=[.34,.34,.35],RUB=[.016,.016,.017],WOOD=[.085,.038,.018],BRS=[.62,.40,.15],COP=[.50,.22,.10];
 const T2=Math.PI/2,range=(a,b,n)=>Array.from({length:n+1},(_,i)=>lerp(a,b,i/n));
-class Gun{
+export class Gun{
  constructor(hi=1){this.g=new GB(true);this.hi=hi}
  c(cl){this.g.cl=cl;return this.g}
  // turned part along z. Short profile steps are treated as edges and wear bright
@@ -31,7 +31,7 @@ export const SPEC={
  r50:{L:.74,rA:.0245,col:[.058,.063,.054],col2:[.036,.039,.035],br:[.0205,.0160],brake:5,mag:[.036,.118,.118],name:['CB-12 HEAVY','CAL .50','SER 00173'],scope:[.022,.023,.025]}};
 const BY=.055,SY=.122; // bore height, sight height
 // ---------------- the player's rifles ----------------
-export function playerGun(kind,sup){const S=SPEC[kind],big=kind==='r50',L=S.L,c=S.col,c2=S.col2,rA=S.rA;const G=new Gun(1),top=BY+rA;
+export function playerGun(kind,sup){const S=SPEC[kind],big=kind==='r50',L=S.L,c=S.col,c2=S.col2,rA=S.rA;const G=new Gun(1);G.split=1;const _G=G,top=BY+rA;
  // barrel: chamber section, fluted taper, crowned muzzle
  G.turn(ST,[[.195,rA*.98],[.232,rA*.98],[.236,rA*.94],[.250,S.br[0]*1.12],[.300,S.br[0]]],BY,STL,40);G.fluted(.300,L-.03,S.br[0],S.br[1],BY,STL,big?10:8,big?.0022:.0016);G.turn(ST,[[L-.03,S.br[1]],[L-.012,S.br[1]],[L-.010,S.br[1]+.0012],[L,S.br[1]+.0012]],BY,STL,40);
  if(sup){const r=.0215;G.turn(ST,[[L-.012,.013],[L-.010,.0195],[L+.004,.0200],[L+.006,r-.0006],[L+.008,r]],BY,BLK,48);G.knurl(ST,.0203,.014,M(0,BY,L+.000,0,T2),BLK,44);G.turn(CL,[[L+.008,r+.0006],[L+.012,r+.0016],[L+.205,r+.0016],[L+.209,r+.0006]],BY,[.045,.047,.036],48);for(const z of[.045,.10,.155])G.bx(CL,.012,.002,.018,r*.72,BY+r*.76,L+z,[.03,.031,.026],{rz:-.76,ch:.0005});G.turn(ST,[[L+.209,r],[L+.222,r],[L+.226,r-.003],[L+.226,.0065],[L+.216,.0055]],BY,BLK,48)}
@@ -72,7 +72,8 @@ export function playerGun(kind,sup){const S=SPEC[kind],big=kind==='r50',L=S.L,c=
  scope(G,S,kind);
  const body=G.done();
  // magazine
- const m=new Gun(1),[mw,mh,md]=S.mag,mz=(m0+m1)/2+.001;m.plate(ST,[[mz-md/2,-.006],[mz+md/2,-.002],[mz+md/2+.004,-mh],[mz-md/2+.002,-mh-.005]],mw,BLK,{bv:.0022});for(const s of[1,-1])for(let i=0;i<4;i++)m.bx(ST,.0014,mh*.62,.0032,s*mw/2,-mh*.62,mz-md*.32+i*md*.215,STL,{ch:.0005,rx:.03});m.plate(PO,[[mz-md/2-.002,-mh-.003],[mz+md/2+.007,-mh+.002],[mz+md/2+.008,-mh-.009],[mz-md/2-.003,-mh-.013]],mw+.004,BLK,{bv:.0016});m.round(M(0,.002,mz-md*.44,0,T2),BRS,kind==='r308'?1:kind==='r338'?1.3:1.6);
+ const m=new Gun(1),[mw,mh,md]=S.mag,mz=(m0+m1)/2+.001;m.plate(ST,[[mz-md/2,-.006],[mz+md/2,-.002],[mz+md/2+.004,-mh],[mz-md/2+.002,-mh-.005]],mw,BLK,{bv:.0022});for(const s of[1,-1])for(let i=0;i<4;i++)m.bx(ST,.0014,mh*.62,.0032,s*mw/2,-mh*.62,mz-md*.32+i*md*.215,STL,{ch:.0005,rx:.03});m.plate(PO,[[mz-md/2-.002,-mh-.003],[mz+md/2+.007,-mh+.002],[mz+md/2+.008,-mh-.009],[mz-md/2-.003,-mh-.013]],mw+.004,BLK,{bv:.0016});for(const s of[1,-1])m.bx(ST,.0018,.0052,md*.60,s*(mw/2-.0014),-.0018,mz-md*.14,BLK,{ch:.0006,rz:s*.12}); // feed lips
+ const rs=Math.min(kind==='r308'?1:kind==='r338'?1.3:1.6,(md-.004)/.0716),rn=new Gun(1);for(const[x,y]of[[-.0034*rs,.0035],[.0036*rs,-.0065*rs]])rn.round(M(x,y,mz-md*.47,0,T2),BRS,rs);const r1=new Gun(1);r1.round(M(0,0,0,0,T2),BRS,rs);
  // bolt: spiral-fluted body, swept handle, machined knob (local origin on the bore axis)
  const b=new Gun(1),rb=rA*.60;{const g=b.c(ST);g.surf(48,range(0,1,20),(u,v)=>{const a=u*TAU,k=smooth(.06,.16,v)*smooth(.98,.9,v),r=rb-.0011*k*smooth(0,.8,Math.cos(u*6*TAU+v*5));return[Math.sin(a)*r,Math.cos(a)*r,lerp(-.020,big?.155:.132,v)]},M(),BRT,{edge:()=>.35})}
  b.turn(ST,[[-.050,0],[-.050,.0072],[-.048,.0100],[-.040,.0126],[-.024,.0134],[-.020,.0128],[-.020,rb]],0,STL,36);b.turn(ST,[[-.0535,0],[-.0535,.0030],[-.050,.0032]],0,[.30,.03,.02],16);for(let i=0;i<3;i++)b.turn(ST,[[-.044+i*.004,.0122+i*.0004],[-.0432+i*.004,.0130+i*.0004],[-.0424+i*.004,.0124+i*.0004]],0,GRY,32);
@@ -80,8 +81,12 @@ export function playerGun(kind,sup){const S=SPEC[kind],big=kind==='r50',L=S.L,c=
  {const m=new THREE.Matrix4().compose(V3(-.0500,-.0235,-.0115),new THREE.Quaternion().setFromUnitVectors(V3(0,0,1),V3(-.82,-.52,-.26).normalize()),V3(1,1,1));b.turn(PO,[[-.002,.0040],[.0,.0062],[.004,.0090],[.010,.0106],[.022,.0112],[.028,.0100],[.032,.0068],[.0335,.0030],[.0335,0]],0,BLK,30,0,{m});for(let i=0;i<5;i++)b.turn(PO,[[.0085+i*.0033,.0104+(i===0?-.0003:.0003)],[.0093+i*.0033,.0117],[.0101+i*.0033,.0107]],0,BLK,30,0,{m})}
  // bipod
  const p=new Gun(1);p.bx(AL,.030,.014,.034,0,.002,0,BLK,{ch:.002});p.bx(AL,.050,.012,.020,0,-.010,.002,BLK,{ch:.003});p.knurl(AL,.0085,.010,M(-.021,.004,-.004,0,0,T2),BLK,24);p.screw(.0155,.003,.006,.0032,'x');for(const s of[1,-1]){const a=V3(s*.022,-.010,.002),e=V3(s*.092,-.170,.022),d=e.clone().sub(a),q=new THREE.Quaternion().setFromUnitVectors(V3(0,0,1),d.clone().normalize()),m=new THREE.Matrix4().compose(a,q,V3(1,1,1)),l=d.length();p.turn(AL,[[0,.0085],[.006,.0092],[.012,.0092],[.014,.0072],[l*.62,.0072],[l*.62+.002,.0085],[l*.62+.016,.0085],[l*.62+.018,.0070]],0,BLK,24,0,{m});p.turn(ST,[[l*.62,.0050],[l*1.18,.0050]],0,BRT,18,0,{m});for(let i=0;i<7;i++)p.turn(ST,[[l*.70+i*.010,.0051],[l*.70+i*.010+.001,.0040],[l*.70+i*.010+.002,.0051]],0,STL,14,0,{m});p.turn(RB,[[l*1.16,.0060],[l*1.17,.0100],[l*1.24,.0112],[l*1.27,.0092],[l*1.275,0]],0,RUB,20,0,{m});}
- return{body,mag:m.done(),bolt:b.done(),bipod:p.done(),L,muzzle:L+(sup?.226:.08),rA,spec:S,decals:decals(S,kind,w)}}
+ return{body,rounds:rn.done(),round:r1.done(),rs,mh,md,mw,mz,mag:m.done(),bolt:b.done(),bipod:p.done(),L,muzzle:L+(sup?.226:.08),rA,spec:S,decals:decals(S,kind,w)}}
 // ---------------- telescopic sight ----------------
+function dialPart(G,m,r,h,hi,c,D){const t=(p,cc)=>{const g=G.c(AL),q=new THREE.LatheGeometry(p.map(([y,rr])=>new THREE.Vector2(rr,y)),56);g.ed=0;g.geo(q,m,cc)};t([[0,r*.88],[.002,r*.98],[.0028,r*1.06],[.0072,r*1.06],[.0080,r*1.00]],c);G.knurl(AL,r,h,m.clone().multiply(M(0,.0085+h/2,0)),D,hi?44:36,.0007);t([[.0085+h,r*.97],[.0100+h,r*.90],[.0100+h,0]],D);const s=m.clone().multiply(M(0,.0101+h,0));G.c(ST).cyl(r*.40,r*.40,.0012,24,s,BRT);G.c(ST).box(r*.62,.0008,.0016,s.clone().multiply(M(0,.0006,0,.5)),[.004,.004,.004]);if(hi)for(let i=0;i<3;i++){const a=i/3*TAU+.4;G.c(ST).cyl(.0014,.0014,.002,8,m.clone().multiply(M(Math.sin(a)*(r+.0002),.0135,Math.cos(a)*(r+.0002),a,T2)),[.01,.01,.01])}}
+// the two dials you turn: up and down on top, left and right on the side. Their axis is y and they sit on the tube
+export const DIALS={elev:[0,SY+.0205,.105,0],wind:[-.0205,SY,.105,T2]};
+export function dials(kind){const mk=(r,h,hi)=>{const G=new Gun(1);dialPart(G,M(),r,h,hi,[.125,.0035,.0125],[.034,.004,.0065]);return G.done()},num=(r,y0,y1,v0,v1)=>{const g=new GB();g.surf(48,1,(u,v)=>{const a=u*TAU;return[Math.sin(a)*r,lerp(y0,y1,v),Math.cos(a)*r]},M(),[1,1,1],{flip:true,uv:(u,v)=>[u,1-lerp(v1,v0,v)/512]});return g.build()};return{elev:mk(.0152,.0165,1),wind:mk(.0135,.0095,0),nE:num(.0163,.0024,.0078,298,362),nW:num(.0145,.0022,.0074,298,362)}}
 function scope(G,S,kind,foe){const c=foe?S.scope:[.125,.0035,.0125],big=kind!=='r308',ob=big?.0335:.0300,z=.075;const D=foe?c.map(v=>v*.55+.006):[.034,.004,.0065];
  // eyepiece, zoom ring, tube, bell
  G.turn(AL,[[-.1505,.0186],[-.1510,.0200],[-.1500,.0212],[-.1440,.0216],[-.1430,.0212]],SY,D,64,0,{m:M(0,0,z)});G.turn(RB,[[-.1430,.0214],[-.1420,.0224],[-.1290,.0224],[-.1280,.0214]],SY,RUB,64,0,{m:M(0,0,z)});
@@ -95,8 +100,8 @@ function scope(G,S,kind,foe){const c=foe?S.scope:[.125,.0035,.0125],big=kind!=='
  // turret saddle
  G.c(AL).loft([{c:[0,SY,z-.004],a:.0172,b:.0172,n:2},{c:[0,SY,z+.008],a:.0215,b:.0215,n:3.2},{c:[0,SY,z+.052],a:.0215,b:.0215,n:3.2},{c:[0,SY,z+.064],a:.0172,b:.0172,n:2}],48,M(),c,{caps:false});
  // elevation: tall exposed dial. windage: capped. left: focus and illumination
- const tz=z+.030;const dial=(m,r,h,hi)=>{const t=(p,cc)=>{const g=G.c(AL),q=new THREE.LatheGeometry(p.map(([y,rr])=>new THREE.Vector2(rr,y)),56);g.ed=0;g.geo(q,m,cc)};t([[0,r*.88],[.002,r*.98],[.0028,r*1.06],[.0072,r*1.06],[.0080,r*1.00]],c);G.knurl(AL,r,h,m.clone().multiply(M(0,.0085+h/2,0)),D,hi?44:36,.0007);t([[.0085+h,r*.97],[.0100+h,r*.90],[.0100+h,0]],D);const s=m.clone().multiply(M(0,.0101+h,0));G.c(ST).cyl(r*.40,r*.40,.0012,24,s,BRT);G.c(ST).box(r*.62,.0008,.0016,s.clone().multiply(M(0,.0006,0,.5)),[.004,.004,.004]);if(hi)for(let i=0;i<3;i++){const a=i/3*TAU+.4;G.c(ST).cyl(.0014,.0014,.002,8,m.clone().multiply(M(Math.sin(a)*(r+.0002),.0135,Math.cos(a)*(r+.0002),a,T2)),[.01,.01,.01])}};
- dial(M(0,SY+.0205,tz),.0152,.0165,1);dial(M(-.0205,SY,tz,0,0,T2),.0135,.0095);dial(M(.0205,SY,tz,0,0,-T2),.0150,.0090);dial(M(.0385,SY,tz,0,0,-T2),.0105,.0050);
+ const tz=z+.030;const dial=(m,r,h,hi)=>dialPart(G,m,r,h,hi,c,D);
+ if(!G.split){dial(M(0,SY+.0205,tz),.0152,.0165,1);dial(M(-.0205,SY,tz,0,0,T2),.0135,.0095)}dial(M(.0205,SY,tz,0,0,-T2),.0150,.0090);dial(M(.0385,SY,tz,0,0,-T2),.0105,.0050);
  // one-piece mount
  const top=BY+S.rA+.0055;for(const q of[z-.035,z+.096]){const g=G.c(AL);G.turn(AL,[[q-.0105,.0172],[q-.0105,.0212],[q-.0095,.0222],[q+.0095,.0222],[q+.0105,.0212],[q+.0105,.0172]],SY,D,48);for(const s of[1,-1]){G.bx(AL,.0085,.0100,.020,s*.0235,SY,q,D,{ch:.0014});for(const e of[-.0055,.0055])G.screw(s*.0236,SY+.0056,q+e,.0021,'y',STL);g.cl=AL;G.bx(AL,.0008,.0008,.0205,s*.0200,SY+.0002,q,[.003,.003,.003],{ch:0})}G.bx(AL,.024,SY-top-.014,.019,0,(SY-.014+top)/2,q,D,{ch:.0020})}
  G.plate(AL,[[z-.052,top+.013],[z+.114,top+.013],[z+.114,top-.003],[z-.052,top-.003]],.0262,D,{bv:.0014,holes:[[[z-.018,top+.0095],[z+.078,top+.0095],[z+.078,top+.0025],[z-.018,top+.0025]]]});for(const q of[z-.036,z+.030,z+.097]){G.c(ST).cyl(.0052,.0052,.0050,6,M(-.0155,top+.001,q,0,0,T2),STL);G.bx(AL,.0040,.012,.024,.0142,top-.001,q,D,{ch:.0012})}
@@ -112,7 +117,7 @@ function decals(S,kind,w){const g=new GB(),i=Object.keys(SPEC).indexOf(kind),col
  // text on both sides of the chassis (read from outside)
  for(const s of[1,-1]){const x=s*(w/2+.0021),z0=s>0?.050:.150,z1=s>0?.150:.050,y0=.0185,y1=.0325;const q=[V3(x,y0,z1),V3(x,y0,z0),V3(x,y1,z0),V3(x,y1,z1)];g.quad(...(s>0?q:q),col,s>0?uv(0,i*64,460,i*64+64):uv(0,i*64,460,i*64+64))}
  const ring=(m,r,y0,y1,U0,V0,U1,V1,n,sp=1)=>g.surf(n,1,(u,v)=>{const a=u*TAU*sp;return[Math.sin(a)*r,lerp(y0,y1,v),Math.cos(a)*r]},m,col,{flip:true,uv:(u,v)=>[lerp(U0,U1,u)/1024,1-lerp(V1,V0,v)/512]});
- const z=.105;ring(M(0,SY+.0205,z),.0163,.0024,.0078,0,298,1024,362,48);ring(M(.0205,SY,z,0,0,-T2),.0161,.0024,.0076,0,298,1024,362,40);
+ const z=.105;ring(M(.0205,SY,z,0,0,-T2),.0161,.0024,.0076,0,298,1024,362,40);
  ring(M(0,SY,.075-.1165,0,T2),.02165,-.0085,.0025,0,394,512,426,30,.55);
  {const a=.35;ring(M(0,SY,.075+.252,0,T2),(kind==='r308'?.0300:.0335)+.0003,-.004,.004,0,458,470,482,30,.42)}
  return g.build()}

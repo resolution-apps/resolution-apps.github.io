@@ -26,14 +26,14 @@ export class GB{
   if(g.index)for(let i=0;i<g.index.count;i++)this.i.push(b+g.index.getX(i));else for(let i=0;i<p.count;i++)this.i.push(b+i);
   if(m.determinant()<0)for(let i=this.i.length-(g.index?g.index.count:p.count);i<this.i.length;i+=3){const t=this.i[i];this.i[i]=this.i[i+1];this.i[i+1]=t}return this}
  // box centred on m; ao darkens the bottom edge so props sit on the ground
- box(w,h,d,m,col=[1,1,1],o={}){const c=o.ch||0,x=w/2,y=h/2,z=d/2,ao=o.ao??1,uv=o.uv||1;const off=o.uo||0;
+ box(w,h,d,m,col=[1,1,1],o={}){const c=o.ch||0,x=w/2,y=h/2,z=d/2,ao=o.ao??1,uv=o.uv||1;const off=o.ux!==undefined?[o.ux,o.uy||0]:o.uo||0;
   const face=(ax,s)=>{const hs=[x,y,z],a=(ax+1)%3,b=(ax+2)%3;const mk=(i,j)=>{const v=[0,0,0];v[ax]=s*hs[ax];v[a]=i*(hs[a]-c);v[b]=j*(hs[b]-c);return v};const q=s>0?[mk(-1,-1),mk(1,-1),mk(1,1),mk(-1,1)]:[mk(-1,-1),mk(-1,1),mk(1,1),mk(1,-1)];const n=[0,0,0];n[ax]=s;this._f(q,n,m,col,uv,ao,y,off)};
   for(let a=0;a<3;a++){face(a,1);face(a,-1)}
   if(c>0){const hs=[x,y,z];for(let ax=0;ax<3;ax++){const a=(ax+1)%3,b=(ax+2)%3;for(const s of[-1,1])for(const t of[-1,1]){const mk=(l,out)=>{const v=[0,0,0];v[ax]=l*(hs[ax]-c);v[a]=s*(out?hs[a]:hs[a]-c);v[b]=t*(out?hs[b]-c:hs[b]);return v};const n=[0,0,0];n[a]=s*.7071;n[b]=t*.7071;const q=[mk(-1,1),mk(1,1),mk(1,0),mk(-1,0)];this._f(s*t<0?q:[q[0],q[3],q[2],q[1]],n,m,col,uv,ao,y,off)}}
    for(const s of[-1,1])for(const t of[-1,1])for(const r of[-1,1]){const n=[s*.577,t*.577,r*.577];const q=[[s*x,t*(y-c),r*(z-c)],[s*(x-c),t*y,r*(z-c)],[s*(x-c),t*(y-c),r*z]];this._f(s*t*r>0?q:[q[0],q[2],q[1]],n,m,col,uv,ao,y,off)}}
   return this}
  _f(q,n,m,col,uv,ao,hy,off){this.ed=(n[0]?1:0)+(n[1]?1:0)+(n[2]?1:0)>1?1:0;_n.setFromMatrix4(m);_v.set(...n).applyMatrix3(_n).normalize();const N=[_v.x,_v.y,_v.z],ax=Math.abs(n[0]),ay=Math.abs(n[1]),az=Math.abs(n[2]);
-  const k=q.map(p=>{_v.set(...p).applyMatrix4(m);const U=ay>=ax&&ay>=az?[p[0],p[2]]:ax>=az?[p[2],p[1]]:[p[0],p[1]];const s=ao<1&&p[1]<0?ao:1;return this.vert(_v.x,_v.y,_v.z,...N,U[0]*uv+off,U[1]*uv+off,[col[0]*s,col[1]*s,col[2]*s])});
+  const k=q.map(p=>{_v.set(...p).applyMatrix4(m);const U=ay>=ax&&ay>=az?[p[0],p[2]]:ax>=az?[p[2],p[1]]:[p[0],p[1]];const s=ao<1&&p[1]<0?ao:1;return this.vert(_v.x,_v.y,_v.z,...N,U[0]*uv+(off.length?off[0]:off),U[1]*uv+(off.length?off[1]:off),[col[0]*s,col[1]*s,col[2]*s])});
   this.i.push(k[0],k[1],k[2]);if(k[3]!==undefined)this.i.push(k[0],k[2],k[3]);this.ed=0}
  cyl(r0,r1,h,seg,m,col=[1,1,1],o={}){const caps=o.caps!==false,uv=o.uv||1,sl=Math.atan2(r0-r1,h),cy=Math.sin(sl),cr=Math.cos(sl);_n.setFromMatrix4(m);let prev;
   const V=(x,y,z,nx,ny,nz,u,v)=>{_v.set(x,y,z).applyMatrix4(m);const a=_v.x,b=_v.y,c=_v.z;_v.set(nx,ny,nz).applyMatrix3(_n).normalize();return this.vert(a,b,c,_v.x,_v.y,_v.z,u,v,o.ao&&y<0?col.map(q=>q*o.ao):col)};
