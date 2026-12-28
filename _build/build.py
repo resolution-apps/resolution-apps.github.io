@@ -71,7 +71,7 @@ def head(lang, page):
 <link rel="canonical" href="{SITE['base']}{url(lang, page)}">
 {alts}
 <link rel="alternate" hreflang="x-default" href="{SITE['base']}{url('en', page)}">
-<meta name="theme-color" content="#FFD233">
+<meta name="theme-color" content="#06161D">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(SITE['name'])}">
 <meta property="og:title" content="{e(full)}">
@@ -87,6 +87,7 @@ def head(lang, page):
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={SITE['version']}">
+<script src="/assets/aurora.js?v={SITE['version']}" defer></script>
 {jsonld(lang, page)}</head>
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>
@@ -202,11 +203,21 @@ def demo_section(lang):
 """
 
 
+def area_pics(area):
+    """Decorative pictures at the bottom of a home page card."""
+    pics = {"tools": [(k["img"], 480, 480) for k in TOOLS if not k.get("kit")][:3],
+            "games": [(g["img"], 540, 960) for g in (GAMES[1], GAMES[-1], GAMES[0])]}.get(area)
+    if not pics:
+        return ""
+    return '<span class="pics" aria-hidden="true">' + "".join(
+        f'<img src="/assets/{i}" width="{w}" height="{hh}" loading="lazy" alt="">' for i, w, hh in pics) + "</span>"
+
+
 def page_home(lang):
     t = T[lang]
     h = t["home"]
     areas = "\n".join(
-        f"""   <a class="area a-{a}" href="{url(lang, p)}"><h3>{e(h['areas'][a]['h'])}</h3><p>{e(h['areas'][a]['p'])}</p><span class="go">{e(h['areas'][a]['go'])}</span></a>"""
+        f"""   <a class="area a-{a}" href="{url(lang, p)}"><h3>{e(h['areas'][a]['h'])}</h3><p>{e(h['areas'][a]['p'])}</p><span class="go">{e(h['areas'][a]['go'])}</span>{area_pics(a)}</a>"""
         for a, p in (("tools", "tools"), ("games", "games"), ("work", "services")))
     ticks = "".join(f"<li>{e(x)}</li>" for x in h["band_list"])
     # Old one-page links such as /#games keep working.

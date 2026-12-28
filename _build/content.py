@@ -5,7 +5,7 @@ SITE = {
     "name": "R&E Solution",
     "base": "https://randesolution.com",
     "email": "contact@randesolution.com",
-    "version": "12",  # bump when assets/site.css changes, so browsers reload it
+    "version": "13",  # bump when assets/site.css changes, so browsers reload it
 }
 
 LANGS = {
@@ -64,7 +64,7 @@ SERVICES = ["web", "tool", "data", "app", "fix"]
 T = {
 "en": {
     "skip": "Skip to content",
-    "share_alt": "R&E Solution: Windows tools, puzzle games and custom websites, made in Canada",
+    "share_alt": "R&E Solution: Windows tools, games and custom websites, made in Canada",
     "nf_h": "This page could not be found.",
     "nf_link": "Go to the home page",
     "nav_label": "Main",
@@ -188,7 +188,7 @@ T = {
 
 "zh": {
     "skip": "跳到正文",
-    "share_alt": "R&E Solution：Windows 工具、益智游戏和网站定制开发，加拿大出品",
+    "share_alt": "R&E Solution：Windows 工具、游戏和网站定制开发，加拿大出品",
     "nf_h": "找不到这个页面。",
     "nf_link": "返回中文首页",
     "nav_label": "主菜单",
@@ -311,7 +311,7 @@ T = {
 },
 "fr": {
     "skip": "Aller au contenu",
-    "share_alt": "R&E Solution : outils Windows, jeux de réflexion et sites web sur mesure, faits au Canada",
+    "share_alt": "R&E Solution : outils Windows, jeux et sites web sur mesure, faits au Canada",
     "nf_h": "Cette page est introuvable.",
     "nf_link": "Retour à l’accueil en français",
     "nav_label": "Menu principal",

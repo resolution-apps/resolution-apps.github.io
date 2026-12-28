@@ -133,7 +133,7 @@ def page(game):
 <title>{e(title)}</title>
 <meta name="description" content="{e('Privacy policy for ' + g['name'] + ', an Android game by R&E Solution.')}">
 <link rel="canonical" href="https://randesolution.com/{g['out']}">
-<meta name="theme-color" content="#FFD233">
+<meta name="theme-color" content="#06161D">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="article">
