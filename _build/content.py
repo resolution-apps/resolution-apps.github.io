@@ -5,7 +5,7 @@ SITE = {
     "name": "R&E Solution",
     "base": "https://randesolution.com",
     "email": "contact@randesolution.com",
-    "version": "10",  # bump when assets/site.css changes, so browsers reload it
+    "version": "11",  # bump when assets/site.css changes, so browsers reload it
 }
 
 LANGS = {
@@ -34,6 +34,8 @@ GAMES = [
      "pkg": "io.github.resolutionapps.lasthatstanding", "privacy": "lasthatstanding/privacy-policy.html"},
     {"id": "shell", "name": "Shellnote Cove", "cls": "shell", "img": "shell-home.webp",
      "pkg": "io.github.resolutionapps.shellnotecove", "privacy": "shellnotecove/privacy-policy.html"},
+    {"id": "deepvein", "name": "Deep Vein RNG", "cls": "deepvein", "img": "deepvein-play.webp",
+     "pkg": "io.github.resolutionapps.deepveinrng", "privacy": "deepveinrng/privacy-policy.html"},
 ]
 
 # Browser games shown at the top of the Games page, in this order. The section
@@ -77,14 +79,14 @@ T = {
     "desc": {
         "home": "A small Canadian software studio. Windows tools for office files and puzzle games, plus custom websites and tools for clients.",
         "tools": "Small Windows apps that merge and dedupe Excel files, pull invoice data out of PDFs and batch rename files. No install, works offline.",
-        "games": "Free puzzle games for Android: Duck Duck Duck!, Last Hat Standing and Shellnote Cove. Plus test versions of new games to play in your browser.",
+        "games": "Free games for Android: Duck Duck Duck!, Last Hat Standing, Shellnote Cove and Deep Vein RNG. Plus test versions of new games to play in your browser.",
         "services": "We build websites, small business tools, data automation and mobile apps for small businesses. Fixed quotes, plain English or Chinese.",
     },
     "head": {
         "tools": {"eyebrow": "Windows tools", "h1": "Tools for messy office files",
                   "p": "Small desktop apps for the file chores that eat an afternoon: merging spreadsheets, copying invoice totals out of PDFs and tidying folders full of badly named files."},
         "games": {"eyebrow": "Games", "h1": "Games, made in Canada",
-                  "p": "Try test versions of our new games right in your browser, or get our finished puzzle games free on Google Play."},
+                  "p": "Try test versions of our new games right in your browser, or get our finished games free on Google Play."},
         "services": {"eyebrow": "Hire us", "h1": "Need a website or a tool built?",
                      "p": "We are a small studio that ships its own products. We can build yours too: websites, small business tools, data automation and mobile apps, at a fixed price agreed up front."},
     },
@@ -135,7 +137,7 @@ T = {
         "kit": {"p": "All three tools in one download, for less than buying them one by one.", "alt": "Office File Toolkit bundle product image"},
     },
     "buy": "Buy on Gumroad", "buy_label": "Buy {name} on Gumroad",
-    "games_label": "Puzzle games for Android",
+    "games_label": "Android games",
     "games_p": "Finished games, free with ads.",
     "go_demos": "Play in your browser", "go_games": "Get the Android games",
     "games": {
@@ -148,6 +150,9 @@ T = {
         "shell": {"p": "Fit sea-glass blocks onto the board and let the waves wash full lines away. Each line helps Nori rebuild her family’s islands.",
                   "fine": "100 story levels and 48 places to restore. Free, with ads and optional purchases.",
                   "alt": "Shellnote Cove home screen: Nori walking along the beach"},
+        "deepvein": {"p": "Every swing is a roll of the dice. Mostly it’s stone, sometimes a diamond, and once in a long while the cave shakes and something one in a million comes out.",
+                     "fine": "100 ores in 15 rarity tiers, and 16 mines to break into. Free, with ads and optional purchases.",
+                     "alt": "Deep Vein RNG mine screen: a green Emerald, 1 in 600, above the MINE button"},
     },
     "play": "Get it on Google Play", "play_label": "{name} on Google Play",
     "privacy": "Privacy policy", "privacy_label": "{name} privacy policy",
@@ -198,14 +203,14 @@ T = {
     "desc": {
         "home": "R&E Solution 是一家加拿大的小型软件工作室，开发 Windows 办公工具和益智游戏，也为客户定制网站和工具。",
         "tools": "合并去重 Excel、把 PDF 发票数据提取到 Excel、批量重命名文件的 Windows 小工具。免安装，离线使用。",
-        "games": "R&E Solution 的安卓益智游戏：Duck Duck Duck!、Last Hat Standing 和 Shellnote Cove，还有可以在浏览器里直接玩的游戏试玩版。",
+        "games": "R&E Solution 的安卓游戏：Duck Duck Duck!、Last Hat Standing、Shellnote Cove 和 Deep Vein RNG，还有可以在浏览器里直接玩的游戏试玩版。",
         "services": "为小企业定制网站、业务小工具、数据自动化和手机 App。先报固定价格，中英文沟通都可以。",
     },
     "head": {
         "tools": {"eyebrow": "Windows 工具", "h1": "专治乱七八糟的办公文件",
                   "p": "几个小巧的桌面工具，专门处理那些一做就是一下午的文件杂活：合并表格、从 PDF 里抄发票金额、整理满是乱名文件的文件夹。"},
         "games": {"eyebrow": "游戏", "h1": "游戏，加拿大出品",
-                  "p": "打开浏览器就能试玩我们正在开发的新游戏，也可以去 Google Play 免费下载已经上架的益智游戏。"},
+                  "p": "打开浏览器就能试玩我们正在开发的新游戏，也可以去 Google Play 免费下载已经上架的游戏。"},
         "services": {"eyebrow": "定制开发", "h1": "想做个网站或工具？",
                      "p": "我们是一家自己做产品、自己上线的小工作室，也可以帮你做：网站、业务小工具、数据自动化和手机 App，开工前先谈好固定价格。"},
     },
@@ -256,7 +261,7 @@ T = {
         "kit": {"p": "三个工具一次打包下载，比分开买更便宜。", "alt": "Office File Toolkit 套装产品图"},
     },
     "buy": "在 Gumroad 购买", "buy_label": "在 Gumroad 购买 {name}",
-    "games_label": "安卓益智游戏",
+    "games_label": "安卓游戏",
     "games_p": "已在 Google Play 上架，免费，有广告。",
     "go_demos": "在浏览器里试玩", "go_games": "下载安卓游戏",
     "games": {
@@ -269,6 +274,9 @@ T = {
         "shell": {"p": "把海玻璃方块放进棋盘，让海浪冲走排满的行。每消一行，都在帮 Nori 重建家族的小岛。",
                   "fine": "100 个剧情关卡，48 个地点等你修复。免费，有广告和可选内购。",
                   "alt": "Shellnote Cove 首页画面：Nori 走在沙滩上"},
+        "deepvein": {"p": "每挥一镐都是在拼运气。多数时候挖到石头，偶尔挖到钻石；很久才有那么一次，矿洞震动，百万分之一的稀有矿石破土而出。游戏内为英文。",
+                     "fine": "100 种矿石，15 个稀有度等级，16 座矿洞。免费，有广告和可选内购。",
+                     "alt": "Deep Vein RNG 挖矿画面：MINE 按钮上方是一颗绿色的祖母绿，概率 1/600"},
     },
     "play": "去 Google Play 下载", "play_label": "在 Google Play 下载 {name}",
     "privacy": "隐私政策", "privacy_label": "{name} 隐私政策",
@@ -318,14 +326,14 @@ T = {
     "desc": {
         "home": "Petit studio de logiciels canadien : outils Windows pour fichiers de bureau, jeux de réflexion, et sites web ou outils sur mesure.",
         "tools": "Applications Windows pour fusionner et dédoublonner des fichiers Excel, extraire les données de factures PDF et renommer des fichiers en lot.",
-        "games": "Les jeux de réflexion Android de R&E Solution : Duck Duck Duck!, Last Hat Standing et Shellnote Cove, ainsi que des démos jouables dans le navigateur.",
+        "games": "Les jeux Android de R&E Solution : Duck Duck Duck!, Last Hat Standing, Shellnote Cove et Deep Vein RNG, ainsi que des démos jouables dans le navigateur.",
         "services": "Sites web, outils de gestion, automatisation de données et applications mobiles pour petites entreprises, à prix fixe.",
     },
     "head": {
         "tools": {"eyebrow": "Outils Windows", "h1": "Des outils pour les fichiers en désordre",
                   "p": "De petites applications de bureau pour les corvées qui grugent un après-midi : fusionner des tableurs, recopier les totaux de factures PDF et ranger des dossiers pleins de fichiers mal nommés."},
         "games": {"eyebrow": "Jeux", "h1": "Des jeux faits au Canada",
-                  "p": "Essayez les versions de test de nos nouveaux jeux dans votre navigateur, ou téléchargez gratuitement nos jeux de réflexion sur Google Play."},
+                  "p": "Essayez les versions de test de nos nouveaux jeux dans votre navigateur, ou téléchargez gratuitement nos jeux terminés sur Google Play."},
         "services": {"eyebrow": "Nous engager", "h1": "Besoin d’un site web ou d’un outil?",
                      "p": "Nous sommes un petit studio qui lance ses propres produits. Nous pouvons aussi créer les vôtres : sites web, outils de gestion, automatisation de données et applications mobiles, à un prix fixe convenu d’avance."},
     },
@@ -376,7 +384,7 @@ T = {
         "kit": {"p": "Les trois outils en un seul téléchargement, à moindre coût que séparément.", "alt": "Image de l’ensemble Office File Toolkit"},
     },
     "buy": "Acheter sur Gumroad", "buy_label": "Acheter {name} sur Gumroad",
-    "games_label": "Jeux de réflexion pour Android",
+    "games_label": "Jeux Android",
     "games_p": "Des jeux terminés, gratuits avec publicités.",
     "go_demos": "Jouer dans le navigateur", "go_games": "Voir les jeux Android",
     "games": {
@@ -389,6 +397,9 @@ T = {
         "shell": {"p": "Placez des blocs de verre de mer sur le plateau et laissez les vagues emporter les lignes complètes. Chaque ligne aide Nori à rebâtir les îles de sa famille.",
                   "fine": "100 niveaux d’histoire et 48 lieux à restaurer. Gratuit, avec publicités et achats facultatifs.",
                   "alt": "Écran d’accueil de Shellnote Cove : Nori marche sur la plage"},
+        "deepvein": {"p": "Chaque coup de pioche est un coup de dés. Le plus souvent, c’est de la pierre, parfois un diamant. Et très rarement, la grotte tremble et il en sort une trouvaille à une chance sur un million. Jeu en anglais.",
+                     "fine": "100 minerais, 15 niveaux de rareté et 16 mines à percer. Gratuit, avec publicités et achats facultatifs.",
+                     "alt": "Écran de Deep Vein RNG : une émeraude verte, 1 chance sur 600, au-dessus du bouton MINE"},
     },
     "play": "Disponible sur Google Play", "play_label": "{name} sur Google Play",
     "privacy": "Politique de confidentialité (en anglais)", "privacy_label": "Politique de confidentialité de {name}",

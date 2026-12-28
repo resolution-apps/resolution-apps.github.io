@@ -100,6 +100,7 @@ details p{color:var(--soft);margin-top:10px}
 .duck{background:#A9DCFF}
 .hat{background:#E4EBDD}
 .shell{background:#0B4F6C;color:#fff}
+.mshot.deepvein{background:#FFC46B}
 .demos{padding:clamp(48px,7vw,96px) var(--pad)}
 .demos .lead{color:var(--soft);margin-top:14px;max-width:38em}
 .demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
@@ -205,10 +206,12 @@ html[data-show=en] .pol-lang#zh,html[data-show=zh] .pol-lang#en{display:none}
 .games{padding:clamp(48px,7vw,96px) var(--pad);background:#F6F5EE}
 .games .lead{color:var(--soft);margin-top:14px;max-width:none}
 .games .lead a{color:var(--ink)}
-.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+@media(max-width:1200px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mgame{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden}
 .mshot{height:clamp(340px,31vw,430px);overflow:hidden;padding:32px 0 0}
 .mshot img{width:min(64%,250px);height:auto;margin-inline:auto;border:6px solid var(--ink);border-radius:28px;background:var(--ink)}
+@media(min-width:1201px){.mshot img{width:min(84%,250px)}}
 .mtext{flex:1;padding:24px 24px 20px}
 .mtext h3{font-size:24px}
 .mtext p{margin-top:8px;color:var(--soft);font-size:16px}
