@@ -235,6 +235,7 @@ def page_home(lang):
    </div>
    <div class="phones">
     <img src="/assets/duck-play.webp" width="540" height="960" alt="{e(h['alt1'])}">
+    <img src="/assets/deepvein-play.webp" width="540" height="960" alt="{e(h['alt4'])}">
     <img src="/assets/shell-home.webp" width="540" height="960" alt="{e(h['alt2'])}">
     <img src="/assets/hat-play.webp" width="540" height="960" alt="{e(h['alt3'])}">
    </div>

@@ -5,7 +5,7 @@ SITE = {
     "name": "R&E Solution",
     "base": "https://randesolution.com",
     "email": "contact@randesolution.com",
-    "version": "13",  # bump when assets/site.css changes, so browsers reload it
+    "version": "14",  # bump when assets/site.css changes, so browsers reload it
 }
 
 LANGS = {
@@ -99,6 +99,7 @@ T = {
         "alt1": "Duck Duck Duck! level with duck families and frogs on a pond",
         "alt2": "Shellnote Cove home screen: Nori walking along the beach with a red bucket",
         "alt3": "Last Hat Standing level showing a tournament bracket of river animals",
+        "alt4": "Deep Vein RNG mine screen with a glowing green Emerald above the MINE button",
         "areas_h": "What we make",
         "areas": {
             "tools": {"h": "Windows tools", "p": "Merge Excel files, pull invoice data out of PDFs and rename files in bulk. No install, works offline.", "go": "See the tools"},
@@ -223,6 +224,7 @@ T = {
         "alt1": "Duck Duck Duck! 关卡画面：池塘里的鸭子家族和青蛙",
         "alt2": "Shellnote Cove 首页画面：Nori 提着红色小桶走在沙滩上",
         "alt3": "Last Hat Standing 关卡画面：河边动物的淘汰赛对阵图",
+        "alt4": "Deep Vein RNG 挖矿画面：MINE 按钮上方是一颗发光的祖母绿",
         "areas_h": "我们做什么",
         "areas": {
             "tools": {"h": "Windows 工具", "p": "合并 Excel、从 PDF 提取发票数据、批量重命名文件。免安装，离线使用。", "go": "查看工具"},
@@ -346,6 +348,7 @@ T = {
         "alt1": "Niveau de Duck Duck Duck! avec des familles de canards et des grenouilles sur un étang",
         "alt2": "Écran d’accueil de Shellnote Cove : Nori marche sur la plage avec un seau rouge",
         "alt3": "Niveau de Last Hat Standing montrant un tableau de tournoi d’animaux de la rivière",
+        "alt4": "Écran de Deep Vein RNG : une émeraude lumineuse au-dessus du bouton MINE",
         "areas_h": "Ce que nous créons",
         "areas": {
             "tools": {"h": "Outils Windows", "p": "Fusionnez des fichiers Excel, extrayez les données de factures PDF et renommez des fichiers en lot. Sans installation, hors ligne.", "go": "Voir les outils"},

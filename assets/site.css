@@ -56,10 +56,11 @@ nav .lang:hover{background:#fff;color:var(--ink);text-decoration:none}
 .hero .say{padding-block:clamp(32px,5vw,72px) clamp(130px,14vw,200px)}
 .hero .say p{font-size:20px;max-width:28em;margin-top:22px;color:#D5E6E8}
 .phones{display:flex;justify-content:center;align-self:start;height:clamp(400px,46vw,620px);margin-top:clamp(0px,1vw,16px)}
-.phones img{width:38%;height:auto;align-self:flex-start;border:7px solid #0A1419;border-radius:32px;background:#0A1419;flex:none;box-shadow:0 0 0 1px rgba(190,255,232,.38),0 30px 70px rgba(0,0,0,.55)}
-.phones img:nth-child(1){margin:15% -6% 0 0;transform:rotate(-7deg)}
-.phones img:nth-child(2){z-index:1;margin-top:3%}
-.phones img:nth-child(3){margin:15% 0 0 -6%;transform:rotate(7deg)}
+.phones img{width:33%;height:auto;align-self:flex-start;border:6px solid #0A1419;border-radius:28px;background:#0A1419;flex:none;box-shadow:0 0 0 1px rgba(190,255,232,.38),0 30px 70px rgba(0,0,0,.55)}
+.phones img:nth-child(1){margin:19% -11% 0 0;transform:rotate(-9deg)}
+.phones img:nth-child(2){z-index:2;margin:5% -2% 0 0;transform:rotate(-3deg)}
+.phones img:nth-child(3){z-index:1;margin-top:5%;transform:rotate(3deg)}
+.phones img:nth-child(4){margin:19% 0 0 -11%;transform:rotate(9deg)}
 
 /* home areas */
 .areas{padding:clamp(36px,4.5vw,64px) var(--pad) clamp(56px,7vw,100px)}
@@ -172,12 +173,13 @@ footer .sub{margin-top:10px;max-width:36em;color:#D5E6E8}
  .hero,.band .wrap,.brief .wrap{grid-template-columns:minmax(0,1fr)}
  .aurora.on{opacity:.9}
  .hero{gap:0}.hero .say{padding-block:28px 20px}
- .phones{height:84vw;max-height:640px}
+ .phones{height:71vw;max-height:600px}.phones img{width:30.5%}
  .pics{height:44vw}
  .grid4,.grid3,.steps ol{grid-template-columns:minmax(0,1fr)}
  .area{min-height:0}
 }
 @media(max-width:520px){.cards,.demo-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.phones img{border-width:4px;border-radius:17px}}
 @media(max-width:460px){nav .menu{gap:0 16px}.links .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 

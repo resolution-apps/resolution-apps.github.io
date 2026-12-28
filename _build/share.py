@@ -28,8 +28,8 @@ ul{{position:absolute;left:64px;top:{chips}px;width:530px;list-style:none;paddin
 li{{border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 16px;font-size:20px;font-weight:600}}
 li.dark{{background:#7DF3C6;border-color:#7DF3C6;color:#04211B}}
 .phones{{position:absolute;right:56px;top:60px;width:484px;height:570px}}
-.phones img{{position:absolute;width:190px;border:7px solid #0A1419;border-radius:28px;background:#0A1419;box-shadow:0 0 0 1px rgba(190,255,232,.4),0 24px 50px rgba(0,0,0,.5)}}
-.p1{{left:0;top:70px;transform:rotate(-6deg)}}.p2{{left:145px;top:10px;z-index:2}}.p3{{left:290px;top:70px;transform:rotate(6deg)}}
+.phones img{{position:absolute;width:168px;border:6px solid #0A1419;border-radius:25px;background:#0A1419;box-shadow:0 0 0 1px rgba(190,255,232,.4),0 24px 50px rgba(0,0,0,.5)}}
+.p1{{left:-14px;top:96px;transform:rotate(-9deg)}}.p2{{left:86px;top:26px;z-index:2;transform:rotate(-3deg)}}.p4{{left:240px;top:26px;z-index:1;transform:rotate(3deg)}}.p3{{left:340px;top:96px;transform:rotate(9deg)}}
 </style></head><body>
 <div class="name">R&amp;E Solution</div>
 <h1>{h1}</h1>
@@ -37,7 +37,8 @@ li.dark{{background:#7DF3C6;border-color:#7DF3C6;color:#04211B}}
 <div class="site">randesolution.com</div>
 <div class="phones">
 <img class="p1" src="{root}/assets/duck-play.webp">
-<img class="p2" src="{root}/assets/shell-home.webp">
+<img class="p2" src="{root}/assets/deepvein-play.webp">
+<img class="p4" src="{root}/assets/shell-home.webp">
 <img class="p3" src="{root}/assets/hat-play.webp">
 </div>
 <div class="trees"></div>
