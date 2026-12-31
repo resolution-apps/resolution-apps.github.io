@@ -23,3 +23,9 @@ Folders starting with `_` are not published. Do not edit generated HTML by hand.
   then upload the worker again. Do not rename the localStorage keys the games use.
 - `_build/scores/` is the score service: Cloudflare Worker `randesolution-scores` at scores.randesolution.com with the
   D1 database `randesolution-scores` (`schema.sql`). Test it with `node test.mjs`; `node local.mjs` runs it locally.
+
+## Playing with a friend
+
+- `_build/rooms/` is the room service for Clock of Chaos: Cloudflare Worker `randesolution-rooms` at rooms.randesolution.com,
+  with one Durable Object class `Room` (SQLite) and nothing saved about players. `local.mjs` runs it, `test.mjs` checks it.
+- `clock-of-chaos-team` in the score service is the ranking for two players.

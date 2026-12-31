@@ -5,7 +5,7 @@ SITE = {
     "name": "R&E Solution",
     "base": "https://randesolution.com",
     "email": "contact@randesolution.com",
-    "version": "16",  # bump when assets/site.css changes, so browsers reload it
+    "version": "17",  # bump when assets/site.css changes, so browsers reload it
 }
 
 LANGS = {
@@ -52,9 +52,9 @@ DEMOS = [
               "zh": "写实风格的 3D 狙击游戏。子弹会下坠、会被风吹偏，飞到目标也需要时间；瞄准镜反光还可能暴露你的位置。25 个狙击任务逐个解锁，另有“全自动”模式的 28 个徒步近战关卡，以及“坦克”模式的 20 场坦克战。收集星星可以解锁新枪、瞄准镜和服装，过关后还能回放你的精彩射击。游戏内为英文。",
               "fr": "Un jeu de tir de précision réaliste en 3D. Les balles tombent, dérivent avec le vent et mettent du temps à arriver, et un reflet dans votre lunette peut vous trahir. 25 missions de tireur d’élite à débloquer, plus le mode Full Auto, avec 28 niveaux de combat rapproché à pied, et le mode Tanks, avec 20 batailles de chars. Gagnez des étoiles pour obtenir de nouvelles armes, lunettes et tenues, et revoyez vos plus beaux tirs. Jeu en anglais."}},
     {"slug": "clock-of-chaos", "name": "Clock of Chaos", "needs": "any",
-     "text": {"en": "A pixel monster survival game. Run and dodge while your abilities fire by themselves, pick upgrades, and fight through every hour on the clock, with bosses and an endless mode.",
-              "zh": "像素风怪物生存游戏。你负责跑位和闪避，技能会自动攻击；升级时挑选强化，一个钟点一关地打下去，还有首领战和无尽模式。游戏内为英文。",
-              "fr": "Un jeu de survie en pixels contre des monstres. Courez et esquivez pendant que vos pouvoirs attaquent tout seuls, choisissez vos améliorations et survivez à chaque heure de l’horloge, avec des boss et un mode sans fin. Jeu en anglais."}},
+     "text": {"en": "A pixel monster survival game. Run and dodge while your abilities fire by themselves, pick upgrades, and fight through every hour on the clock, with bosses and an endless mode. Team up with a friend or race them with a short code.",
+              "zh": "像素风怪物生存游戏。你负责跑位和闪避，技能会自动攻击；升级时挑选强化，一个钟点一关地打下去，还有首领战和无尽模式。发个房间码，就能和朋友合作或比赛。游戏内为英文。",
+              "fr": "Un jeu de survie en pixels contre des monstres. Courez et esquivez pendant que vos pouvoirs attaquent tout seuls, choisissez vos améliorations et survivez à chaque heure de l’horloge, avec des boss et un mode sans fin. Jouez à deux, en équipe ou en course, avec un simple code. Jeu en anglais."}},
     {"slug": "drop-the-bag", "name": "Drop the Bag", "needs": "desktop", "age": 16,
      "text": {"en": "An open-city heist game in gritty 90s pixel style. Plan bank jobs, steal cars, shake off the police, and break out of prison if they catch you.",
               "zh": "90 年代像素风的开放城市劫案游戏。策划银行大劫案、偷车、甩掉警察，万一被抓，还得想办法越狱。游戏内为英文。",
@@ -168,6 +168,7 @@ T = {
     "demos_p": "Early versions of games we are working on. They may change a lot, and your feedback helps decide what we build next.",
     "demo_tag": "Test version", "demo_go": "Play now", "demo_needs": {"desktop": "Computer, mouse and keyboard", "any": "Phone or computer"}, "demo_age": "Violence, {n}+",
     "ranks": {"top": "Top 3", "go": "See the rankings", "play": "Play", "you": "Your nickname", "back": "All games",
+              "team": "Clock of Chaos: Team up", "team_what": "Longest time two friends survived together",
               "what": {"clock-of-chaos": "Longest time survived in Endless", "drop-the-bag": "Biggest payday from one job", "crimson-scope": "Most stars earned"},
               "note_h": "What we save", "note": "Your nickname, your best score in each game and when you set it. There is no account, and we do not ask for an email. Please use a nickname, not your real name. Your browser remembers who you are, so you start again if you clear its data. You can delete your name and scores here or inside any game. Names that are rude, and scores that are not possible, are removed.",
               "js": "The rankings need JavaScript."},
@@ -301,6 +302,7 @@ T = {
     "demos_p": "我们正在开发的游戏的早期版本。之后可能会大改，你的反馈会影响我们接下来做什么。",
     "demo_tag": "测试版", "demo_go": "开始玩", "demo_needs": {"desktop": "需要电脑、鼠标和键盘", "any": "手机、电脑都能玩"}, "demo_age": "含暴力内容，{n}+",
     "ranks": {"top": "前三名", "go": "查看排行榜", "play": "开始玩", "you": "你的昵称", "back": "全部游戏",
+              "team": "Clock of Chaos：双人合作", "team_what": "两人一起存活时间最长",
               "what": {"clock-of-chaos": "无尽模式存活时间最长", "drop-the-bag": "单次行动收入最高", "crimson-scope": "获得星星最多"},
               "note_h": "我们保存什么", "note": "只保存你的昵称、每款游戏的最好成绩和创下成绩的时间。不需要账号，也不会问你的邮箱。请用昵称，不要用真名。身份记在你的浏览器里，清除浏览器数据后会重新开始。你可以在这里或任意一款游戏里删除自己的昵称和成绩。不文明的昵称和不可能的成绩会被移除。",
               "js": "排行榜需要启用 JavaScript。"},
@@ -433,6 +435,7 @@ T = {
     "demos_p": "Des versions préliminaires de jeux en développement. Elles peuvent beaucoup changer, et vos commentaires nous aident à décider de la suite.",
     "demo_tag": "Version test", "demo_go": "Jouer", "demo_needs": {"desktop": "Ordinateur, souris et clavier", "any": "Téléphone ou ordinateur"}, "demo_age": "Violence, {n}+",
     "ranks": {"top": "Top 3", "go": "Voir le classement", "play": "Jouer", "you": "Votre pseudo", "back": "Tous les jeux",
+              "team": "Clock of Chaos : à deux", "team_what": "Plus longue survie à deux",
               "what": {"clock-of-chaos": "Plus longue survie en mode sans fin", "drop-the-bag": "Plus gros butin en un seul coup", "crimson-scope": "Plus grand nombre d’étoiles"},
               "note_h": "Ce que nous gardons", "note": "Votre pseudo, votre meilleur score dans chaque jeu et sa date. Il n’y a pas de compte et nous ne demandons pas votre courriel. Utilisez un pseudo, pas votre vrai nom. Votre navigateur retient qui vous êtes ; si vous effacez ses données, vous repartez de zéro. Vous pouvez supprimer votre pseudo et vos scores ici ou dans chaque jeu. Les pseudos grossiers et les scores impossibles sont retirés.",
               "js": "Le classement a besoin de JavaScript."},

@@ -9,8 +9,10 @@ const API = LOCAL ? 'http://localhost:8787' : 'https://scores.randesolution.com'
 const read = k => { try { return JSON.parse(localStorage.getItem(k)) } catch { return null } }, whole = v => Math.floor(Number(v) || 0);
 /* ---- how each game keeps its record, and how it is shown ---- */
 const OLD = { tk_convoy: 'tk_harvest', tk_race: 'tk_dust', tk_duel: 'tk_city', tk_shadow: 'tk_night' }; // same list as in crimson-scope/js/arms.js
+const clock = v => { const h = Math.floor(v / 3600), m = Math.floor(v / 60) % 60, s = String(v % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}` };
 const GAMES = {
-  'clock-of-chaos': { get: () => whole(read('horde-oclock-1')?.bestT), show: v => { const h = Math.floor(v / 3600), m = Math.floor(v / 60) % 60, s = String(v % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}` } },
+  'clock-of-chaos': { get: () => whole(read('horde-oclock-1')?.bestT), show: clock },
+  'clock-of-chaos-team': { get: () => whole(read('horde-oclock-1')?.coT), show: clock }, // the best time together with a friend
   'drop-the-bag': { get: () => whole(read('drop-the-bag-pc-v1')?.topPay), show: v => '$' + v.toLocaleString('en-US') },
   'crimson-scope': { get: () => { const d = read('coldbore')?.done || {}, m = {}; for (const id in d) if (id !== 'range') { const k = OLD[id] || id; m[k] = m[k] || [0, 0, 0]; for (let i = 0; i < 3; i++) if (d[id]?.m?.[i]) m[k][i] = 1 } return Object.values(m).flat().reduce((a, b) => a + b, 0) }, show: v => `${v} ★` },
 };
@@ -29,7 +31,7 @@ const call = async (path, body) => { const r = await fetch(API + path, { ...(bod
 const records = () => { const o = {}; for (const g in GAMES) { let v = 0; try { v = GAMES[g].get() } catch {} if (v > 0) o[g] = v } return o };
 let busy = 0;
 async function sync(name) { const scores = records(), j = await call('/sync', { ...(name ? { name } : {}), scores }); Object.assign(me, { name: j.name, tag: j.tag, rank: j.rank, best: j.best, admin: j.admin }); delete me.skip; for (const g in scores) me.sent[g] = scores[g]; keep(); return j }
-async function watch() { if (!GAME || !me.name || busy || document.hidden || Date.now() < (watch.not || 0)) return; const v = records()[GAME] || 0; if (v <= (me.sent[GAME] || 0)) return; busy = 1; try { const j = await sync(); if (j.rank[GAME]) toast(T.up(j.rank[GAME])) } catch { watch.not = Date.now() + 60000 } busy = 0 }
+async function watch() { if (!GAME || !me.name || busy || document.hidden || Date.now() < (watch.not || 0)) return; const now = records(), g = [GAME, GAME + '-team'].find(g => (now[g] || 0) > (me.sent[g] || 0)); if (!g) return; busy = 1; try { const j = await sync(); if (j.rank[g]) toast(T.up(j.rank[g])) } catch { watch.not = Date.now() + 60000 } busy = 0 }
 /* ---- small helpers ---- */
 const el = (t, a = {}, ...k) => { const n = document.createElement(t); for (const [q, v] of Object.entries(a)) q.startsWith('on') ? n[q] = v : v === true ? n.setAttribute(q, '') : v != null && v !== false && n.setAttribute(q, v); n.append(...k.filter(x => x != null)); return n };
 /* players run by the site carry the tag CPU instead of a number, and are always marked as such */

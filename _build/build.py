@@ -327,6 +327,13 @@ def page_rankings(lang):
     <ol data-rank="{d['slug']}"><li class="none"><noscript>{e(r['js'])}</noscript></li></ol>
     <a class="btn" href="/play/{d['slug']}/" aria-label="{e(r['play'])}: {e(d['name'])}">{e(r['play'])}</a>
    </article>""" for d in DEMOS if d["slug"] in r["what"])
+    boards += f"""
+   <article class="rank">
+    <h2>{e(r['team'])}</h2>
+    <p>{e(r['team_what'])}</p>
+    <ol data-rank="clock-of-chaos-team"><li class="none"></li></ol>
+    <a class="btn" href="/play/clock-of-chaos/" aria-label="{e(r['play'])}: {e(r['team'])}">{e(r['play'])}</a>
+   </article>"""
     return head(lang, "rankings") + pagehead(lang, "rankings", f"""
    <div class="links"><a class="btn ghost" href="{url(lang, 'games')}">{e(r['back'])}</a></div>""") + f"""<main id="main">
  <section class="ranks" aria-label="{e(t['head']['rankings']['h1'])}">
