@@ -14,13 +14,14 @@ export class Music{
  // how hot is it right now, 0 or 1, and is a boss about
  heat(){const G=this.G,L=G.L,p=G.pl,t=G.time;if(!L||!p)return[0,0];const shot=Math.max(G.shotT??-99,G.au.shotAt>0?t-(G.au.t-G.au.shotAt):-99);if(L.tk){const W=G.run.tk;if(!W?.me)return[0,0];if(W.sneak&&!W.sneak.hot)return[0,0];let n=0,b=0;for(const u of W.units){if(u.team!==1||u.dead||u.gone||!u.mind?.on)continue;const d=Math.hypot(u.x-W.me.x,u.z-W.me.z);if(u.boss){b=1;n=1}else if(d<95&&!u.s.soft)n=1}return[n||t-shot<4&&!W.sneak||L.hotM?1:0,b]}
   if(L.run){let n=0;for(const a of G.actors)if(!a.dead&&!a.gone&&!a.T.civil&&!a.T.friend&&a.state==='combat'&&a.p.distanceTo(p.p)<75){n=1;break}return[n||t-shot<5&&!L.quiet||G.run.ride?.hot?1:0,0]}
-  return[G.alarm&&!L.tutorial&&(G.fix>.3||t-shot<16||t-(G.alarmT??-99)<14)?1:0,0]}
+  if(L.fin)return[1,1];return[G.alarm&&!L.tutorial&&(G.fix>.3||t-shot<16||t-(G.alarmT??-99)<14)?1:0,0]}
  tick(){const G=this.G,c=this.c;if(!c||c.state!=='running'||!this.bus())return;const t=c.currentTime,s=G.state,dt=.12;if(document.hidden){if(!this.hid){this.hid=1;this.duck.gain.setTargetAtTime(0,t,.2)}return}this.hid=0;
   if(this.vol<=.001){if(this.set){for(const p of this.pl)for(const q of p.src)try{q.stop()}catch(e){}this.pl=[];this.set=''}return}
   let dk=1,lp=18000;const M=G.L?.tk?'tank':G.L?.run?'run':'gun';
   if(s==='menu'||s==='load')this.play('menu',[['menu',.80]],1.6);
   else if(s==='brief'){this.play(M,[[M+'_calm',.85],[M+'_fight',0]],1.4);this.h=0;dk=.8}
   else if(s==='end'){const w=G.over?.win?'win':'lose';if(this.res!==G.over){this.res=G.over;this.set='';this.play('res',[[w,1,1]],.5);this.rt=t}else if(this.set==='res'&&t-this.rt>(w==='win'?8.5:10)){this.play('menu',[['menu',.55]],2)}}
+  else if(s==='scene'){if(this.set!=='boss')this.play(M,[[M+'_calm',.85],[M+'_fight',0]],1.6);const[a,f]=this.pl;if(f){a.v=.85;f.v=0}dk=.5}
   else if(s==='play'||s==='pause'||s==='reel'){const over=G.over,[n,b]=s==='play'&&!over?this.heat():[0,0];
    if(over&&s==='play'){dk=over.t>1.2?.0:.55;if(over.win&&s==='play')dk=over.t>2.4?.25:.8}
    if(b){this.play('boss',[['boss',.95]],1.5);this.bt=t}else if(this.set==='boss'&&s==='play'&&t-(this.bt||0)<6);else{if(s!=='reel'||this.set!=='boss')this.play(M,[[M+'_calm',.85],[M+'_fight',0]],1.6);

@@ -6,12 +6,14 @@ import {V3,clamp,damp,wrapPi} from './util.js';
 export const HERO={name:'Kade Calder',line:'Sniper, runner, tank driver.'};
 const FACE={faceId:'mC',skin:'#c08e72',hair:'hCrew',hairCol:'#2c1c12',beard:1.45,seed:2.31};
 const BERET={c:['#5e0d1a','#5e0d1a','#5e0d1a','#5e0d1a'],gear:'#5e0d1a',hard:'#17120e'};
-const FIELD={snow:{p:'snow',g:['#8c9196','#4f5257','#2a2c30']},desert:{p:'desert',g:['#8a7450','#5b4630','#322a1f']},ranger:{p:'friendly',g:['#4c4e3c','#453726','#1c1c17']}};
+const FIELD={snow:{p:'snow',g:['#8c9196','#4f5257','#2a2c30'],b:'#2a241e'},desert:{p:'desert',g:['#8a7450','#5b4630','#322a1f'],b:'#5d4a35'},ranger:{p:'friendly',g:['#43432f','#34321f','#1c1c17'],b:'#33281d'}};
+// his green uniform, in the colours of his 3D model (art/new/kade.glb, see ss/kit.js). In other outfits the model is coloured anew
+const KADE={c:['#565c3e','#3a3a29','#7a7a54','#2a2c20'],gear:'#4b4a30',hard:'#22231f',skin:FACE.skin};
 export const people=()=>Soldier.R?Promise.resolve():import('./ss/look.js').then(m=>m.R.ready().then(()=>{Soldier.R=m.R}));
 // what he wears: the outfit from the Armoury, or clothes that fit the place
-export function clothes(suit,place='ranger'){if(suit?.c)return{pal:{c:suit.c,gear:suit.g||suit.l,hard:suit.h||suit.r,skin:FACE.skin},glove:[suit.k,suit.l,suit.r]};const f=FIELD[place]||FIELD.ranger;return{pal:PAL[f.p],glove:f.g}}
+export function clothes(suit,place='ranger'){if(suit?.c)return{pal:{c:suit.c,gear:suit.g||suit.l,hard:suit.h||suit.r,skin:FACE.skin},glove:[suit.k,suit.l,suit.r],boot:suit.id==='champion'?suit.h:suit.r,warm:suit.id==='arctic',recolor:1,pat:suit.id==='black'?2:0,...(suit.scarf?{scarf:suit.scarf}:{})};const f=FIELD[place]||FIELD.ranger;return{pal:f.p==='friendly'?KADE:PAL[f.p],glove:f.g,boot:f.b,warm:f.p==='snow',recolor:f.p==='friendly'?0:1}}
 export const place=G=>{const L=G.L;return L?.env?.snowy?'snow':(L?.uniform?.pal==='desert'||G.run?.pal==='desert'&&L.run)?'desert':'ranger'};
-export function makeHero(suit,where,o={}){return new Soldier({body:'trooper',real:1,...FACE,...clothes(suit,where),gear:'beret',gearPal:BERET,weapon:'none',scale:1,dirt:.07,...o})}
+export function makeHero(suit,where,o={}){return new Soldier({you:1,body:'trooper',real:1,kit:'kade',...FACE,...clothes(suit,where),gear:'beret',gearPal:BERET,weapon:'none',scale:1,dirt:.07,...o})}
 // the very gun you carry, camo and sight and all, as something he can hold
 let met=null;const other=new Map();
 export function copyGun(F){if(!met)met=gunMaterial({env:1.1,wear:.42});const a=F.met?.userData.u,b=met.userData.u;if(a&&b)for(const k of['uCam','uK1','uK2','uK3'])if(a[k]&&b[k])b[k].value=a[k].value?.clone?a[k].value.clone():a[k].value;
@@ -29,11 +31,11 @@ const ghost=o=>o.traverse(q=>{if(q.isMesh&&!q.material.transparent)q.material=GH
 export class You{
  constructor(G){this.G=G;this.s=null}
  drop(){if(this.s){this.s.dispose();this.s=null}if(this.hat){this.hat.drop();this.hat=null}}
- attach(){this.drop();const G=this.G;if(!Soldier.R)return;if(G.L.tk){const m=G.run.tk?.me?.m;if(m?.hatch){this.hat=new Hatch(m,G.arm.pick('suit'),place(G));this.calm=9;this.hp0=undefined}return}const s=this.s=makeHero(G.arm.pick('suit'),place(G));s.setLOD(0);for(const a of s.att)a.me.material=GH;s.mat.side=THREE.DoubleSide;s.mat.userData.cut.value=1.17;s.lods[1].visible=false;this.D=undefined;this.ox=this.oz=0;this.first=1;this.m={};G.world.scene.add(s.group)}
+ attach(){this.drop();const G=this.G;if(!Soldier.R)return;if(G.L.tk){const m=G.run.tk?.me?.m;if(m?.hatch){this.hat=new Hatch(m,G.arm.pick('suit'),place(G));this.calm=9;this.hp0=undefined}return}const s=this.s=makeHero(G.arm.pick('suit'),place(G),{fp:1});s.setLOD(0);for(const a of s.att)a.me.material=GH;s.mat.side=THREE.DoubleSide;s.mat.userData.cut.value=1.17;s.lods[1].visible=false;this.D=undefined;this.ox=this.oz=0;this.first=1;this.m={};G.world.scene.add(s.group)}
  // is it quiet enough to look out?
  turret(dt){const G=this.G,W=G.run.tk,m=W?.me;if(!m)return;if((this.qt=(this.qt||0)-dt)<=0){this.qt=.25;let foe=0;for(const u of W.units)if(u.team===1&&!u.dead&&!u.gone&&(u.mind?.on||u.mind?.rl!==undefined&&Math.hypot(u.x-m.x,u.z-m.z)<45)&&Math.hypot(u.x-m.x,u.z-m.z)<(W.sneak&&!W.sneak.hot?0:100)){foe=1;break}if(!foe&&!(W.sneak&&!W.sneak.hot))for(const a of G.actors)if(!a.dead&&!a.gone&&!a.T.friend&&!a.T.civil&&Math.hypot(a.p.x-m.x,a.p.z-m.z)<60){foe=1;break}this.foe=foe}
   const hit=this.hp0!==undefined&&m.hp<this.hp0-.01;this.hp0=m.hp;if(this.foe||hit||G.time-(G.shotT??-99)<.5&&G.time>.6)this.calm=0;else this.calm=(this.calm??9)+dt;this.hat.update(dt,this.calm>3.2&&!m.dead&&!G.over||!!G.over?.win)}
- update(dt){const s=this.s,G=this.G;if(this.hat)return this.turret(dt);if(!s)return;const p=G.pl,R=G.run,run=!!G.L.run,rd=run&&R.ride?R.ride.constructor.name:'';if(G.kc||G.self||G.state==='reel'||/^(Tank|Craft)$/.test(rd)){s.group.visible=false;this.first=1;return}s.group.visible=true;
+ update(dt){const s=this.s,G=this.G;if(this.hat)return this.turret(dt);if(!s)return;const p=G.pl,R=G.run,run=!!G.L.run,rd=run&&R.ride?R.ride.constructor.name:'';if(G.kc||G.self||G.state==='reel'||G.state==='scene'||/^(Tank|Craft)$/.test(rd)){s.group.visible=false;this.first=1;return}s.group.visible=true;
   const F=G.rifle,none=!!F.none||run&&R.bare;if(this.D!==(none?null:F.D)){this.D=none?null:F.D;let g=null;if(this.D){g=copyGun(F);ghost(g)}give(s,g)}
   const m=this.m;m.x=p.p.x;m.y=p.p.y;m.z=p.p.z;m.yaw=p.yaw;m.pt=p.pitch;m.eh=p.eh;m.st=p.st;m.sl=p.slide>0;m.sp=p.speed||0;m.air=p.air;m.ride=rd;m.aim=G.adsT>.2||run?1:0;if(run){m.vx=p.vx||0;m.vz=p.vz||0}else{const h=Math.max(dt,1e-3);m.vx=damp(m.vx||0,(m.x-(this.lx??m.x))/h,10,dt);m.vz=damp(m.vz||0,(m.z-(this.lz??m.z))/h,10,dt);this.lx=m.x;this.lz=m.z}
   // his head goes where your eyes are, a hand's width further back

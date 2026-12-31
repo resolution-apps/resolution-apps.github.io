@@ -13,7 +13,7 @@ export class Reel{
   const M=G.movers.map(m=>{const g=m.g;return[g.position.x,g.position.y,g.position.z,g.rotation.x,g.rotation.y,g.rotation.z]});const K=G.fx.marks,p=G.pl;return{t:G.time,A,M,me:{x:p.p.x,y:p.p.y,z:p.p.z,yaw:p.yaw,pt:p.pitch,eh:p.eh,st:p.st},k:[K.blood.im.count,K.pool.im.count,K.hole.im.count]}}
  rec(dt){this.acc+=dt;if(this.acc<RATE)return;this.acc%=RATE;const f=this.frame();this.buf.push(f);while(this.buf.length&&f.t-this.buf[0].t>KEEP)this.buf.shift();for(let i=this.open.length-1;i>=0;i--){const c=this.open[i];c.f.push(f);if(f.t>c.t1)this.open.splice(i,1)}}
  // a winning shot: b is the bullet, with the path it flew
- mark(b,o){if(!b.tl||b.tl.length<3)return;const t=this.G.time,t0=b.tl[0].t;const c={t0:t0-.6,ts:t0,th:t,t1:t+3.4,path:b.tl.slice(),f:this.buf.filter(f=>f.t>=t0-.75),v:b.v.clone(),...o};c.f.push(this.frame());c.p=o.p.clone();this.clips.push(c);this.open.push(c);
+ mark(b,o){if(this.G.L.endless||!b.tl||b.tl.length<3)return;const t=this.G.time,t0=b.tl[0].t;const c={t0:t0-.6,ts:t0,th:t,t1:t+3.4,path:b.tl.slice(),f:this.buf.filter(f=>f.t>=t0-.75),v:b.v.clone(),...o};c.f.push(this.frame());c.p=o.p.clone();this.clips.push(c);this.open.push(c);
   if(this.clips.length>24){const i=this.clips.indexOf(this.clips.slice(0,-6).sort((x,y)=>this.score(x)-this.score(y))[0]);if(i>=0)this.clips.splice(i,1)}}
  score(c){return(c.head?2:0)+c.d/140+(c.big?4:0)+(c.mover?2.5:0)}
  // ---- playing ----

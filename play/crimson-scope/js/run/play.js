@@ -1,4 +1,5 @@
 // Full Auto between the fights: men who do not know you are there, radio talk, things to find, quiet kills, doors and locks.
+import {faces,line} from '../faces.js';
 import * as THREE from 'three';
 import {clamp,lerp,smooth,damp,wrapPi,V3,TAU,GB,M} from '../util.js';
 import {DEATHS} from '../anim.js';
@@ -12,9 +13,9 @@ export const Play={
  // ---- radio ----
  // who speaks is written in front: "Rook: Hold on." With no name it is Wren, who runs the mission
  radio(t,d=0){if(!t)return;const m=/^(\w+): /.exec(t),who=m?m[1]:'Wren',s=m?t.slice(m[0].length):t;this.rq=this.rq||[];this.rq.push({who,s,id:lineId(t),at:this.G.time+d})},
- radioTick(dt){const G=this.G,Q=this.rq;if(this.rT>0)this.rT-=dt;if(!Q?.length||this.rT>0||Q[0].at>G.time||G.over)return;const q=Q.shift(),n=q.s.split(' ').length;const len=this.clip(q)||1.1+n*.30;this.rT=len+.35;const e=$('say');e.innerHTML='';const b=document.createElement('b');b.textContent=q.who;e.append(b,q.s);e.classList.add('on');G.sayT=len+1.1},
+ radioTick(dt){const G=this.G,Q=this.rq;if(this.rT>0)this.rT-=dt;if(!Q?.length||this.rT>0||Q[0].at>G.time||G.over)return;const q=Q.shift(),n=q.s.split(' ').length;const len=this.clip(q)||1.1+n*.30;this.rT=len+.35;const e=$('say');line(e,q.who,q.s);e.classList.add('on');G.sayT=len+1.1},
  // recorded lines, fetched when the mission loads
- fetchLines(){const f=this.G.L.tk?'tank':'lines';if(this.lines&&this.lk===f)return;this.lk=f;const O=this.lines={};Promise.all([fetch(`radio/${f}.json`).then(r=>r.json()),fetch(`radio/${f}.mp3`).then(r=>r.arrayBuffer())]).then(([J,B])=>{for(const id in J){const[a,n]=J[id];O[id]={b:B.slice(a,a+n)}}}).catch(()=>{this.lines=null})},
+ fetchLines(){faces();const f=this.G.L.tk?'tank':'lines';if(this.lines&&this.lk===f)return;this.lk=f;const O=this.lines={};Promise.all([fetch(`radio/${f}.json`).then(r=>r.json()),fetch(`radio/${f}.mp3`).then(r=>r.arrayBuffer())]).then(([J,B])=>{for(const id in J){const[a,n]=J[id];O[id]={b:B.slice(a,a+n)}}}).catch(()=>{this.lines=null})},
  clip(q){const G=this.G,l=this.lines?.[q.id],c=G.au.c;if(!l||!c||G.set.voice===0||G.set.voice===false)return 0;const go=a=>{l.a=a;const s=c.createBufferSource();s.buffer=a;const g=c.createGain();g.gain.value=.62;s.connect(g);g.connect(G.au.ubus);s.start()};if(l.a){go(l.a);return l.a.duration}const b=l.b.slice(0);c.decodeAudioData(b,go,()=>{});return l.b.byteLength/4000},
  // ---- things to find ----
  finds(S,k,R){const T=this,G=this.G,w=G.world;
@@ -28,7 +29,7 @@ export const Play={
   // a door that slides or swings away. o.w width, o.h height
   S.door=(x,z,ry,o={})=>{const W=o.w||1.5,H=o.h||2.2,y=o.y??k.gy(x,z),g=new GB(),c=o.col||[.30,.33,.34];if(o.bars){for(let i=0;i<=Math.round(W/.13);i++)g.cyl(.017,.017,H,7,M(-W/2+i*W/Math.round(W/.13),H/2,0),c);for(const q of[.05,H*.5,H-.05])g.box(W,.06,.05,M(0,q,0),c)}else{g.box(W,H,.07,M(0,H/2,0),c,{ch:.01});for(const q of[.35,H*.52,H-.3])g.box(W*.96,.05,.10,M(0,q,0),c.map(v=>v*.7))}g.box(.10,.14,.12,M(W*.38,1.05,0),[.5,.42,.1]);const m=new THREE.Mesh(g.build(),k.mat('paint'));m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=m.receiveShadow=true;w.scene.add(m);const col=w.addCollider({x,y:y+H/2,z,hx:W/2,hy:H/2,hz:.06,ry,mat:'metal',noStand:1,...(o.bars?{see:1}:{})});const d={m,col,x,z,open(){if(d.o)return;d.o=1;col.off=true;col.top=col.bot=-999;T.slides.push({m,t:0,x:Math.cos(ry)*W*.94,z:-Math.sin(ry)*W*.94,x0:x,z0:z});T.renav(x,z,W);G.au.play('metal',{v:.5,r:.8});G.au.play('fall',{o:'hard',v:.35,r:1.3,dl:.35})}};T.doors.push(d);return d};
   // a mine you set yourself. It goes off under the first of them
-  S.mine=(x,z,y=k.gy(x,z))=>T.item({type:'use',tag:'mine',opt:1,x,z,y:y+.5,time:.8,label:'Set a mine',fn:()=>{const g=new GB();g.cyl(.17,.19,.07,16,M(0,.035,0),[.11,.13,.07]);g.cyl(.07,.07,.03,12,M(0,.085,0),[.05,.05,.05]);const m=new THREE.Mesh(g.build(),k.mat('paint'));m.position.set(x,y,z);w.scene.add(m);G.au.bolt('close');let t=0;T.things.push(dt=>{t+=dt;if(t<1)return;for(const a of G.actors)if(!a.dead&&!a.gone&&!a.T.civil&&Math.hypot(a.p.x-x,a.p.z-z)<2&&Math.abs(a.p.y-y)<1.5){m.visible=false;T.bang(V3(x,y+.3,z),1.0,1);return false}})}});
+  S.mine=(x,z,y=k.gy(x,z))=>T.item({type:'use',tag:'mine',opt:1,x,z,y:y+.5,time:.8,label:'Set a mine',fn:()=>T.lay(x,y,z)});
   return S},
  gain(kind){const G=this.G,p=G.pl;if(AG[kind]){this.grab(kind);return}if(kind==='armor')p.armor=100;if(kind==='med'){p.hp=100;p.bleed=0;p.arm=p.leg=0;p.bag=5}if(kind==='nade')this.nade=Math.min(8,this.nade+3);if(kind==='ammo'){for(const q of this.wp)q.res=AG[q.k].res;p.res=this.wp[this.wi]?.res??0;this.dry=0}if(kind==='intel'){this.intel=1;for(const a of G.hostiles())a.mk=1}this.pop(FIND[kind].n);G.rifle.unGest();{const n={med:'med',armor:'armor',intel:'files'}[kind];n?G.rifle.gest(n):G.rifle.gest('pick',{item:kind==='nade'?'gren':'mag'})}G.au.bolt('pouch');G.after(.15,()=>G.au.bolt('grab'));this.hk=''},
  // a gun off a table, a rack or a dead man. With two already, the one in your hands stays behind
@@ -41,10 +42,10 @@ export const Play={
  melee(){const G=this.G,p=G.pl;if(G.over||this.ride?.lock||(this.mc||0)>G.time||this.swap>0||G.bT>0||this.td)return;this.mc=G.time+.75;this.trig=false;const a=this.target(),ok=a&&G.world.clear2(G.eye(_a),_b.copy(a.p).setY(a.p.y+1.2));G.setScope(false);
   if(ok&&this.silent(a)){this.takedown(a);return}
   G.rifle.gest(this.bare?'punch':'bash');this.lunge=.18;G.au.play('whoosh',{v:.5,bus:G.au.gbus});if(!ok)return;
-  const d=V3(a.p.x-p.p.x,0,a.p.z-p.p.z).normalize(),pt=a.s.joint('head',V3())??a.p.clone().setY(a.p.y+1.5);G.after(.17,()=>{if(a.dead)return;G.rifle.knock(-.5,.3,-1.4,1.2);G.au.play('body',{v:.8});G.shake=Math.max(G.shake,.35);if(a.hp<62){a.hp=0;a.die(d.clone().multiplyScalar(.55),pt,{part:'head'});this.felled(a,'Knocked out')}else{a.hp-=62;a.jolt?.(d,1.2);a.s.ouch('head');a.alert?.();G.hitTick()}})},
+  const d=V3(a.p.x-p.p.x,0,a.p.z-p.p.z).normalize(),pt=a.s.joint('head',V3())??a.p.clone().setY(a.p.y+1.5);G.after(.17,()=>{if(a.dead)return;G.rifle.knock(-.5,.3,-1.4,1.2);G.au.play('body',{v:.8});G.shake=Math.max(G.shake,.35);if(a.hp<62){a.hp=0;a.die(d.clone().multiplyScalar(.55),pt,{part:'head'});this.felled(a,'Knocked out')}else{if(a.shd)a.open=1.4;a.hp-=62;a.far?a.bash(62,d):a.jolt?.(d,1.2);a.s.ouch('head');a.alert?.();G.hitTick()}})},
  felled(a,t){const G=this.G;G.stat.kills++;G.hitTick(true);G.note(t,1);G.au.kill(false,1,.8);if(this.bare){const k=a.type==='mg'?'lm6':'vz9';G.after(.35,()=>this.grab(k,{res:AG[k].mag*3}))}G.checkEnd()},
  // he never hears it. Four ways, never the same one twice in a row
- takedown(a){const G=this.G,p=G.pl,L=this.bare?['chop','drag','hold']:['butt','chop','drag','hold'];let n=this.force_||L[Math.random()*L.length|0];if(n===this.lastT&&!this.force_)n=L[(L.indexOf(n)+1)%L.length];this.lastT=n;const W={butt:{h:.22,T:.55,d:.92,c:'buttF'},chop:{h:.27,T:.60,d:.86,c:'chopF'},drag:{h:.27,T:.92,d:.78,c:'yank'},hold:{h:1.02,T:1.55,d:.74,c:'lower',g:.24}}[n];
+ takedown(a){const G=this.G,p=G.pl,L=this.bare?['chop','drag','hold']:['butt','chop','drag','hold','stab','stab'];let n=this.force_||L[Math.random()*L.length|0];if(n===this.lastT&&!this.force_)n=L[(L.indexOf(n)+1)%L.length];this.lastT=n;const W={butt:{h:.22,T:.55,d:.92,c:'buttF'},chop:{h:.27,T:.60,d:.86,c:'chopF'},stab:{h:.27,T:.62,d:.84,c:'yank'},drag:{h:.27,T:.92,d:.78,c:'yank'},hold:{h:1.02,T:1.55,d:.74,c:'lower',g:.24}}[n];
   G.rifle.unGest();G.rifle.gest(n);a.tk=1;a.s.act=null;a.hush=1;a.path=null;const b=Math.atan2(a.p.x-p.p.x,a.p.z-p.p.z);this.td={a,W,n,t:0,ry:b,x:a.p.x-Math.sin(b)*W.d,z:a.p.z-Math.cos(b)*W.d,ty:a.p.y+1.45};G.au.play('whoosh',{v:.35,bus:G.au.gbus,r:.8});p.vx=p.vz=0;this.mc=G.time+W.T+.1},
  tdTick(dt){const q=this.td,G=this.G,p=G.pl,W=q.W,a=q.a;q.t+=dt;const t=q.t;p.vx=p.vz=0;p.sprint=0;
   // you stay right behind him and your eyes stay on him
@@ -54,11 +55,11 @@ export const Play={
   if(t>=W.T||G.over){a.tk=0;this.td=null}},
  // ---- who has noticed something ----
  awareHud(dt){if((this.awT=(this.awT||0)-dt)>0)return;this.awT=.05;const G=this.G,e=$('aw'),p=G.pl,L=[];if(!G.over&&!this.ride?.blind)for(const a of G.actors){if(a.dead||a.gone||a.T.civil||a.T.friend||a.state==='combat')continue;if(a.sus>.06&&a.dist()<70)L.push(a)}L.sort((a,b)=>b.sus-a.sus);L.length=Math.min(L.length,4);while(e.children.length<4){const d=document.createElement('div');d.innerHTML='<i><u></u></i>';e.append(d)}for(let i=0;i<4;i++){const d=e.children[i],a=L[i];d.hidden=!a;if(!a)continue;const r=wrapPi(Math.atan2(a.p.x-p.p.x,-(a.p.z-p.p.z))+p.yaw);d.style.transform=`rotate(${r.toFixed(3)}rad)`;const s=clamp(a.sus);d.firstChild.firstChild.style.transform=`scaleY(${s.toFixed(2)})`;d.className=s>.75?'h':s>.45?'m':''}
-  const calm=this.quiet(),st=$('alert'),n=G.hostiles().length;const t=!n||this.ride?.blind||this.L.loud?'':calm?'Unseen':'';if(st.dataset.t!==t){st.dataset.t=t;st.className='';st.innerHTML=t?`<svg><use href="#i-hidden"/></svg><span>${t}</span>`:''}
+  const calm=this.quiet(),st=$('alert'),n=G.hostiles().length;const dk=(G.dark||0)>.55;const t=!n||this.ride?.blind||this.L.loud?'':calm?dk?'Hidden in the dark':'Unseen':'';if(st.dataset.t!==t){st.dataset.t=t;st.className='';st.innerHTML=t?`<svg><use href="#i-hidden"/></svg><span>${t}</span>`:''}
   const ar=Math.ceil(p.armor||0);if(ar!==this.arK){this.arK=ar;$('arm').hidden=!ar;$('armN').textContent=ar}},
  // nobody is fighting
  quiet(){return!this.G.actors.some(a=>!a.dead&&!a.gone&&!a.out&&a.state==='combat'&&!a.T.civil&&!a.T.friend)},
  playTick(dt){this.radioTick(dt);if(this.tq?.length&&!this.ride?.lock&&!this.rq.length&&!(this.rT>0)&&!(this.G.sayT>0)&&(this.tqT-=dt)<=0){this.G.say(this.tq.shift(),5);this.tqT=5}this.lull=this.quiet()?(this.lull||0)+dt:0;for(let i=this.slides.length-1;i>=0;i--){const q=this.slides[i];q.t=Math.min(1,q.t+dt*1.5);const k=smooth(0,1,q.t);q.m.position.x=q.x0+q.x*k;q.m.position.z=q.z0+q.z*k;if(q.t>=1)this.slides.splice(i,1)}
-  if(this.thr>0&&(this.thr-=dt)<=0)this.toss_();if(this.lunge>0)this.lunge-=dt;if(this.td)this.tdTick(dt);
+  if(this.thr>0&&(this.thr-=dt)<=0)this.toss_();if(this.kv)this.knives(dt);if(this.lunge>0)this.lunge-=dt;if(this.td)this.tdTick(dt);
   const m=!this.ride?.lock&&!this.G.over&&!this.td?this.target():null,q=m&&this.silent(m);if(!!q!==!!this.tdn){this.tdn=!!q;$('tdP').hidden=!q}}
 };
