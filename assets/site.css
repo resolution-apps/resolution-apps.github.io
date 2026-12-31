@@ -266,3 +266,29 @@ html[data-show=en] .pol-lang#zh,html[data-show=zh] .pol-lang#en{display:none}
  .mlinks a:not(.btn){font-size:14px;white-space:nowrap}
 }
 .pol-hero.shell .btn:hover{background:#D9F1F5}.pol-hero.shell :focus-visible{outline-color:#fff}
+.torank{margin-top:28px}
+.ranks{padding:clamp(28px,4vw,56px) var(--pad) clamp(48px,7vw,96px)}
+.ranks h2{font-size:24px}
+.rank-you{display:grid;gap:10px;padding:20px 22px;border-radius:20px;background:var(--snow);margin-bottom:28px}
+.rank-you h2{font-size:17px;letter-spacing:0;color:var(--soft)}
+#rank-me{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;min-height:48px}
+#rank-me b{font-size:22px}
+#rank-me .acts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+#rank-me button{border:0;font:inherit;font-weight:600;cursor:pointer}
+.ranks button.plain{background:none;color:var(--ink);font-weight:500!important;text-decoration:underline;text-underline-offset:.2em;min-height:44px;padding:4px 0}
+.rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.rank{border:1px solid var(--line);border-radius:20px;padding:22px 20px;display:grid;gap:6px}
+.rank>p{color:var(--soft);font-size:16px}
+.rank ol{list-style:none;margin:12px 0 14px;padding:0;display:grid}
+.rank li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;min-height:42px;padding:6px 8px;border-top:1px solid var(--line)}
+.rank li b{color:var(--soft);font-variant-numeric:tabular-nums}
+.rank li span{overflow-wrap:anywhere}.rank li small{color:var(--soft);font-size:14px}
+.rank li strong{font-variant-numeric:tabular-nums}
+.rank li.p1,.rank li.p2,.rank li.p3{font-weight:600}
+.rank li.p1 b,.rank li.p2 b,.rank li.p3 b{color:#07493C}
+.rank li.me{background:#DDF7EC;border-radius:10px;border-top-color:transparent}
+.rank li.none{display:block;color:var(--soft)}
+.rank li button{grid-column:2/-1;justify-self:end;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;font-size:14px;min-height:36px;padding:2px 12px;cursor:pointer}
+.rank-note{margin-top:32px;max-width:46em;color:var(--soft);font-size:16px}
+.rank-note h2{font-size:19px;color:var(--ink);margin-bottom:6px}
+@media(max-width:900px){.rank-grid{grid-template-columns:minmax(0,1fr)}}
