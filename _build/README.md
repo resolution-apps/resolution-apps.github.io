@@ -12,3 +12,14 @@ Pages are generated. Edit the sources, run the scripts, commit everything.
 | Styles | `assets/site.css` | bump `version` in `content.py`, run `build.py` and `privacy.py` |
 
 Folders starting with `_` are not published. Do not edit generated HTML by hand.
+
+## Rankings
+
+- `assets/rank.js` is the nickname box, the ranking window in each game and the lists on `/games/rankings/`.
+- **Every browser game needs this line before `</body>`. Keep it when you replace a game with a newer version:**
+  `<script src="/assets/rank.js" data-game="<slug>" defer></script>`
+- To rank a new game: add it to `GAMES` in `assets/rank.js` (how to read its record from localStorage) and in
+  `_build/scores/worker.js` (highest possible score), add its text to `TXT.en.what` and to `ranks.what` in `content.py`,
+  then upload the worker again. Do not rename the localStorage keys the games use.
+- `_build/scores/` is the score service: Cloudflare Worker `randesolution-scores` at scores.randesolution.com with the
+  D1 database `randesolution-scores` (`schema.sql`). Test it with `node test.mjs`; `node local.mjs` runs it locally.

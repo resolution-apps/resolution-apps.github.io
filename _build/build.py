@@ -15,7 +15,7 @@ from datetime import date
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from content import SITE, LANGS, PAGES, T, TOOLS, GAMES, DEMOS, SERVICES  # noqa: E402
+from content import SITE, LANGS, PAGES, NO_MENU, T, TOOLS, GAMES, DEMOS, SERVICES  # noqa: E402
 
 e = html.escape
 CUR = ' aria-current="page"'
@@ -24,7 +24,7 @@ CUR = ' aria-current="page"'
 def url(lang, page):
     """Site path of a page in a language, e.g. /zh/tools/."""
     prefix = "" if lang == "en" else "/" + lang
-    return prefix + ("/" if page == "home" else f"/{page}/")
+    return prefix + ("/" if page == "home" else "/games/rankings/" if page == "rankings" else f"/{page}/")
 
 
 def out_path(lang, page):
@@ -98,7 +98,7 @@ def nav(lang, page):
     t = T[lang]
     items = "".join(
         f'<a href="{url(lang, p)}"{CUR if p == page else ""}>{e(t["nav"][p])}</a>'
-        for p in PAGES if p != "home")
+        for p in PAGES if p not in NO_MENU)
     other = [l for l in LANGS if l != lang]
     switch = "".join(
         f'<a class="lang" href="{url(l, page if page in PAGES else "home")}" hreflang="{LANGS[l]["hreflang"]}" lang="{LANGS[l]["html"]}">{e(LANGS[l]["label"])}</a>'
@@ -127,7 +127,7 @@ def pagehead(lang, page, extra=""):
 
 def footer(lang):
     t = T[lang]
-    links = "".join(f'<a href="{url(lang, p)}">{e(t["nav"][p])}</a>' for p in PAGES if p != "home")
+    links = "".join(f'<a href="{url(lang, p)}">{e(t["nav"][p])}</a>' for p in PAGES if p not in NO_MENU)
     return f"""<footer id="contact">
  <div class="wrap">
   <h2>{e(t['foot_h'])}</h2>
@@ -198,6 +198,7 @@ def demo_section(lang):
   <div class="demo-grid{one}">
 {cards}
   </div>
+  <p class="torank"><a class="btn" href="{url(lang, 'rankings')}">{e(t['ranks']['go'])}</a></p>
  </div>
 </section>
 """
@@ -307,6 +308,31 @@ def page_games(lang):
 """ + footer(lang) + "</body>\n</html>\n"
 
 
+def page_rankings(lang):
+    t = T[lang]
+    r = t["ranks"]
+    js_v = SITE["version"]
+    boards = "\n".join(f"""   <article class="rank">
+    <h2>{e(d['name'])}</h2>
+    <p>{e(r['what'][d['slug']])}</p>
+    <ol data-rank="{d['slug']}"><li class="none"><noscript>{e(r['js'])}</noscript></li></ol>
+    <a class="btn" href="/play/{d['slug']}/" aria-label="{e(r['play'])}: {e(d['name'])}">{e(r['play'])}</a>
+   </article>""" for d in DEMOS if d["slug"] in r["what"])
+    return head(lang, "rankings") + pagehead(lang, "rankings", f"""
+   <div class="links"><a class="btn ghost" href="{url(lang, 'games')}">{e(r['back'])}</a></div>""") + f"""<main id="main">
+ <section class="ranks" aria-label="{e(t['head']['rankings']['h1'])}">
+  <div class="wrap">
+   <div class="rank-you"><h2>{e(r['you'])}</h2><div id="rank-me"></div></div>
+   <div class="rank-grid">
+{boards}
+   </div>
+   <div class="rank-note"><h2>{e(r['note_h'])}</h2><p>{e(r['note'])}</p></div>
+  </div>
+ </section>
+</main>
+""" + footer(lang) + f'<script src="/assets/rank.js?v={js_v}" data-page defer></script>\n</body>\n</html>\n'
+
+
 ICONS = {
     "web": '<path d="M3 5h18v14H3z"/><path d="M3 9h18"/>',
     "tool": '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/>',
@@ -378,7 +404,7 @@ def page_404():
 """ + footer("en") + "</body>\n</html>\n"
 
 
-BUILDERS = {"home": page_home, "tools": page_tools, "games": page_games, "services": page_services}
+BUILDERS = {"home": page_home, "tools": page_tools, "games": page_games, "services": page_services, "rankings": page_rankings}
 
 
 def main():
