@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Clock of Chaos · R&amp;E Solution</title>
-<meta name="description" content="Run, dodge and survive waves of skeletons and goblins while your abilities fire by themselves. Twelve hours on the clock, bosses and an endless mode. Plays on a phone or a computer. Test version.">
+<meta name="description" content="Run, dodge and survive waves of skeletons and goblins while your abilities fire by themselves. 36 levels around the clock, bosses and an endless mode. Plays on a phone or a computer. Test version.">
 <link rel="canonical" href="https://randesolution.com/play/clock-of-chaos/"><meta name="theme-color" content="#0c2626">
-<meta property="og:type" content="website"><meta property="og:site_name" content="R&amp;E Solution"><meta property="og:title" content="Clock of Chaos: a pixel monster survival game (test version)"><meta property="og:description" content="Run, dodge and survive waves of skeletons and goblins while your abilities fire by themselves. Twelve hours on the clock, bosses and an endless mode. Plays on a phone or a computer. Test version."><meta property="og:url" content="https://randesolution.com/play/clock-of-chaos/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="R&amp;E Solution"><meta property="og:title" content="Clock of Chaos: a pixel monster survival game (test version)"><meta property="og:description" content="Run, dodge and survive waves of skeletons and goblins while your abilities fire by themselves. 36 levels around the clock, bosses and an endless mode. Plays on a phone or a computer. Test version."><meta property="og:url" content="https://randesolution.com/play/clock-of-chaos/">
 <meta property="og:image" content="https://randesolution.com/assets/demos/clock-of-chaos-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Clock of Chaos: a hero running from skeletons under a giant clock tower"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -152,6 +152,7 @@ button:disabled{cursor:default}
  <div id="sPane"></div></section>
 <section class="scr" id="reveal"></section>
 <style>
+.hgh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 0;padding:0 2px 3px;font-size:21px;line-height:1.1;font-weight:400;color:var(--r);border-bottom:2px solid var(--r)}.hgh:first-child{margin-top:0}
 #chL{gap:7px}.chh{font-size:20px;color:var(--gold);margin-top:8px}
 .chg{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:7px}.chg .btn{font-size:18px;min-height:46px;padding:4px 6px 8px;line-height:1.05}
 .chr{display:grid;grid-template-columns:40px 1fr auto;gap:9px;align-items:center;background:var(--panel);padding:5px 7px;font-size:18px;line-height:1.1}
@@ -801,22 +802,26 @@ robot:{m:1,leg:2,d:`
 ...AA...
 ..aaa...`},
 panda:{m:1,leg:2,d:`
-..KK....
-.KKKwwww
-.KKwwwww
-..wwwwww
-..wKKKww
-..wKWKww
-..wKKwwK
-...wwwww
-...rrrrr
-.KKKwwww
-.KKKwwww
-.KK.wwww
-....wwww
-...wwwww
-..KKK...
-..KKK...`},
+........n
+......nyy
+....nyyyo
+..nyyyoyy
+nyyyoyyyy
+nNNNNNNNN
+.KKwwwwww
+.KKwKKKww
+..wwKWKww
+..wwKKwwK
+...wwwwwK
+..rrrrrrr
+.KRrryyww
+KKRrrryyw
+KKRrrrryy
+..yyyyyyy
+..Rrrryyo
+..RrrRyyN
+...KKK...
+...KKKK..`},
 vampire:{m:1,leg:1,d:`
 .....KKK
 ...KKKKK
@@ -1690,7 +1695,7 @@ necro:{3:'..tttttt',4:'..tttttt',5:'..tttttt',6:'..ttTttt',7:'..ttTTtt',8:'...tT
 fox:{2:'.ooo.ooo',5:'..oooooo',6:'..oooooo',7:'..oooooo',8:'...ooooo',9:'...rrrrr',10:'..wwwwwr',11:'.wwwwwwr'},
 samurai:{3:'..rrrrrr',4:'..RrrrrR',5:'.RRrrrrr',6:'.RRRRRRR',7:'..RRrrrr',8:'...KKKKK',9:'..RRRRRR',11:'.rrrRrrr'},
 robot:{4:'..aaaaaa',5:'.AaaaAAA',6:'..aaaaaa',10:'.aaaAAAA',11:'.AAaAKAK',12:'.aaaAAAA'},
-panda:{4:'..wwwwww',5:'..wwwwww',6:'..wwwwww',12:'....wwwK',13:'...wwwwK'},
+panda:{7:'.KKwwwwww',8:'..wwwwwww',9:'..wwwwwww',10:'...wwwwww',12:'.KRrrrrrr',13:'KKRrrryyy',14:'KKRrrryRR',16:'..Rrrrrrr',17:'..RrrrRRR'},
 pirate:{2:'.KKKKKKK',3:'KKKKKKKK',5:'..nnnnnn',6:'..nnnnnn',7:'..nnnnnn',8:'...nnnnn',9:'..rrrrrr',10:'.rrrrrrR',12:'...rrrrR'},
 frog:{1:'.llll...',2:'.lllllll',3:'..llgglg',4:'.lllgllg',5:'.glllllg',6:'..gggggg',8:'..oooooo',9:'.loooooo',10:'.loooooo'},
 scarecrow:{6:'...bbbbb',7:'...bcbbb',8:'...bbbbb',9:'...bbbcb',11:'yynnnnnr',12:'y.nnnnnn'},
@@ -1902,22 +1907,26 @@ robot:`
 ....AAA..AAA....
 ....aaaa.aaaa...`,
 panda:`
-...KKK...KK.....
-..KKKKwwwKKw....
-..KKwwwwwwwww...
-..wwwwwwwwwwww..
-..wwwwwwwKKKww..
-..wwwwwwwKWKww..
-..wwwwwwwKKwwKK.
-...wwwwwwwwwwK..
-....rrrrrrrr....
-....wwKKKwww....
-...wwwKKKKwww...
-...wwwwKKKKww...
-..Kwwwwwwwwww...
-...wwwwwwwww....
-....KKK..KKK....
-....KKK..KKKK...`,
+........nn........
+......nyyyyn......
+....nyyyoyyyyn....
+..nyyyoyyyyoyyyn..
+nyyyyyyyyyyyyyyyyn
+.NNNNNNNNNNNNNNNN.
+..KKwwwwwwwwwww...
+..KKwwwwwwKKKww...
+...wwwwwwwKWKww...
+...wwwwwwwKKwwKK..
+....wwwwwwwwwwK...
+....rrrrrrrrrr....
+....RrrrKKKyyw....
+....RrrKKKKryy....
+....RrrKKKrrry....
+....yyyyyyyyyyy...
+....RrrrrrrrroyN..
+....RRrrrrrrryyN..
+.....KKK..KKK.....
+.....KKK..KKKK....`,
 pirate:`
 ....KKKKKKK.....
 ...KKKKKKKKK....
@@ -3464,7 +3473,7 @@ necro:{name:'Nyx',role:'Necromancer',rar:'e',start:'skull',trait:'burst',tv:[.16
 fox:{name:'Ember',role:'Fox Spirit',rar:'e',start:'fireball',trait:'dodge',tv:[.2,.3],perk:'Dodges 1 in 5 hits and moves 8% faster',mod:{spd:1.08,dmg:1.18,hp:15}},
 samurai:{name:'Aki',role:'Samurai',rar:'r',start:'spear',perk:'+14% chance to hit for double',mod:{crit:.14}},
 robot:{name:'Cog',role:'Robot',rar:'r',start:'turret',perk:'Repairs 1 health every second, a bit slower',mod:{regen:1,spd:.96}},
-panda:{name:'Bao',role:'Panda',rar:'r',start:'bell',trait:'block',tv:[4,3],perk:'+15 health. Every 4th hit does nothing to him and sends out a crushing shockwave',mod:{hp:15}},
+panda:{name:'Bao',role:'Kung Fu Master',rar:'l',start:'bell',trait:'block',tv:[4,3],spirit:[15,11],perk:'Every 15 seconds a giant spirit panda rolls through and flattens the crowd. Every 4th hit does nothing to him and sends out a golden shockwave',mod:{dmg:1.2,hp:40}},
 pirate:{name:'Captain Bilge',role:'Pirate',rar:'c',start:'bouncer',perk:'+30% coins',mod:{greed:1.3}},
 frog:{name:'Croak',role:'Frog Monk',rar:'c',start:'whip',perk:'+45% pickup range and +15 health',mod:{mag:1.45,hp:15}},
 scarecrow:{name:'Patch',role:'Scarecrow',rar:'c',start:'trap',perk:'+20 health and takes 1 less damage per hit',mod:{hp:20,armor:1}},
@@ -4121,8 +4130,8 @@ function gem(x,y,v){if(v<=0)return;if(G.rules.length){const p=ruleSpot({x,y},6);
 function drop(k,x,y){if(G.rules.length){const p=ruleSpot({x,y},10);x=p.x;y=p.y}if(G.tr==='loot'&&k!=='chest'&&Math.random()<G.tv){G.D.push({k,x:x+7,y:y+3,v:1,t:0,vx:rnd(-20,20),vy:rnd(-26,6)});puff(x,y,['#f6cf57','#ffffff'],5,40,.4)}G.D.push({k,x,y,v:1,t:0,vx:rnd(-20,20),vy:rnd(-26,6)})}
 function heal(n){const b=G.hp;G.hp=Math.min(G.st.maxhp,G.hp+n);if(G.hp-b>=1){G.T.push({x:G.x,y:G.y-14,n:Math.round(G.hp-b),c:'#b4da5c',t:.8,big:1});Snd.play('heal')}}
 /* Bao answers a shrugged-off hit: hurts, throws back and stuns everything close, and wipes out shots */
-function slam(){const r=88*G.st.area,m=G.cfg?Math.sqrt(hpMul()):Math.min(4,Math.sqrt(hpMul()));G.Z.push({k:'slam',x:G.x,y:G.y+4,r,t:.5,T:.5});G.B=G.B.filter(b=>hyp(b.x-G.x,b.y-G.y)>r);
-  for(const e of [...G.E])if(hyp(e.x-G.x,e.y-G.y)<r+e.r){push(e,G.x,G.y,300);hit(e,(45+3*G.lvl)*m,'bell');if(!e.def.boss)e.froz=Math.max(e.froz,.9)}
+function slam(){const r=96*G.st.area,m=G.cfg?Math.sqrt(hpMul()):Math.min(4,Math.sqrt(hpMul()));G.Z.push({k:'slam',x:G.x,y:G.y+4,r,t:.5,T:.5});G.B=G.B.filter(b=>hyp(b.x-G.x,b.y-G.y)>r);
+  for(const e of [...G.E])if(hyp(e.x-G.x,e.y-G.y)<r+e.r){push(e,G.x,G.y,300);hit(e,(32+2*G.lvl)*m,'bell');if(!e.def.boss)e.froz=Math.max(e.froz,.7)}
   puff(G.x,G.y+6,['#f4ecd0','#8f7f6b','#f6cf57'],26,130,.6);G.shake=Math.max(G.shake,8);G.inv=.8;Snd.play('boom');Snd.play('bell')}
 function hurt(n,raw){
   if(G.hop>0)return;
@@ -4398,6 +4407,7 @@ function update(dt){
     if(G.rules.length)ruleMove(V,dt);G.x+=V.x*dt;G.y+=V.y*dt;if(G.rules.length)ruleSpot(G,5);
     if(G.st.regen)G.hp=Math.min(G.st.maxhp,G.hp+G.st.regen*dt);
     if(G.inv>0)G.inv-=dt;if(G.slowT>0)G.slowT-=dt;if(G.tut)tutorial(dt);else{director(dt);if(G.rules.length&&!G.over)ruleStep(dt)}
+    spiritStep(dt);
     if(G.tr==='time'&&(G.trT-=dt)<=0){G.trT=20;G.flash=.22;G.stop=G.tv;Snd.play('bell');for(const e of G.E)if(!e.dorm)e.froz=Math.max(e.froz,G.tv)}if(G.stop>0)G.stop-=dt}
   if(G.hurtT>0)G.hurtT-=dt;if(G.flash>0)G.flash-=dt;if(G.shake>0)G.shake=Math.max(0,G.shake-dt*22);
   regrid();if(!G.over){foes(dt);arms(dt)}lava(dt);
@@ -4673,6 +4683,17 @@ const TRICKEND={spores(e){for(let i=0;i<3&&roomy();i++){const a=i/3*TAU+rnd(1);G
 /* a leech rides along and bites until it drops off or is beaten */
 function latched(e,dt,dm){e.t+=dt;e.lat-=dt;if(e.froz>0){e.froz-=dt}const i=e.lk0===undefined?(e.lk0=rnd(TAU)):e.lk0;e.x=G.x+Math.cos(i)*5;e.y=G.y+Math.sin(i)*4+2;G.slowT=Math.max(G.slowT,.05);if((e.lb-=dt)<=0){e.lb=1.05;hurt(e.def.dmg*dm*.55)}if(e.lat<=0||G.hop>0||G.over){e.lat=0;e.kx=Math.cos(i)*170;e.ky=Math.sin(i)*170;e.froz=.9}}
 /* ---- talents ---- */
+/* Bao's giant spirit panda: it looks for the row with the most monsters, then rolls across it from one side to the other */
+const SPIRIT={r:31,v:205};
+function spiritStep(dt){const h=HEROES[G.hero];if(!h.spirit)return;const P=G.spirit;
+  if(!P){if(G.over||!G.E.length)return;G.pandaT=(G.pandaT===undefined?6:G.pandaT)-dt;if(G.pandaT>0)return;G.pandaT=h.spirit[G.star>=5?1:0];
+    let by=0,bn=-1;for(let q=-4;q<=4;q++){const y=G.y+q*22;let n=0;for(const e of G.E)if(!e.dorm&&!e.dig&&Math.abs(e.y-y)<SPIRIT.r+e.r&&Math.abs(e.x-G.x)<VW/2+20)n+=e.def.boss?6:e.elite?3:1;n-=Math.abs(q)*.2;if(n>bn){bn=n;by=y}}
+    let l=0;for(const e of G.E)l+=Math.sign(e.x-G.x);const d=l>0?-1:1;G.spirit={x:G.x-d*(VW/2+46),y:by,d,t:0,go:.5,hit:new Set()};Snd.play('bell');return}
+  if((P.go-=dt)>0)return;if(!P.on){P.on=1;Snd.play('roar')}P.t+=dt;P.x+=P.d*SPIRIT.v*dt;G.shake=Math.max(G.shake,2.2);
+  const m=G.cfg?Math.sqrt(hpMul()):Math.min(4,Math.sqrt(hpMul()));G.B=G.B.filter(b=>hyp(b.x-P.x,b.y-P.y)>SPIRIT.r+4);
+  for(const e of [...G.E]){if(P.hit.has(e)||e.dead||e.dorm||hyp(e.x-P.x,e.y-P.y)>SPIRIT.r+e.r)continue;P.hit.add(e);const big=e.def.boss||e.elite,flat=!big&&!e.def.still?e.mh*.75:0;push(e,P.x-P.d*20,P.y,260);e.squash=.35;hit(e,Math.max((80+6*G.lvl)*m,flat/G.st.dmg),'spirit');if(!e.def.boss)e.froz=Math.max(e.froz,.7)}
+  if(Math.random()<dt*30)puff(P.x-P.d*18,P.y+SPIRIT.r-4,['#f6cf57','#fff0a8','#bcaa88'],2,50,.5);
+  if(Math.abs(P.x-G.x)>VW/2+60&&P.t>.6||P.t>3)G.spirit=null}
 function squirt(){const r=G.tv*Math.sqrt(G.st.area);G.Z.push({k:'inkring',x:G.x,y:G.y,r,t:.45,T:.45});near(G.x,G.y,r,e=>{e.weak=G.t+4;if(!e.def.boss)e.slow=Math.max(e.slow,2.6);push(e,G.x,G.y,170)});puff(G.x,G.y,['#623a8a','#2f2740','#a566cc'],24,120,.6)}
 function fetchGems(dt){if((G.beeT-=dt)>0)return;G.beeT=G.tv;let b=null,bd=150;for(const d of G.D){if(d.pull||d.k!=='gem'||d.t<.5)continue;const s=away(d.x,d.y);if(s<bd&&s>G.st.mag){bd=s;b=d}}if(b){b.pull=.05;b.bee=1}}
 /* ---- abilities ---- */
@@ -4951,12 +4972,12 @@ function drawGame(){
   for(const e of G.E){if(!vis(e.x,e.y,40))continue;q.push([e.y+e.r,()=>mob(e,ox,oy)])}
   q.push([G.y+6,()=>hero(ox,oy)]);
   for(const r of R){const d=RDRAW[r.k];if(d&&d.objs)d.objs(r.s,ox,oy,q)}
-  q.sort((a,b)=>a[0]-b[0]);for(const o of q)o[1]();lightUp();
+  q.sort((a,b)=>a[0]-b[0]);for(const o of q)o[1]();lightUp();drawSpirit(ox,oy);
   /* abilities on top */
   for(const z of G.Z){const x=z.x+ox,y=z.y+oy,k=1-z.t/z.T;
     if(z.k==='nova'){const r=z.r*Math.min(1,k*1.8);pd(x,y,r,'#a6dcf0','ring',3);pd(x,y,r*.94,'#4a7fd0','sparse');for(let i=0;i<10;i++){const a=i/10*TAU+.3;ctx.fillStyle='#ffffff';ctx.fillRect(Math.round(x+Math.cos(a)*r*.9)-1,Math.round(y+Math.sin(a)*r*.9)-1,2,2)}}
     if(z.k==='lash'){const n=Math.round(z.r/3);for(let i=1;i<=n;i++){const q=i/n;if(q>k*2.2)break;const px=x+z.s*q*z.r,py=y+Math.sin(q*Math.PI*1.15+(z.up?Math.PI:0))*-9*(1-k*.6),t=Math.max(2,Math.round((1-q)*4+1.5));ctx.fillStyle='#1d3d22';ctx.fillRect(Math.round(px)-1,Math.round(py)-1,4,t+2);ctx.fillStyle=z.evo?'#e58bb0':'#6fae3f';ctx.fillRect(Math.round(px),Math.round(py),3,t);if(i%3===0){ctx.fillStyle='#e6f7a0';ctx.fillRect(Math.round(px),Math.round(py)-2,1,2)}}if(k>.3)pd(x+z.s*z.r,y,5*(1-k)+2,'#ffffff','dither')}
-    if(z.k==='slam'){const r=z.r*Math.min(1,k*2.2);if(k<.6)pd(x,y,r,'#f6cf57','sparse');pd(x,y,r,'#f4ecd0','ring',4*(1-k)+1);pd(x,y,r*.72,'#ee8a3a','ring',2);for(let i=0;i<12;i++){const a=i/12*TAU;for(let q=.35;q<1;q+=.09){if(r*q<15)continue;ctx.fillStyle='#2f2740';ctx.fillRect(Math.round(x+Math.cos(a+(hash(i,q*50|0)-.5)*.25)*r*q),Math.round(y+Math.sin(a+(hash(i,q*50|0)-.5)*.25)*r*q),2,2)}}}
+    if(z.k==='slam'){const r=z.r*Math.min(1,k*2.2);glow(x,y,r*.9,'#d8a840',(1-k)*.9);if(k<.6)pd(x,y,r,'#f6cf57','sparse');pd(x,y,r,'#fff6d8','ring',5*(1-k)+1);pd(x,y,r*.86,'#f6cf57','ring',2);pd(x,y,r*.6,'#e0a438','ring',2);for(let i=0;i<12;i++){const a=i/12*TAU;for(let q=.35;q<1;q+=.09){if(r*q<15)continue;ctx.fillStyle='#2f2740';ctx.fillRect(Math.round(x+Math.cos(a+(hash(i,q*50|0)-.5)*.25)*r*q),Math.round(y+Math.sin(a+(hash(i,q*50|0)-.5)*.25)*r*q),2,2)}}}
     if(z.k==='root'){const g=k<.15?k/.15:k>.65?(1-k)/.35:1,H=Math.round(30*g);for(const [ax,m,b] of [[-6,.6,-3],[1,1,3],[7,.55,2]])for(let j=0;j<H*m;j++){const u=j/(H*m||1),w=Math.max(1,Math.round((1-u)*5)),X=x+ax+Math.sin(u*2.4)*b;ctx.fillStyle='#2b1a12';ctx.fillRect(Math.round(X-w/2)-1,Math.round(y+4-j),w+2,1);ctx.fillStyle=j%5<2?'#5f382a':'#a0653c';ctx.fillRect(Math.round(X-w/2),Math.round(y+4-j),w,1)}}
     if(z.k==='spike'){const g=k<.18?k/.18:k>.7?(1-k)/.3:1,h=Math.round(15*g*(1+(z.s%3)*.14));for(const [ax,m] of [[-4,.7],[0,1],[4,.62]]){const H=Math.round(h*m);for(let j=0;j<H;j++){const w=Math.max(1,Math.round((1-j/H)*3));ctx.fillStyle='#16264a';ctx.fillRect(Math.round(x+ax-w/2)-1,Math.round(y-j),w+2,1);ctx.fillStyle=j>H*.6?'#ffffff':'#a6dcf0';ctx.fillRect(Math.round(x+ax-w/2),Math.round(y-j),w,1)}}}
     if(z.k==='cone'){const c=['#ffffff','#f6cf57','#ee8a3a','#d8343f','#8e1f3a'];for(let i=1;i<7;i++){const d=z.r*(i+.6*k)/6.6,w=3+d*.36;for(let q=-1;q<=1;q++){const a=z.a+q*.3+Math.sin(now*30+i*2+q)*.07;pd(x+Math.cos(a)*d,y+Math.sin(a)*d,w*(.62-Math.abs(q)*.12),c[Math.min(4,(i*.75|0)+(k>.6?1:0))],i>3?'dither':0)}}}
@@ -4994,7 +5015,7 @@ function drawGame(){
     if(b.k==='arrow'||b.k==='bone'){ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.rotate(b.k==='bone'?now*12:b.a);ctx.fillStyle=c[0];ctx.fillRect(-5,-2,10,4);ctx.fillStyle=c[1];ctx.fillRect(-4,-1,8,2);ctx.fillStyle=c[2];ctx.fillRect(b.k==='bone'?-4:2,-1,2,2);ctx.restore()}
     else{pd(x,y,4,c[0]);pd(x,y,3,c[1]);pd(x-1,y-1,1,c[2])}}
   if(!CALM())WEATHER[G.biome].high(ox,oy);
-  for(const f of G.F){ctx.fillStyle=f.c;ctx.fillRect(Math.round(f.x+ox),Math.round(f.y+oy),f.s,f.s)}
+  for(const f of G.F){if(Math.abs(f.x-G.x)<8&&f.y>G.y-16&&f.y<G.y+6)continue;ctx.fillStyle=f.c;ctx.fillRect(Math.round(f.x+ox),Math.round(f.y+oy),f.s,f.s)}
   for(const e of G.E)if(e.shield)shieldArt(e,ox,oy);
   for(const r of R){const d=RDRAW[r.k];if(d&&d.over)d.over(r.s,ox,oy)}
   for(const f of G.T){const c=digits(f.n,f.c),x=f.x+ox,y=f.y+oy;if(f.big)ctx.drawImage(c,Math.round(x-c.width),Math.round(y-c.height),c.width*2,c.height*2);else im(c,x,y)}
@@ -5037,7 +5058,7 @@ function hero(ox,oy){
   if(!G.mv&&!(G.sqT>0)&&(G.t*1.6|0)&1)h-=1;                     // breathing while standing
   if(G.sqT>0){w+=2;h-=2}                                          // squash when stopping
   if(G.trnT>0)w=Math.max(3,Math.round(w*(.35+.65*Math.abs(G.trnT/.05-1)))); // a quick squeeze when turning round
-  const scarf=()=>{if(G.hero!=='ninja')return;ctx.fillStyle='#d8343f';for(let i=0;i<5;i++){const q=Math.sin(G.t*10-i)*(G.mv?1.6:.7);if(L==='s')ctx.fillRect(Math.round(x-G.face*(5+i*1.6)),Math.round(y-1+q+bob),2,2);else ctx.fillRect(Math.round(x+q*.8+(L==='f'?7+i*.6:0)),Math.round(L==='b'?y-3+i*1.8:y-1-i*1.2),2,2)}};
+  const scarf=()=>{const P=G.hero==='panda';if(!P&&G.hero!=='ninja')return;for(let i=0;i<(P?7:5);i++){ctx.fillStyle=P&&i>4?'#f6cf57':'#d8343f';const q=Math.sin(G.t*10-i)*(G.mv?1.6:.7);if(L==='s')ctx.fillRect(Math.round(x-G.face*(5+i*1.6)),Math.round(y-1+q+bob),2,2);else ctx.fillRect(Math.round(x+q*.8+(L==='f'?7+i*.6:0)),Math.round(L==='b'?y-3+i*1.8:y-1-i*1.2),2,2)}};
   shadow(x,y+8+hy,hy>4?10:14);if(G.inv>0&&(G.t*18|0)&1&&G.hurtT<=0)ctx.globalAlpha=.6;if(L!=='b')scarf();
   ctx.drawImage(c,Math.round(x-w/2),Math.round(y+s.h/2-h),w,h);if(L==='b')scarf();ctx.globalAlpha=1;
   if(G.slowT>0){for(let i=0;i<4;i++){const q=(G.t*2+i*.27)%1;ctx.fillStyle=i&1?'#b4da5c':'#6fae3f';ctx.fillRect(Math.round(x-6+i*4),Math.round(y+4+q*6),2,2)}}
@@ -5428,6 +5449,22 @@ const WEATHER={
   rift:{low:['#5a3f96',4,4],high(ox,oy){drift(22,ox,oy,Object.assign((i,z,t)=>[Math.sin(i)*3,-13*z,Math.sin(t*.8+i)*8],{d(i,x,y,z){const c=i%4?'#7a58b0':'#c080c0';if(z>.95){dot(x,y,2,2,c)}else dot(x,y,1,1,c)}}))}}
 };
 function lowMist(ox,oy){const f=WEATHER[G.biome].low;if(!f)return;const W=VW+130,H=VH+50;ctx.globalAlpha=.3;for(let i=0;i<f[1];i++){const c=fogPic(f[0],i%3);ctx.drawImage(c,Math.round(mod(hash(i,8)*W+clockT*f[2]*(1+i%3*.5)+ox,W)-120),Math.round(mod(hash(i,9)*H+oy,H)-40))}ctx.globalAlpha=1}
+/* ---- Bao's spirit panda: a huge curled-up panda, turned in 16 steps ---- */
+let spiritC=null;
+function spiritPics(){if(spiritC)return spiritC;const R=34,A=Art(R*2+1,R*2+1),W=['#7fae9c','#b9d8b8','#ece6c0','#fff6d8','#ffffff'],K=['#0e2a30','#173c44','#22525a','#2f6a70','#48888a'];
+  A.ball(R,R,31,31,W,2.6,1.7);A.ball(R-20,11,8.5,8.5,K,2).ball(R+20,11,8.5,8.5,K,2);A.ball(R,R-4,25,22,W,3,1.6);
+  A.f(0,R+11,R*2+1,9,(i,j)=>hyp(i-R,j-R)<30.5?(j<R+13?'#ff8a80':j>R+17?'#8e1f3a':'#d8343f'):0);
+  A.ball(R-11,R-5,6.5,8,K,1.6).ball(R+11,R-5,6.5,8,K,1.6).r(R-12,R-7,3,3,'#ffffff').r(R+10,R-7,3,3,'#ffffff').ball(R,R+3,4,2.8,K,1.5).r(R-1,R+6,3,2,K[1]).r(R-5,R+8,4,1,K[1]).r(R+2,R+8,4,1,K[1]);
+  A.ball(R-19,R+21,9,7.5,K,2).ball(R+19,R+21,9,7.5,K,2).ball(R-19,R+22,3.6,3,['#c98a92','#f0a0c0'],1).ball(R+19,R+22,3.6,3,['#c98a92','#f0a0c0'],1);A.ball(R,R+25,4.5,4.5,['#a07436','#f6cf57','#fff0a8'],1.6);A.seal('#f6cf57');
+  const D=A.x.getImageData(0,0,R*2+1,R*2+1).data,S=[];for(let q=0;q<16;q++){const a=q/16*TAU,co=Math.cos(a),si=Math.sin(a);const c=cv(R*2+1,R*2+1),x=c.getContext('2d'),m=x.createImageData(R*2+1,R*2+1);for(let j=0;j<=R*2;j++)for(let i=0;i<=R*2;i++){const X=Math.round((i-R)*co+(j-R)*si+R),Y=Math.round(-(i-R)*si+(j-R)*co+R);if(X<0||Y<0||X>R*2||Y>R*2)continue;const s=(Y*(R*2+1)+X)*4,d=(j*(R*2+1)+i)*4;for(let k=0;k<4;k++)m.data[d+k]=D[s+k]}x.putImageData(m,0,0);S.push(c)}
+  return spiritC=S}
+function drawSpirit(ox,oy){const P=G.spirit;if(!P)return;const y=Math.round(P.y+oy),S=spiritPics();
+  /* a golden lane shows where it is about to roll */
+  if(P.go>0){const k=1-P.go/.5;ctx.globalAlpha=.55;ctx.fillStyle='#f6cf57';for(let i=0;i<VW;i+=6){const q=P.d>0?i:VW-i;if(i>VW*k*1.2)break;for(const s of [-1,1])ctx.fillRect(q,y+s*SPIRIT.r,4,1);if(i%24===0){ctx.fillRect(q,y-3,2,2);ctx.fillRect(q+P.d*2,y-1,2,2);ctx.fillRect(q,y+1,2,2)}}ctx.globalAlpha=1;return}
+  const x=Math.round(P.x+ox),hop=Math.round(Math.abs(Math.sin(P.t*9))*4),R=(S[0].width-1)/2,f=t=>S[((Math.round(P.d*t*SPIRIT.v/SPIRIT.r/TAU*16)%16)+16)%16];
+  shadow(x,y+SPIRIT.r-2,50);glow(x,y-hop,52+Math.sin(P.t*20)*2,'#d8a840',.9);
+  for(let i=3;i>0;i--){ctx.globalAlpha=.13*(4-i);ctx.drawImage(f(P.t-i*.05),x-P.d*i*11-R,y-R-Math.round(Math.abs(Math.sin((P.t-i*.05)*9))*4))}
+  ctx.globalAlpha=hyp(P.x-G.x,P.y-G.y)<44?.8:.95;ctx.drawImage(f(P.t),x-R,y-R-hop);ctx.globalAlpha=1}
 
 /* ===== THE CHASE on the home screen: monsters and bosses the player has reached, place after place. Only for show, it gives nothing ===== */
 const CH2={cam:0,v:34,seg:null,order:[],place:0,t:0,M:[],shots:[],bits:[],far:[],farT:0,hx:0,hv:1,back:0,nextBack:15,shot:1,boss:null,bossT:8,shake:0,bag:[],key:'',gy:0,hop:0};
@@ -5495,7 +5532,7 @@ function runners(gy,dt){
   if(c.boss)chaseMon(c.boss);for(const e of [...c.M].sort((a,b)=>a.sy-b.sy))chaseMon(e);
   /* the hero, running with the same eight steps as in a fight */
   const s=SPR[S.hero+'_s'],hy=c.hop>0?Math.sin(clamp(c.hop/.4,0,1)*Math.PI)*12:0,x=c.hx,y=gy+20,p=walkPic(s,clockT*13|0,c.v>0?0:1),dir=c.v>0?1:-1;
-  if(S.hero==='ninja'){ctx.fillStyle='#d8343f';for(let i=0;i<6;i++)ctx.fillRect(Math.round(x-dir*(5+i*2)),Math.round(y-9-hy+Math.sin(clockT*11-i)*1.6),2,2)}
+  if(S.hero==='ninja'||S.hero==='panda'){ctx.fillStyle='#d8343f';for(let i=0;i<6;i++)ctx.fillRect(Math.round(x-dir*(5+i*2)),Math.round(y-9-hy+Math.sin(clockT*11-i)*1.6),2,2)}
   if(dir<0&&!CALM())for(let i=0;i<6;i++){const k=(clockT*1.8+i/6)%1;ctx.fillStyle=i&1?'#f6cf57':'#fff0a8';ctx.fillRect(Math.round(x+rnd(-1,1)+(i-2.5)*3+k*8),Math.round(y-2-k*18),1,2)}
   shadow(x,y+1,14-hy*.3);ctx.drawImage(p,Math.round(x-p.width/2),Math.round(y-p.height+2-hy));
   const W=HEROES[S.hero].start,sp=SPR[THROWN.includes(W)?W:W==='bees'?'bee':'shuriken'].still;for(const q of c.shots)rot(sp,q.x,q.y,q.t*20,.75);
@@ -5625,7 +5662,7 @@ function show(id){
   cur=id;if(id==='pause')volumes($('paV'));document.querySelectorAll('[data-coins]').forEach(e=>e.innerHTML=pic('coin',2)+num(S.coins));
   if(id==='title'){scene='title';Snd.follow();title();measure()}
   if(id==='map'){scene='clock';Snd.follow();map()}
-  if(id==='shop')shop();if(id==='book')book();if(id==='cheat')cheats();if(id==='set')settings();if(id==='heroes'){hSel=S.hero;heroes()}if(id==='summon'){scene='bell';bell.on=0;Snd.follow();summon()}
+  if(id==='shop')shop();if(id==='book')book();if(id==='cheat')cheats();if(id==='set')settings();if(id==='heroes'){hSel=S.hero;heroes();const L=$('heroL'),e=L.querySelector('.sel'),r=e.getBoundingClientRect(),q=L.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)L.scrollTop+=r.top-q.top-50}if(id==='summon'){scene='bell';bell.on=0;Snd.follow();summon()}
 }
 /* the home scene fits itself between the title and the buttons, so nothing covers the runners */
 function measure(){TOP=($('title').querySelector('h1').offsetTop+$('title').querySelector('h1').offsetHeight)/CSSK;MENU=$('title').querySelector('.menu').offsetTop/CSSK}
@@ -5705,7 +5742,9 @@ const heroCard=(k,n)=>`<div>${pic(k,Math.min(2.5,50/SPR[k].h))}</div><span>${own
 const chip=k=>`<span class="chip" style="background:${HEROES[k].rar?rarCol(k):'#a9cabb'}">${rarName(k)}</span>`;
 function heroes(){
   const L=$('heroL'),y=L.scrollTop;L.innerHTML='';
-  for(const k in HEROES){const b=document.createElement('button');b.className='hc '+(owned(k)?'':'no ')+(k===hSel?'sel':'');b.style.setProperty('--r',rarCol(k));b.innerHTML=heroCard(k,starOf(k));b.setAttribute('aria-label',owned(k)?HEROES[k].name:'Hero not found yet');b.onclick=()=>{hSel=k;Snd.play('click');heroes()};L.append(b)}
+  /* story heroes first, then from Common up to Legendary; the ones you own lead each group */
+  for(const g of ['','c','r','e','l']){const A=Object.keys(HEROES).filter(k=>(HEROES[k].rar||'')===g),mine=A.filter(owned),T=document.createElement('h3');T.className='hgh';T.style.setProperty('--r',g?RAR[g].col:'#f4ecd0');T.innerHTML=`<span>${g?RAR[g].name:'Story'}</span><span class="sm dim">${mine.length} of ${A.length}</span>`;L.append(T);
+  for(const k of [...mine,...A.filter(k=>!owned(k))]){const b=document.createElement('button');b.className='hc '+(owned(k)?'':'no ')+(k===hSel?'sel':'');b.style.setProperty('--r',rarCol(k));b.innerHTML=heroCard(k,starOf(k));b.setAttribute('aria-label',owned(k)?HEROES[k].name:'Hero not found yet');b.onclick=()=>{hSel=k;Snd.play('click');heroes()};L.append(b)}}
   L.scrollTop=y;const k=hSel,h=HEROES[k],o=owned(k),n=starOf(k),P=$('hPane');
   P.innerHTML=`<div class="hd"><span class="tile" ${o?'':'style="filter:brightness(.25)"'}>${pic(k,Math.min(3.6,72/SPR[k].h))}</span><span><h2>${o?h.name:'Not found yet'}</h2>${chip(k)} <span class="sm dim">${h.role}</span></span></div>
    <p class="sm">${o?`Starts with ${WEAPONS[h.start].name}. ${h.perk}.${'el'.includes(h.rar||'-')?` ${rarName(k)} bonus: +${Math.round((h.mod.dmg-1)*100)}% damage, +${h.mod.hp} health.`:''}`:h.rar?'Ring the summoning bell to find this hero.':`Joins after you clear ${h.hour} o\u2019clock.`}</p>
@@ -5740,7 +5779,7 @@ function reveal(){
     R.innerHTML=`<h2>Ten rings</h2><div id="got10" style="grid-template-columns:repeat(4,1fr)">${pulled.map(p=>`<div class="hc" style="--r:${RAR[p.r].col}">${heroCard(p.id,p.n)}<span style="color:${p.kind==='new'?'var(--gold)':'var(--dim)'};font-size:15px">${p.kind==='new'?'New':p.kind==='star'?'+1 star':'+'+SUMMON.refund+' gems'}</span></div>`).join('')}</div><div class="foot"><button class="btn go" id="rvOk">Done</button></div>`;
     $('rvOk').onclick=e=>{e.stopPropagation();Snd.play('click');show('summon')};bell.r='c';bell.glow=.4;return}
   bell.r=q.r;bell.glow=1;Snd.play(q.r==='l'?'win':q.r==='e'?'evolve':q.r==='r'?'level':'pick');
-  R.innerHTML=`<div class="big">${pic(q.id,q.r==='l'?11:9.5)}</div><h2>${h.name}</h2><div>${chip(q.id)} ${h.role}</div>${stars(q.n)}<p style="color:var(--gold);font-size:24px">${q.kind==='new'?'New hero!':q.kind==='star'?`Star ${q.n} reached`:`Already at 5 stars, +${SUMMON.refund} gems`}</p><p class="sm">${WEAPONS[h.start].name}. ${h.perk}.</p>
+  R.innerHTML=`<div class="big">${pic(q.id,Math.min(q.r==='l'?11:9.5,196/SPR[q.id].still.height))}</div><h2>${h.name}</h2><div>${chip(q.id)} ${h.role}</div>${stars(q.n)}<p style="color:var(--gold);font-size:24px">${q.kind==='new'?'New hero!':q.kind==='star'?`Star ${q.n} reached`:`Already at 5 stars, +${SUMMON.refund} gems`}</p><p class="sm">${WEAPONS[h.start].name}. ${h.perk}.</p>
    <div class="foot">${pulled.length>1?`<button class="btn" id="rvSk">Skip to the end</button>`:''}<p class="sm" style="justify-self:center">Tap to go on${pulled.length>1?` (${pullI+1} of ${pulled.length})`:''}</p></div>`;
   const at=performance.now();R.onclick=()=>{if(performance.now()-at<250)return;pullI++;reveal()};
   if($('rvSk'))$('rvSk').onclick=e=>{e.stopPropagation();pullI=pulled.length;Snd.play('click');reveal()};
@@ -5845,7 +5884,7 @@ function deal(roll){
 function choose(i){if(G.state!=='pick'||performance.now()-pickAt<380||!choices[i])return;if(pickWhy==='build')takeBuild(choices[i]);else take(choices[i]);choices=[];
   const nx=nextPend();if(nx){G.cur=nx;on.pick(nx)}else{G.state='play';show('hud');last=0;keyMove()}}
 $('bRoll').onclick=()=>{if(G.state!=='pick'||performance.now()-pickAt<250)return;if(!payRoll()){Snd.play('no');return}Snd.play('coin');deal(true);saveNow()};
-const dmgRows=()=>{const a=Object.entries(G.src).filter(q=>WEAPONS[q[0]]).sort((p,q)=>q[1]-p[1]).slice(0,6),m=a.length?a[0][1]:1;return a.map(([k,v])=>`<div><span>${pic(k,1.6)}</span><span><i style="width:${Math.max(2,v/m*100)}%"></i></span><span>${num(v)}</span></div>`).join('')};
+const dmgRows=()=>{const a=Object.entries(G.src).filter(q=>WEAPONS[q[0]]||q[0]==='spirit').sort((p,q)=>q[1]-p[1]).slice(0,6),m=a.length?a[0][1]:1;return a.map(([k,v])=>`<div><span>${k==='spirit'?pic('panda',1.05):pic(k,1.6)}</span><span><i style="width:${Math.max(2,v/m*100)}%"></i></span><span>${num(v)}</span></div>`).join('')};
 const stats=()=>[['Time',mmss(G.t)],['Level',G.lvl],['Beaten',num(G.kills)],['Coins',num(G.coins)]].map(([a,b])=>`<div><b>${b}</b><span class="sm dim">${a}</span></div>`).join('');
 function pause(){if(!G||G.state!=='play'||G.over)return;G.state='pause';JOY.on=false;G.mx=G.my=0;$('paS').innerHTML=stats();$('paD').innerHTML=dmgRows();saveNow();$('bQuit').textContent=G.tut?'Leave tutorial':'Save and leave';show('pause')}
 
