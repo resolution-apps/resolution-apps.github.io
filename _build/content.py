@@ -5,7 +5,7 @@ SITE = {
     "name": "R&E Solution",
     "base": "https://randesolution.com",
     "email": "contact@randesolution.com",
-    "version": "15",  # bump when assets/site.css changes, so browsers reload it
+    "version": "16",  # bump when assets/site.css changes, so browsers reload it
 }
 
 LANGS = {
@@ -167,7 +167,7 @@ T = {
     "demos_h": "Play in your browser",
     "demos_p": "Early versions of games we are working on. They may change a lot, and your feedback helps decide what we build next.",
     "demo_tag": "Test version", "demo_go": "Play now", "demo_needs": {"desktop": "Computer, mouse and keyboard", "any": "Phone or computer"}, "demo_age": "Violence, {n}+",
-    "ranks": {"go": "See the rankings", "play": "Play", "you": "Your nickname", "back": "All games",
+    "ranks": {"top": "Top 3", "go": "See the rankings", "play": "Play", "you": "Your nickname", "back": "All games",
               "what": {"clock-of-chaos": "Longest time survived in Endless", "drop-the-bag": "Biggest payday from one job", "crimson-scope": "Most stars earned"},
               "note_h": "What we save", "note": "Your nickname, your best score in each game and when you set it. There is no account, and we do not ask for an email. Please use a nickname, not your real name. Your browser remembers who you are, so you start again if you clear its data. You can delete your name and scores here or inside any game. Names that are rude, and scores that are not possible, are removed.",
               "js": "The rankings need JavaScript."},
@@ -300,7 +300,7 @@ T = {
     "demos_h": "在浏览器里试玩",
     "demos_p": "我们正在开发的游戏的早期版本。之后可能会大改，你的反馈会影响我们接下来做什么。",
     "demo_tag": "测试版", "demo_go": "开始玩", "demo_needs": {"desktop": "需要电脑、鼠标和键盘", "any": "手机、电脑都能玩"}, "demo_age": "含暴力内容，{n}+",
-    "ranks": {"go": "查看排行榜", "play": "开始玩", "you": "你的昵称", "back": "全部游戏",
+    "ranks": {"top": "前三名", "go": "查看排行榜", "play": "开始玩", "you": "你的昵称", "back": "全部游戏",
               "what": {"clock-of-chaos": "无尽模式存活时间最长", "drop-the-bag": "单次行动收入最高", "crimson-scope": "获得星星最多"},
               "note_h": "我们保存什么", "note": "只保存你的昵称、每款游戏的最好成绩和创下成绩的时间。不需要账号，也不会问你的邮箱。请用昵称，不要用真名。身份记在你的浏览器里，清除浏览器数据后会重新开始。你可以在这里或任意一款游戏里删除自己的昵称和成绩。不文明的昵称和不可能的成绩会被移除。",
               "js": "排行榜需要启用 JavaScript。"},
@@ -432,7 +432,7 @@ T = {
     "demos_h": "Jouez dans votre navigateur",
     "demos_p": "Des versions préliminaires de jeux en développement. Elles peuvent beaucoup changer, et vos commentaires nous aident à décider de la suite.",
     "demo_tag": "Version test", "demo_go": "Jouer", "demo_needs": {"desktop": "Ordinateur, souris et clavier", "any": "Téléphone ou ordinateur"}, "demo_age": "Violence, {n}+",
-    "ranks": {"go": "Voir le classement", "play": "Jouer", "you": "Votre pseudo", "back": "Tous les jeux",
+    "ranks": {"top": "Top 3", "go": "Voir le classement", "play": "Jouer", "you": "Votre pseudo", "back": "Tous les jeux",
               "what": {"clock-of-chaos": "Plus longue survie en mode sans fin", "drop-the-bag": "Plus gros butin en un seul coup", "crimson-scope": "Plus grand nombre d’étoiles"},
               "note_h": "Ce que nous gardons", "note": "Votre pseudo, votre meilleur score dans chaque jeu et sa date. Il n’y a pas de compte et nous ne demandons pas votre courriel. Utilisez un pseudo, pas votre vrai nom. Votre navigateur retient qui vous êtes ; si vous effacez ses données, vous repartez de zéro. Vous pouvez supprimer votre pseudo et vos scores ici ou dans chaque jeu. Les pseudos grossiers et les scores impossibles sont retirés.",
               "js": "Le classement a besoin de JavaScript."},

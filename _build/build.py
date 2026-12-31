@@ -173,6 +173,14 @@ def game_articles(lang):
     return "\n".join(out)
 
 
+def top3(lang, slug):
+    """The three best players on a game card. assets/rank.js fills it in, and hides it if the scores cannot be reached."""
+    r = T[lang]["ranks"]
+    if slug not in r["what"]:
+        return ""
+    return f'<div class="top3"><b>{e(r["top"])}</b><small>{e(r["what"][slug])}</small><ol data-rank="{slug}" data-top="3"><li></li><li></li><li></li></ol></div>'
+
+
 def demo_section(lang):
     if not DEMOS:
         return ""
@@ -187,7 +195,7 @@ def demo_section(lang):
         tag_html = "".join(f'<li>{e(x)}</li>' for x in tags)
         cards.append(f"""   <a class="demo" href="/play/{d['slug']}/">
     <img src="/assets/demos/{d['slug']}.webp" width="1280" height="800" loading="lazy" alt="">
-    <div><h3>{e(d['name'])}</h3><p>{e(d['text'].get(lang, d['text']['en']))}</p><ul class="tags">{tag_html}</ul><span class="btn">{e(t['demo_go'])}</span></div>
+    <div><h3>{e(d['name'])}</h3><p>{e(d['text'].get(lang, d['text']['en']))}</p><ul class="tags">{tag_html}</ul>{top3(lang, d['slug'])}<span class="btn">{e(t['demo_go'])}</span></div>
    </a>""")
     one = " one" if len(cards) == 1 else ""
     cards = "\n".join(cards)
@@ -201,6 +209,7 @@ def demo_section(lang):
   <p class="torank"><a class="btn" href="{url(lang, 'rankings')}">{e(t['ranks']['go'])}</a></p>
  </div>
 </section>
+<script src="/assets/rank.js?v={SITE['version']}" data-page defer></script>
 """
 
 

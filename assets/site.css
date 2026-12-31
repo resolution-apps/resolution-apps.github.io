@@ -292,3 +292,11 @@ html[data-show=en] .pol-lang#zh,html[data-show=zh] .pol-lang#en{display:none}
 .rank-note{margin-top:32px;max-width:46em;color:var(--soft);font-size:16px}
 .rank-note h2{font-size:19px;color:var(--ink);margin-bottom:6px}
 @media(max-width:900px){.rank-grid{grid-template-columns:minmax(0,1fr)}}
+.demo .top3{align-self:stretch;padding:14px 0 0;margin-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:baseline}
+.demo .top3[hidden]{display:none}
+.top3>small{color:var(--soft);font-size:14px}
+.top3 ol{grid-column:1/-1;list-style:none;margin:6px 0 0;padding:0}
+.top3 li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:32px;font-size:16px}
+.top3 li b{color:#07493C}.top3 li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top3 li small{color:var(--soft);font-size:13px}
+.top3 li strong{font-variant-numeric:tabular-nums}.top3 li.me{background:#DDF7EC;border-radius:6px;box-shadow:0 0 0 4px #DDF7EC}.top3 li.none{display:block;color:var(--soft)}
+.top3 small.cpu,.rank small.cpu{margin-left:8px;padding:1px 7px;border-radius:99px;background:var(--snow);font-size:12.5px!important;font-weight:500;white-space:nowrap}
