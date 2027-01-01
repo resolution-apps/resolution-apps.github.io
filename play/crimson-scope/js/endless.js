@@ -25,7 +25,7 @@ const UP={
   {k:'nade',t:'Grenade belt',d:'3 grenades now and 2 more after each wave',n:3,f:G=>{G.run.nade=Math.min(9,G.run.nade+3);G.mod.nades=(G.mod.nades||0)+2}},
   {k:'arm',t:'Body armour',d:'Full armour now and after each wave',n:1,f:G=>{G.mod.armor=1;G.pl.armor=100}},
   {k:'leech',t:'Second wind',d:'Every kill gives you 5 health',n:3,f:G=>{G.mod.leech=(G.mod.leech||0)+5}},
-  {k:'gun',t:'New gun',d:'',n:5,f:(G,q)=>{G.run.grab(q.gun,{res:Math.round(AG[q.gun].res*1.2),force:1})},pre:(G,q)=>{const h=new Set(G.run.wp.map(w=>w.k)),l=['sk7','hr8','lm6','px4','mk9','gx7'].filter(k=>!h.has(k)&&AG[k]);if(!l.length)return false;q.gun=pick(l);q.t=AG[q.gun].name;q.d='Swaps the gun in your hands for this one'}},
+  {k:'gun',t:'New gun',d:'',n:5,f:(G,q)=>{G.run.grab(q.gun,{res:Math.round(AG[q.gun].res*1.2),force:1})},pre:(G,q)=>{const h=new Set(G.run.wp.map(w=>w.k)),l=['sk7','hr8','lm6','px4','mk9','gx7','pg8','br3','mr4','rv6',...(G.end.n>=4?['gl6','rl7']:[])].filter(k=>!h.has(k)&&AG[k]);if(!l.length)return false;q.gun=pick(l);q.t=AG[q.gun].name;q.d='Swaps the gun in your hands for this one'}},
   {k:'pal',t:'Backup',d:'A soldier joins you and fights beside you',n:3,f:(G,q,E)=>E.friend()},
   {k:'heal',t:'Doctor\'s bag',d:'Full health and 5 bandages now, and you heal 40% faster',n:2,f:G=>{G.pl.hp=100;G.pl.bag=5;G.pl.bleed=G.pl.arm=G.pl.leg=0;G.mod.heal=(G.mod.heal||1)*1.4}}],
  gun:[

@@ -4,6 +4,8 @@
 import {V3,clamp,lerp,damp,wrapPi} from './util.js';
 import {ENDLESS,Endless} from './endless.js';
 import {Trooper} from './run/trooper.js';
+import {AG} from './run/autoguns.js';
+import {SHOT,shotOf} from './run/run.js';
 import {Drone,shieldHit,dropShield} from './foes.js';
 import {POSE} from './soldier.js';
 import {DEATHS} from './anim.js';
@@ -117,8 +119,8 @@ export const Coop={
    else if(k==='m'&&fin(e,2)){a.hp-=e[2]/100;if(a.shd)a.open=1.4;const d=V3(e[3],0,e[4]).normalize();if(a.hp<=0){a.hp=0;a.die(d.multiplyScalar(.55),a.p.clone().setY(a.p.y+1.5),{part:'head'})}else{a.jolt?.(d,1.2);a.alert?.()}}}));G.checkEnd()},
  // grenades, blasts, mines, things that break, barrels and loads: the same for both
  both(e){const G=this.G,Q=G.run,w=G.world,k=e[0];
-  if(k==='n'&&fin(e,2)){const n={p:V3(e[3]/100,e[4]/100,e[5]/100),v:V3(e[6]/100,e[7]/100,e[8]/100),t:e[9]/100,m:Q.mesh(),w:V3(9,3,5),far:e[1],id:e[1]};if(e[2])n.me=2;n.m.position.copy(n.p);Q.nades.push(n)}
-  else if(k==='b'&&fin(e,2)){const i=Q.nades.findIndex(n=>n.far===e[1]),n=Q.nades[i];if(i>=0){n.m.removeFromParent();Q.nades.splice(i,1)}const p=V3(e[3]/100,e[4]/100,e[5]/100);this.as(e[2]?3-this.n:0,()=>Q.bang(p,.72,e[2]?2:undefined))}
+  if(k==='n'&&fin(e,2)){const n={p:V3(e[3]/100,e[4]/100,e[5]/100),v:V3(e[6]/100,e[7]/100,e[8]/100),t:e[9]/100,kind:shotOf(e[10]),m:Q.mesh(shotOf(e[10])),w:V3(9,3,5),far:e[1],id:e[1]};if(e[2])n.me=2;if(n.kind){n.k=.5;Q.trail(n)}n.m.position.copy(n.p);Q.nades.push(n)}
+  else if(k==='b'&&fin(e,2)){const i=Q.nades.findIndex(n=>n.far===e[1]),n=Q.nades[i];const K=shotOf(e[6]);if(i>=0){n.m.removeFromParent();if(n.sm){n.sm.off=true;const E=G.fx.emit,j=E.indexOf(n.sm);if(j>=0)E.splice(j,1)}Q.nades.splice(i,1)}const p=V3(e[3]/100,e[4]/100,e[5]/100);this.as(e[2]?3-this.n:0,()=>Q.bang(p,K?{g:AG.gl6.k,r:AG.rl7.k}[K]:.72,e[2]?2:undefined,K))}
   else if(k==='l'&&fin(e,2)){if(!this.mn[e[1]]?.on)Q.lay(e[2]/100,e[3]/100,e[4]/100,1,e[1])}
   else if(k==='k'){const q=(e[1]?w.wins:w.breaks)?.[e[2]];if(q&&!q.gone){this.mute=1;try{if(e[1])G.wreck.shatter(q,null);else if(q.kind==='glass')G.wreck.shatter(q,null);else G.wreck.burst(q,q.p,null,0)}finally{this.mute=0}}}
   else if(k==='c'){this.mute=1;try{G.loads[e[1]]?.cut()}finally{this.mute=0}}
@@ -137,13 +139,13 @@ export const Coop={
   else if(k==='r')s.react(e[2],e[3]/100,e[4]/100,e[5]/100,e[6]/100);else if(k==='o')s.ouch(e[2]);
   else if(k==='w'){const pt=at([e[2],e[3],e[4]]),d=V3(e[5]/100,e[6]/100,e[7]/100);if(G.set.blood){s.wound(pt,d,e[8]/100);G.gore(pt,d.clone().multiplyScalar(500),e[8]/100,'torso')}}
   else if(k==='x'){const[,,by,v,hit,vm,part,f,push,clip,mir]=e,pt=hit?at(hit):null,C=clip&&DEATHS[clip];this.as(by,()=>a.fall(V3(v[0]/100,v[1]/100,v[2]/100),pt,V3(vm[0]/100,0,vm[1]/100),{part:part||undefined,big:!!(f&1),blast:f&2?1:0,push:push?V3(push[0]/100,push[1]/100,push[2]/100):null,...(C&&!(f&2)?{clip:C,mirror:!!mir}:{})}));
-   if(by===2){const hd=part==='head',rg=a.p.distanceTo(G.pl.p);if(a.req&&G.time-a.req<2)return;G.stat.kills++;if(hd)G.stat.head++;G.stat.long=Math.max(G.stat.long,f&2?0:rg);const n=G.streak=G.time-(G.killT??-99)<6?(G.streak||1)+1:1;G.killT=G.time;G.hitTick(true,hd);G.au.kill(hd,n,1);G.note(n>3?`${n} in a row`:n>2?'Triple kill':n>1?'Double kill':f&2?'Grenade kill':hd?'Headshot':'Kill',1)}}},
+   if(by===2){const hd=part==='head',rg=a.p.distanceTo(G.pl.p);if(a.req&&G.time-a.req<2)return;G.stat.kills++;if(hd)G.stat.head++;G.stat.long=Math.max(G.stat.long,f&2?0:rg);const n=G.streak=G.time-(G.killT??-99)<6?(G.streak||1)+1:1;G.killT=G.time;G.hitTick(true,hd);G.au.kill(hd,n,1);G.note(n>3?`${n} in a row`:n>2?'Triple kill':n>1?'Double kill':f&2?(G.run.lastB||'Grenade')+' kill':hd?'Headshot':'Kill',1)}}},
  // an enemy shoots. A shot at you is aimed at where you are on your own screen, as far off as it was on player 1's
  shotE(a,m,dir,b,kind){if(!this.here||this.n!==1)return;const G=this.G,two=G.pl===this.pal;let d=dir;if(two){const e=G.eye(_b);e.y-=G.pl.eh*.24;e.sub(m).normalize();d=_c.copy(dir).sub(e)}this.ev(['f',a.id,two?2:1,I(d.x,1e4),I(d.y,1e4),I(d.z,1e4),I(b.v.length(),1),I(b.dmg),b.tr?1:0,kind])},
  shotAt(a,e){const G=this.G,Q=G.run,m=a.s.muzzle(V3()),c=a.s.joint('chest',V3());if(!G.world.clear2(c,m))m.lerpVectors(c,m,.2);const d=V3(e[3]/1e4,e[4]/1e4,e[5]/1e4);if(e[2]===2){const q=G.eye(V3());q.y-=G.pl.eh*.24;d.add(q.sub(m).normalize())}d.normalize();const big=e[9]==='mg';a.s.recoil=big?.55:.85;G.bullets.push({p:m.clone(),v:d.clone().multiplyScalar(e[6]),t:0,bc:.17,dmg:clamp(e[7]/100,0,200),en:a,o:m.clone(),tr:!!e[8]});Q.flashAt(m,_b.copy(d),a.boss?1.3:1);G.au.foe(e[9],m.distanceTo(G.pl.p),G.pan(m))},
  // ---- things you throw, lay or break ----
- nade(n){if(!this.here||n.far||n.id)return;n.id=`${this.n}n${++this.nk}`;this.tell(['n',n.id,n.me?1:0,I(n.p.x),I(n.p.y),I(n.p.z),I(n.v.x),I(n.v.y),I(n.v.z),I(n.t)])},
- blew(n){if(this.here&&n.id&&!n.far)this.tell(['b',n.id,n.me?1:0,I(n.p.x),I(n.p.y),I(n.p.z)])},
+ nade(n){if(!this.here||n.far||n.id)return;n.id=`${this.n}n${++this.nk}`;this.tell(['n',n.id,n.me?1:0,I(n.p.x),I(n.p.y),I(n.p.z),I(n.v.x),I(n.v.y),I(n.v.z),I(n.t),SHOT[n.kind]?.code||0])},
+ blew(n){if(this.here&&n.id&&!n.far)this.tell(['b',n.id,n.me?1:0,I(n.p.x),I(n.p.y),I(n.p.z),SHOT[n.kind]?.code||0])},
  mine(x,y,z,m,id){const own=!id;id=id||`${this.n}m${++this.mk}`;const e=this.mn[id]={x,y,z,m,on:1,by:+id[0]};if(own)this.tell(['l',id,I(x),I(y),I(z)]);return{e,id}},
  broke(q,win){if(!this.here||this.mute)return;const i=(win?this.G.world.wins:this.G.world.breaks).indexOf(q);if(i>=0)this.tell(['k',win?1:0,i])},
  // ---- going down and getting up ----

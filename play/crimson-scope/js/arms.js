@@ -35,9 +35,15 @@ export const SCOPE=[
  {id:'long',name:'Long Glass',line:'Zooms in half as far again. The circle has dots for distance.',need:66,t:4,zoom:1.5}];
 export const AUTO=[
  {id:'own',name:'Mission choice',line:'The first gun each mission picks for you.',need:0},
+ {id:'rv6',name:AG.rv6.name,line:'Six heavy bullets. One is enough for most of them, so make it count.',need:7},
  {id:'px4',name:AG.px4.name,line:'Tiny and very fast. Empties 40 rounds before they can turn round.',need:12},
+ {id:'pg8',name:AG.pg8.name,line:'Pump, shoot, pump. Nobody close to you stays on his feet.',need:20},
  {id:'mk9',name:AG.mk9.name,line:'Its whole barrel is a silencer. Heavy, slow bullets that hardly make a sound.',need:28},
- {id:'gx7',name:AG.gx7.name,line:'A long barrel and a 60-round drum.',need:54}];
+ {id:'br3',name:AG.br3.name,line:'Three bullets with each click, close together and very straight.',need:40},
+ {id:'gx7',name:AG.gx7.name,line:'A long barrel and a 60-round drum.',need:54},
+ {id:'mr4',name:AG.mr4.name,line:'A real scope and a heavy bullet. Pick them off from far away.',need:68},
+ {id:'gl6',name:AG.gl6.name,line:'Throws grenades a long way. You carry it as your second gun, with few grenades.',need:84},
+ {id:'rl7',name:AG.rl7.name,line:'For tanks, or for people standing too close together. You carry it as your second gun, with few rockets.',need:105}];
 export const BOLT=[
  {id:'own',name:'Mission choice',line:'The rifle each mission picks for you.',need:0},
  {id:'swift',name:GUNS.swift.name,line:'Light 6.5 mm bullets that fly fast and flat. Ten in the magazine.',need:10},
@@ -57,14 +63,14 @@ const ALL={camo:CAMO,scope:SCOPE,sight:SIGHT,auto:AUTO,bolt:BOLT,suit:SUIT};
 export class Armoury{
  constructor(G){this.G=G;G.set.arm=G.set.arm||{};this.cat='suit';this.a=.9;this.v=0;const c=$('arC');let d=null;c.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(!d)return;this.a-=(e.clientX-d[0])*.008;this.e=clamp((this.e??.16)+(e.clientY-d[1])*.005,-.5,.9);this.v=-(e.clientX-d[0])*.10;d=[e.clientX,e.clientY]});c.addEventListener('pointerup',()=>d=null);this.dr=()=>!!d;$('arX').onclick=()=>{G.au.ui();this.on=0;G.menu()};$('arU').onclick=()=>{G.au.ui();this.use()}}
  stars(){const S=this.G.save.done;let n=0;for(const m in this.G.lists)for(const L of this.G.lists[m]){if(L.tutorial)continue;const a=S[L.id]?.m,b=S[OLD[L.id]]?.m;for(let i=0;i<3;i++)if(a?.[i]||b?.[i])n++}for(const k of['end_gun','end_run','end_tank'])for(const q of S[k]?.m||[])if(q)n++;for(const m of Object.values(this.G.save.day||{}))for(const q of m)if(q)n++;return n}
- has(q){return q.story?this.G.save.story?.n>=8:this.stars()>=q.need}
+ has(q){if(this.G.set.all&&(AUTO.includes(q)||BOLT.includes(q)))return true;return q.story?this.G.save.story?.n>=8:this.stars()>=q.need}
  story(){return Object.values(ALL).flat().filter(q=>q.story).map(q=>q===CAMO[CAMO.length-1]?`${q.name} camo`:`${q.name} outfit`)}
  pick(k){const q=ALL[k].find(q=>q.id===this.G.set.arm[k]);return q&&this.has(q)?q:ALL[k][0]}
  opened(){const n=this.stars();return new Set(Object.entries(ALL).flatMap(([k,A])=>A.filter(q=>q.need&&n>=q.need).map(q=>k+'.'+q.id)))}
  news(b){const o=[];for(const k of this.opened())if(!b.has(k)){const[c,i]=k.split('.');o.push(ALL[c].find(q=>q.id===i).name)}return o}
  skin(){return{camo:this.pick('camo'),sight:this.pick('sight'),scope:this.pick('scope'),suit:this.pick('suit')}}
  // a mission with your own gun in it. Missions that need a certain gun keep it
- apply(L){if(L.tk||L.tutorial||L.bare||L.fixg&&!L.run)return L;if(L.run){const k=this.pick('auto').id;if(k==='own'||L.fixg)return L;const o=L.guns[0],g=[k,...L.guns.slice(1).filter(q=>q!==k)];return{...L,src:L,guns:g,sup:L.sup===o?k:L.sup}}const k=this.pick('bolt').id,g=L.gun;if(k==='own'||g.id==='r50'||g.res===0)return L;const S=GUNS[k];return{...L,src:L,gun:{...g,id:S.base,v:k,mag:Math.max(g.mag,S.mag),sup:g.sup||S.sup||0}}}
+ apply(L){if(L.tk||L.tutorial||L.bare||L.fixg&&!L.run)return L;if(L.run){const k=this.pick('auto').id;if(k==='own'||L.fixg||L.sup&&AG[k].loud)return L;if(AG[k].proj)return{...L,src:L,guns:[L.guns[0],k]};const o=L.guns[0],g=[k,...L.guns.slice(1).filter(q=>q!==k)];return{...L,src:L,guns:g,sup:L.sup===o?k:L.sup}}const k=this.pick('bolt').id,g=L.gun;if(k==='own'||g.id==='r50'||g.res===0)return L;const S=GUNS[k];return{...L,src:L,gun:{...g,id:S.base,v:k,mag:Math.max(g.mag,S.mag),sup:g.sup||S.sup||0}}}
  // ---- the screen
  show(){const G=this.G,m=this.m=G.mode==='run'?'run':'gun';if(!CATS[m].some(c=>c[0]===this.cat))this.cat='suit';this.sel=this.pick(this.cat);this.on=1;G.show('arm');$('arT').innerHTML='';for(const[k,n]of CATS[m]){const b=document.createElement('button');b.textContent=n;b.dataset.k=k;b.onclick=()=>{G.au.ui();this.cat=k;this.sel=this.pick(k);this.fill();this.model()};$('arT').append(b)}this.fill();let t0=performance.now();const f=t=>{if(!this.on||document.body.dataset.s!=='arm'){this.on=0;return}requestAnimationFrame(f);const dt=Math.min(.05,(t-t0)/1000);t0=t;if(!this.dr()){this.v=damp(this.v,.22,1.5,dt);this.a+=this.v*dt}this.paint(dt)};setTimeout(()=>{this.model();requestAnimationFrame(f)},30)}
  fill(){const n=this.stars(),A=ALL[this.cat],s=this.sel,op=this.has(s),me=this.pick(this.cat);$('arN').textContent=n;for(const b of $('arT').children)b.setAttribute('aria-current',b.dataset.k===this.cat);const l=$('arL');l.innerHTML='';for(const q of A){const b=document.createElement('button'),o=this.has(q);b.className=o?'':'lk';b.setAttribute('aria-current',q===s);const sw=q.c?(typeof q.c[0]==='string'?`linear-gradient(135deg,${q.c[0]} 0 38%,${q.l} 38% 68%,${q.c[2]} 68%)`:`linear-gradient(135deg,${q.c.map((c,i)=>`rgb(${c.map(v=>Math.round(255*Math.pow(Math.min(1,v),1/2.2))).join()}) ${i*36}% ${i*36+36}%`).join()})`):'';b.innerHTML=`${this.cat==='camo'||this.cat==='suit'?`<i style="background:${sw||'linear-gradient(135deg,#55595b,#2b2e30)'}"></i>`:''}<span>${q.name}<small>${o?q===me?'In use':'Yours':q.story?'Finish the story':`${q.need} stars`}</small></span>${o?q===me?'<svg><use href="#i-check"/></svg>':'':'<svg role="img" aria-label="Locked"><use href="#i-lock"/></svg>'}`;b.onclick=()=>{this.G.au.ui();this.sel=q;this.fill();this.model()};l.append(b)}
