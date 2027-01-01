@@ -4,12 +4,13 @@ import {LEVELS,env} from './levels.js';
 import {RUNS} from './run/missions.js';
 import {TANKLEVELS} from './tank/levels.js';
 import {AG} from './run/autoguns.js';
+import {LAND,outpost} from './outpost.js';
 const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],by=(L,id)=>L.find(l=>l.id===id);
 const quiet=(S,ks,f)=>{const o={};for(const k of ks){o[k]=S[k];S[k]=()=>null}f();Object.assign(S,o)};
 const goal=[{t:'Stay alive as long as you can',type:'endless',k:'endless'}];
 const S0=by(RUNS,'fa_siege'),G0=by(LEVELS,'longfield'),T0=by(TANKLEVELS,'tk_line');
 export const ENDLESS={
- run:{...S0,id:'end_run',src:undefined,endless:1,name:'Endless',place:'Outpost Nine',task:'Wave after wave',light:'Sunset',night:0,vis:1,brief:'They come from every side and they do not stop. Each wave is a little harder than the last. After every wave you pick an upgrade. How far can you get?',tip:'Set the mines and stay close to the hut. The green boxes fill up your ammo again and again.',env:env.dusk({az:150,el:9,cov:.4}),guns:['kr5','as12'],ammo:1.4,nades:4,waves:[],talk:[],goals:goal,build(k,S,Q,w){quiet(S,['troop'],()=>S0.build(k,S,Q,w))}},
+ run:{...S0,id:'end_run',src:undefined,endless:1,name:'Endless',place:'Outpost Nine',task:'Wave after wave',light:'Sunset',night:0,vis:1,brief:'They come from every side and they do not stop. Each wave is a little harder than the last. After every wave you pick an upgrade. How far can you get?',tip:'Red on the small map is an enemy, blue is a friend. Move from cover to cover, and keep your head down: a hit in the head takes three times as much health.',env:env.dusk({az:150,el:9,cov:.4}),guns:['kr5','as12'],ammo:1.4,nades:4,waves:[],talk:[],goals:goal,...LAND,build:outpost},
  gun:{...G0,id:'end_gun',src:undefined,endless:1,name:'Endless',place:'Hill 88',light:'Clear morning',brief:'They are coming across the field and they do not stop. Each wave is a little harder than the last. After every wave you pick an upgrade. Nobody may reach the wall.',tip:'Shoot whoever is closest first. A shield stops your bullets, so aim for the legs under it.',env:env.morning?env.morning({fog:.0006}):G0.env,wind:{speed:2.6,dir:-80,gust:.35},gun:{...G0.gun,mag:10,res:50},goals:goal,build(k,S,Q,w){quiet(S,['wave'],()=>G0.build(k,S,Q,w))}},
  tank:{...T0,id:'end_tank',src:undefined,endless:1,name:'Endless',place:'The frozen plain',task:'Wave after wave',light:'Winter dusk',brief:'One tank against all of theirs. They come down three roads and they do not stop. Each wave is a little harder than the last. After every wave you pick an upgrade.',tip:'Keep moving between the farmhouses and hit them from the side. Crates fall between the waves.',talk:[],goals:goal,build(k,S,Q,w){const W=S.war;quiet(W,['base','friend','foe'],()=>T0.build(k,S,Q,w));W.tick=null;W.bases=[];W.wv=-1}}};
 // ---- upgrades. n: how often you can take it, f: what it does (G, how many you have now) ----
@@ -49,10 +50,12 @@ const UP={
   {k:'fix',t:'Spare parts',d:'2 repairs and 2 smoke screens',n:4,f:G=>{const k=G.run.tk.kit;k.fix+=2;k.smoke+=2}},
   {k:'pal',t:'Second tank',d:'A friend drives in and fights beside you',n:2,f:(G,q,E)=>{const W=G.run.tk,m=W.me,n=E.have.pal||1;const u=W.friend('badger',m.x+(n%2?-9:9),Math.min(m.z+14,60),{name:n%2?'Moss':'Rook',num:n%2?'31':'12',ry:Math.PI});u.mind.on=1;u.place?.(0,1)}},
   {k:'skin',t:'Sloped plates',d:'Hits hurt you 15% less',n:3,f:M('take',.85)}]};
+// what one bullet of a normal soldier takes from you on normal difficulty, wave by wave. The first three waves stay easy
+const BITE=[[1,1.8],[3,2.5],[5,3.8],[8,6.8],[10,9.5],[15,12]],bite=n=>{for(let i=1;i<BITE.length;i++){const[a,x]=BITE[i-1],[b,y]=BITE[i];if(n<=b)return lerp(x,y,clamp((n-a)/(b-a)))}return 12*(1+Math.min(.6,(n-15)*.03))};
 export class Endless{
  constructor(G){this.G=G;this.m=G.mode;this.n=0;this.q=[];this.t=this.m==='gun'?4:6;this.ph='wait';this.have={};this.kills=0;this.spT=0;this.a0=G.arm.opened();$('offer').hidden=true;$('offer').className=''}
  // how hard: 0 to 1 over the first fourteen waves, and a slow climb after that
- tune(){const G=this.G,n=this.n,e=clamp((n-1)/14),x=1+Math.max(0,n-15)*.05;if(this.m==='run'){G.run.curve(G.L,e);G.run.D.dmg*=x;G.run.keep=1}else if(this.m==='tank'){const W=G.run.tk;W.tune(e*.9);W.D.dmg*=x*.85;W.D.hp*=x}else this.k=x*lerp(.7,1.15,e)}
+ tune(){const G=this.G,n=this.n,e=clamp((n-1)/14),x=1+Math.max(0,n-15)*.05;if(this.m==='run'){G.run.curve(G.L,e);G.run.D.dmg*=x;G.run.D.gun=bite(n)/9*({easy:.7,real:1.5}[G.duo?.df||G.set.diff]||1);G.run.keep=1}else if(this.m==='tank'){const W=G.run.tk;W.tune(e*.9);W.D.dmg*=x*.85;W.D.hp*=x}else this.k=x*lerp(.7,1.15,e)}
  left(){const G=this.G;return this.m==='tank'?G.run.tk.units.filter(u=>u.team===1&&!u.dead&&u.tag==='wave').length:G.hostiles().length}
  label(){return this.n?this.ph==='wave'?`Wave ${this.n}, ${this.left()+this.q.length} left`:`Wave ${this.n} done`:'Get ready'}
  // ---- who comes ----

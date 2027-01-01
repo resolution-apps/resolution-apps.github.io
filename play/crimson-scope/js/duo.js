@@ -12,7 +12,7 @@ import {makeVesper,takeOff} from './vesper.js';
 import {Coop,NAME} from './coop.js';
 const $=i=>document.getElementById(i),_a=V3(),_b=V3(),_c=V3(),IDLE=/^(end|brief|load)$/,LIVE=/^(play|pause)$/;
 // change VER when the messages change: two different versions cannot play together. The online rooms take 9000 letters a message, and at most 120 a second
-const VER=2,MAX=8800,AWAY=10000,tab={get:k=>{try{return sessionStorage.getItem('duo-'+k)||''}catch(e){return''}},set:(k,v)=>{try{v?sessionStorage.setItem('duo-'+k,v):sessionStorage.removeItem('duo-'+k)}catch(e){}}};
+const VER=3,MAX=8800,AWAY=10000,tab={get:k=>{try{return sessionStorage.getItem('duo-'+k)||''}catch(e){return''}},set:(k,v)=>{try{v?sessionStorage.setItem('duo-'+k,v):sessionStorage.removeItem('duo-'+k)}catch(e){}}};
 const nick=s=>(typeof s==='string'?s:'').replace(/[^\p{L}\p{M}\p{N} _.'-]/gu,'').trim().slice(0,16);
 export class Duo{
  constructor(G){this.G=G;this.on=0;this.co=0;this.fr=0;this.buf=[];this.box=[];this.len=0;this.net='';this.key='';this.nm='';this.fresh();setInterval(()=>{this.watch();if(this.ws&&!LIVE.test(G.state)){this.send(1);if(this.on)this.hud()}},400)}

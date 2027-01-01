@@ -11,7 +11,7 @@ const $=i=>document.getElementById(i),_a=V3(),_b=V3(),_c=V3(),E0=ENDLESS.run,R=M
 export const NAME=['Kade','Mara'];
 const I=(v,k=100)=>Math.round((v||0)*k),PN=Object.keys(POSE).sort(),PI_=Object.fromEntries(PN.map((n,i)=>[n,i])),fin=(a,n)=>a.slice(n).every(Number.isFinite);
 const DOORS=[[0,-86],[-44,-36],[44,-36],[0,12]];
-export const COOP={...E0,id:'end_duo',im:'end_run',co:1,name:'Endless for two',task:'Wave after wave, together',brief:'You and a friend hold Outpost Nine. They come from every side and there are more of them than for one player. If one of you goes down, the other can help. If you are both down, it is over.',tip:'Stay close to each other. Stand next to a friend who is down and hold E to help them up.'};
+export const COOP={...E0,id:'end_duo',im:'end_run',co:1,name:'Endless for two',task:'Wave after wave, together',brief:'You and a friend hold Outpost Nine. They come from every side and there are more of them than for one player. If one of you goes down, the other can help. If you are both down, it is over.',tip:'Red on the small map is an enemy, blue is a friend. Stand next to a friend who is down and hold E to help them up.'};
 // ---- the waves ----
 export class Duet extends Endless{
  constructor(G){super(G);this.got=0;this.D=G.duo;G.run.tm=3}
